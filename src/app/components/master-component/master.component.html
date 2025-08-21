@@ -1,0 +1,99 @@
+<div (click)="changeRoute($event)">
+  <app-loading-bar></app-loading-bar>
+  <app-header *ngIf="showHeaderAndFooter"></app-header>
+  <router-outlet></router-outlet>
+  <app-footer *ngIf="showHeaderAndFooter"></app-footer>
+
+  <!-- bottome nav fixed -->
+  <div class="bottom-nav">
+    <a
+      class="bottom-nav-item"
+      [routerLink]="['/']"
+      routerLinkActive="active"
+      (click)="IndicatorStatus = 0"
+    >
+      <img class="icon" src="assets/img/svg/home.svg" />
+      <span>خانه</span>
+      <span
+        class="indicator"
+        [ngStyle]="{ display: IndicatorStatus == 0 ? 'block' : 'none' }"
+      ></span>
+    </a>
+
+    <a
+      class="bottom-nav-item"
+      [routerLink]="['/shop/cart']"
+      routerLinkActive="active"
+      (click)="IndicatorStatus = 1"
+    >
+      <img class="icon" src="assets/img/svg/cart-large-minimalistic.svg" />
+      <span
+        *ngIf="master.masterInfo.bCount > 0"
+        class="ec-cart-noti ec-header-count ec-cart-count cart-count-lable"
+        >{{ master.masterInfo.bCount }}</span
+      >
+      <span>سبد خرید</span>
+      <span
+        class="indicator"
+        [ngStyle]="{ display: IndicatorStatus == 1 ? 'block' : 'none' }"
+      ></span>
+    </a>
+
+    <a class="bottom-nav-item" (click)="IndicatorStatus = 2">
+      <img class="icon" src="assets/img/svg/Phone-footer.svg" />
+      <span>پشتیبانی سریع</span>
+      <span
+        class="indicator"
+        [ngStyle]="{ display: IndicatorStatus == 2 ? 'block' : 'none' }"
+      ></span>
+    </a>
+
+    <div (click)="IndicatorStatus = 3">
+      <a
+        class="bottom-nav-item"
+        *ngIf="!master.isAuthUserLoggedIn()"
+        [routerLink]="['/account']"
+        routerLinkActive="active"
+      >
+        <img class="icon" src="assets/img/svg/User.svg" />
+        <span>ورود / ثبت نام</span>
+        <span
+          class="indicator"
+          [ngStyle]="{ display: IndicatorStatus == 3 ? 'block' : 'none' }"
+        ></span>
+      </a>
+      <a
+        class="bottom-nav-item"
+        *ngIf="
+          master.isAuthUserLoggedIn() &&
+          master.masterInfo.userInfo.role === 'Member'
+        "
+        [routerLink]="['/account']"
+        routerLinkActive="active"
+      >
+        <img class="icon" src="assets/img/svg/User.svg" />
+        <span>پروفایل</span>
+        <span
+          class="indicator"
+          [ngStyle]="{ display: IndicatorStatus == 3 ? 'block' : 'none' }"
+        ></span>
+      </a>
+      <a
+        class="bottom-nav-item"
+        *ngIf="
+          master.isAuthUserLoggedIn() &&
+          master.masterInfo.userInfo.role === 'Administrator'
+        "
+        href="/cpxima"
+        routerLinkActive="active"
+      >
+        <img class="icon" src="assets/img/svg/User.svg" />
+        <span>پنل مدیریت</span>
+        <span
+          class="indicator"
+          [ngStyle]="{ display: IndicatorStatus == 3 ? 'block' : 'none' }"
+        ></span>
+      </a>
+    </div>
+  </div>
+</div>

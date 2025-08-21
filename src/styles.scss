@@ -1,1 +1,41 @@
 /* You can add global styles to this file, and also import other style files */
+
+// loadingBar
+.loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  z-index: 9999;
+  overflow: hidden;
+
+  &__inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: #FFD700; // رنگ بار
+    transition: none;
+    transform: translateX(0);
+  }
+
+  &.loading-bar--start .loading-bar__inner {
+    width: 100%;
+    transition: width 2s ease-out; // شبیه بارگذاری تدریجی
+  }
+
+  &.loading-bar--complete .loading-bar__inner {
+    width: 100%;
+    transition: width 0.3s ease-in;
+    background: #FFD700;
+  }
+
+  &.loading-bar--reset .loading-bar__inner {
+    width: 0%;
+    transition: none;
+  }
+}
+// end of loadingBar
