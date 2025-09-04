@@ -7,18 +7,26 @@
   PLATFORM_ID,
   ViewChild,
 } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { filter, take, takeUntil } from 'rxjs/operators';
+import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
+import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
-import { url } from 'inspector';
 import { LoadingBarComponent } from '../../modules/shared/components/loading-bar/loading-bar.component';
+import { HeaderComponent } from '../../modules/header/header.component';
+import { FooterComponent } from '../../modules/footer/footer.component';
+import { CryptoTickerComponent } from '../../modules/cryptoTicker/crypto-ticker.component';
 
 @Component({
   selector: 'app-master',
   templateUrl: './master.component.html',
   styleUrls: ['./master.component.scss'],
-  imports:[LoadingBarComponent]
+  imports:[
+    LoadingBarComponent,
+    RouterModule,
+    HeaderComponent,
+    FooterComponent,
+    CryptoTickerComponent
+  ]
 })
 export class MasterComponent implements OnInit, OnDestroy {
   destroy$: Subject<void> = new Subject<void>();

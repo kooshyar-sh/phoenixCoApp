@@ -1,0 +1,18 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" >
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <font id="iconly" horiz-adv-x="1024">
+    <font-face font-family="iconly"
+      units-per-em="1024" ascent="896"
+      descent="128" />
+    <missing-glyph horiz-adv-x="0" />
+    <glyph glyph-name="menu"
+      unicode="&#xE000;"
+      horiz-adv-x="1024" d="M128 128H896V213.333H128V128zM128 341.333H896V426.667H128V341.333zM128 640V554.667H896V640H128z" />
+    <glyph glyph-name="menu-1"
+      unicode="&#x6D;&#x65;&#x6E;&#x75;"
+      horiz-adv-x="1024" d="M128 128H896V213.333H128V128zM128 341.333H896V426.667H128V341.333zM128 640V554.667H896V640H128z" />
+  </font>
+</defs>
+</svg>

@@ -1,0 +1,130 @@
+<nav class="navbar navbar-expand-lg navbar-dark glass-navbar px-3">
+  <div class="container-fluid">
+    <!-- لوگو + نام برند -->
+    <a class="navbar-brand d-flex align-items-center me-3" routerLink="/">
+      <img
+        src="../../../assets/images/logo.png"
+        alt="PhoenixCo Logo"
+        height="32"
+        class="me-2"
+      />
+      <span class="fw-bold gold-text">PhoenixCo</span>
+    </a>
+
+    <!-- دکمه همبرگری برای موبایل -->
+    <button
+      class="hamburger-btn d-lg-none"
+      type="button"
+      (click)="isMenuOpen = !isMenuOpen"
+      [class.open]="isMenuOpen"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- منوی دسکتاپ (وسط) -->
+    <div
+      class="collapse navbar-collapse justify-content-center d-none d-lg-flex"
+    >
+      <ul class="navbar-nav gap-3">
+        <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/account">Account</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/staking">Staking</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/swap">Swap</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- سمت راست: دکمه‌ها -->
+    <div class="d-none d-lg-flex align-items-center ms-auto">
+      <!-- تغییر زبان -->
+      <div class="custom-dropdown" appDropdown [triggerMode]="'hover'">
+        <button class="lang-btn">🌐</button>
+        <div class="custom-dropdown-menu">
+          <div class="custom-dropdown-item">English</div>
+          <div class="custom-dropdown-item">Persian</div>
+          <div class="custom-dropdown-item">简体中文</div>
+          <div class="custom-dropdown-item">Русский</div>
+          <div class="custom-dropdown-item">日本語</div>
+        </div>
+      </div>
+
+      <!-- دکمه لایت/دارک -->
+      <button class="mode-toggle me-3" (click)="toggleTheme()">
+        @if (isDarkMode) { <span>☀️</span> } @if (!isDarkMode) {
+        <span>🌙</span> }
+      </button>
+
+      <!-- دکمه Connect Wallet -->
+      <button class="btn connect-button">
+        <span>Connect Wallet</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- منوی موبایل -->
+<div class="offcanvas offcanvas-end" [class.show]="isMenuOpen" tabindex="-1">
+  <!-- هدر موبایل -->
+  <div
+    class="offcanvas-header d-flex align-items-center justify-content-between"
+  >
+    <a class="navbar-brand d-flex align-items-center" routerLink="/">
+      <img
+        src="../../../assets/images/logo.png"
+        alt="PhoenixCo Logo"
+        height="30"
+        class="me-2"
+      />
+      <span class="fw-bold">PhoenixCo</span>
+    </a>
+
+    <div class="d-flex align-items-center">
+      <!-- تغییر زبان -->
+      <div class="custom-dropdown" appDropdown [triggerMode]="'click'">
+        <button class="lang-btn">🌐</button>
+        <div class="custom-dropdown-menu">
+          <div class="custom-dropdown-item">English</div>
+          <div class="custom-dropdown-item">Persian</div>
+          <div class="custom-dropdown-item">简体中文</div>
+          <div class="custom-dropdown-item">Русский</div>
+          <div class="custom-dropdown-item">日本語</div>
+        </div>
+      </div>
+
+      <!-- دکمه لایت/دارک -->
+      <button class="mode-toggle me-2" (click)="toggleTheme()">
+        @if (isDarkMode) { <span>☀️</span> } @if (!isDarkMode) {
+        <span>🌙</span> }
+      </button>
+
+      <!-- دکمه بستن -->
+      <button
+        type="button"
+        class="btn-close"
+        (click)="isMenuOpen = false"
+      ></button>
+    </div>
+  </div>
+
+  <!-- بدنه منو -->
+  <div class="offcanvas-body d-flex flex-column">
+    <ul class="list-unstyled flex-grow-1">
+      <li><a routerLink="/" class="nav-link">Home</a></li>
+      <li><a routerLink="/account" class="nav-link">Account</a></li>
+      <li><a routerLink="/staking" class="nav-link">Staking</a></li>
+      <li><a routerLink="/swap" class="nav-link">Swap</a></li>
+    </ul>
+
+    <!-- دکمه کانکت ولت پایین -->
+    <div class="mt-auto">
+      <button class="btn connect-button w-100">🔌 Connect Wallet</button>
+    </div>
+  </div>
+</div>

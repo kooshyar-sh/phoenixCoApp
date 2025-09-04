@@ -1,12 +1,23 @@
 <div (click)="changeRoute($event)">
   <app-loading-bar></app-loading-bar>
-  <app-header *ngIf="showHeaderAndFooter"></app-header>
-  <router-outlet></router-outlet>
-  <app-footer *ngIf="showHeaderAndFooter"></app-footer>
+
+  <app-crypto-ticker></app-crypto-ticker>
+
+  @if (showHeaderAndFooter) {
+  <app-header></app-header>
+  }
+
+  <div class="app-content">
+    <router-outlet></router-outlet>
+  </div> 
+
+  @if (showHeaderAndFooter) {
+  <app-footer></app-footer>
+  }
 
   <!-- bottome nav fixed -->
   <div class="bottom-nav">
-    <a
+    <!-- <a
       class="bottom-nav-item"
       [routerLink]="['/']"
       routerLinkActive="active"
@@ -94,6 +105,6 @@
           [ngStyle]="{ display: IndicatorStatus == 3 ? 'block' : 'none' }"
         ></span>
       </a>
-    </div>
+    </div> -->
   </div>
 </div>

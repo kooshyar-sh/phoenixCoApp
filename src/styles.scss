@@ -1,5 +1,93 @@
 /* You can add global styles to this file, and also import other style files */
 
+/* Importing Bootstrap SCSS file. */
+@use "bootstrap/scss/bootstrap" as *;
+
+/* حالت روشن و تاریک */
+body.dark-theme {
+  background: #121212;
+  color: #fff;
+}
+body.light-theme {
+  background: #f8f9fa;
+  color: #000;
+}
+
+.gold-text {
+  color: #ffd700;
+}
+
+
+
+/* استایل لوگو و برند */
+.navbar-brand img {
+  border-radius: 4px;
+}
+
+
+
+
+/* منوی دسکتاپ */
+.navbar-nav .nav-link {
+  color: #ddd;
+  margin-left: 1rem;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.navbar-nav .nav-link:hover {
+  color: #ffd700;
+}
+
+
+
+
+/* دکمه تغییر تم */
+.btn-outline-light {
+  border-color: #ffd700;
+  color: #ffd700;
+}
+.btn-outline-light:hover {
+  background-color: #ffd700;
+  color: #000;
+}
+
+
+
+
+/* offcanvas موبایل */
+.offcanvas {
+  background-color: #1c1c1c;
+  color: #fff;
+}
+
+.offcanvas .nav-link {
+  display: block;
+  padding: 0.6rem 0;
+  color: #fff; /* رنگ متن در حالت تاریک */
+  text-align: left; /* چپ‌چین */
+  font-weight: 500;
+  position: relative;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  border-bottom: 0.5px solid #ffd700;
+}
+
+/* تغییر رنگ متن و نمایش border هنگام هاور */
+.offcanvas .nav-link:hover {
+  color: #ffd700; /* رنگ تم طلایی */
+  
+}
+
+/* فاصله بین آیتم‌ها */
+.offcanvas .nav-link + .nav-link {
+  margin-top: 0.5rem;
+}
+
+
+
+
+
+
 // loadingBar
 .loading-bar {
   position: fixed;
@@ -17,7 +105,7 @@
     left: 0;
     height: 100%;
     width: 0%;
-    background: #FFD700; // رنگ بار
+    background: #ffd700; // رنگ بار
     transition: none;
     transform: translateX(0);
   }
@@ -30,7 +118,7 @@
   &.loading-bar--complete .loading-bar__inner {
     width: 100%;
     transition: width 0.3s ease-in;
-    background: #FFD700;
+    background: #ffd700;
   }
 
   &.loading-bar--reset .loading-bar__inner {
@@ -39,3 +127,87 @@
   }
 }
 // end of loadingBar
+
+.mode-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  color: inherit; // از رنگ متن جاری استفاده می‌کنه
+}
+
+.mode-toggle:focus {
+  outline: none; // بدون حاشیه فوکوس
+}
+
+.glass-navbar {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mode-toggle,
+.lang-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+
+
+
+//dropdown-menu
+.custom-dropdown {
+  position: relative;
+  display: inline-block;
+
+  .custom-dropdown-menu {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: max-content; /* عرض بر اساس محتوا */
+    width: auto; /* عرض خودکار */
+    padding: 0.5rem 0.8rem; /* پدینگ چپ و راست */
+    margin-top: 0.25rem;
+    border: 1px solid #ffd700;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); /* shadow کمتر */
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out, visibility 0.2s;
+
+    /* تغییر رنگ بر اساس تم */
+    body.light-theme & {
+      background: #fff;
+      color: #000;
+    }
+    body.dark-theme & {
+      background: #000;
+      color: #fff;
+    }
+  }
+
+  &.open .custom-dropdown-menu {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+  }
+}
+
+.custom-dropdown-item {
+  padding: 0.5rem 0.3rem; /* پدینگ کمتر برای آیتم‌ها */
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap; /* جلوگیری از شکسته شدن متن */
+
+  &:hover {
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+  }
+}

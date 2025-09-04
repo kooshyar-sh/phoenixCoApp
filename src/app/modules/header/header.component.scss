@@ -1,0 +1,105 @@
+.nav-link-new {
+  display: block;
+  padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x);
+  font-size: var(--bs-nav-link-font-size);
+  font-weight: var(--bs-nav-link-font-weight);
+  text-decoration: none;
+  background: 0 0;
+  border: 0;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+}
+
+.connect-button {
+  background-color: #ffd700; /* طلایی پیش‌فرض */
+  color: #000;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* افکت هاور اصلی */
+.connect-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: skewX(-20deg);
+  z-index: -1;
+}
+
+/* انیمیشن هنگام هاور */
+.connect-button:hover::before {
+  animation: shine 1.5s ease-in-out forwards;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* افکت کوچیک شدن و سایه */
+.connect-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+}
+
+.hamburger-btn {
+  width: 28px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1051; /* بالاتر از offcanvas */
+}
+
+.hamburger-btn span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #ffd700;
+  transition: all 0.3s ease;
+}
+
+/* سه خط با طول متفاوت */
+.hamburger-btn span:nth-child(1) {
+  width: 18px;
+}
+.hamburger-btn span:nth-child(2) {
+  width: 14px;
+}
+.hamburger-btn span:nth-child(3) {
+  width: 12px;
+}
+
+.btn-close {
+  filter: invert(62%) sepia(82%) saturate(600%) hue-rotate(15deg)
+    brightness(105%) contrast(105%);
+  width: 2rem;
+  height: 2rem;
+  background-size: 1rem rem;
+  opacity: 1;
+}

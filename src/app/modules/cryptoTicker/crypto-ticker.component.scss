@@ -1,0 +1,78 @@
+.ticker-item {
+  display: flex;
+  align-items: center;
+  margin-right: 40px; // فاصله پیش‌فرض
+  font-size: 16px;    // متن پیش‌فرض
+
+  .coin-logo {
+    width: 24px;
+    height: 24px;
+    margin-right: 6px;
+  }
+
+  .coin-name {
+    font-weight: 500;
+    margin-right: 6px;
+  }
+
+  .coin-price {
+    margin-right: 6px;
+  }
+
+  .up {
+    color: #4caf50;
+  }
+
+  .down {
+    color: #f44336;
+  }
+}
+
+/* 📱 موبایل */
+@media (max-width: 768px) {
+  .ticker-item {
+    margin-right: 24px;
+    font-size: 15px; // قبلاً 13 بود، الان بزرگتر شد
+
+    .coin-logo {
+      width: 22px; // قبلاً 18 بود
+      height: 22px;
+      margin-right: 5px;
+    }
+
+    .coin-name {
+      display: inline; // روی موبایل هم بمونه
+      font-size: 14px;
+    }
+  }
+}
+
+/* 📱 خیلی کوچک (آیفون SE و مشابه) */
+@media (max-width: 480px) {
+  .ticker-item {
+    margin-right: 18px;
+    font-size: 14px; // قبلاً 12 بود
+
+    .coin-logo {
+      width: 20px; // قبلاً 16 بود
+      height: 20px;
+    }
+
+    .coin-price {
+      margin-right: 5px;
+    }
+  }
+}
+
+/* 💻 تبلت */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ticker-item {
+    margin-right: 28px;
+    font-size: 15px;
+
+    .coin-logo {
+      width: 22px;
+      height: 22px;
+    }
+  }
+}
