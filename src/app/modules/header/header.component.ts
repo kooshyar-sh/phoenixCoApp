@@ -12,6 +12,9 @@ export class HeaderComponent implements OnInit {
   isMenuOpen = false;
   isDarkMode = true;
 
+  activeTab: 'defi' | 'cefi' = 'defi';
+
+
   constructor() {}
 
   toggleTheme() {

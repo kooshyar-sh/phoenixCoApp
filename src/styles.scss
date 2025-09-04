@@ -13,19 +13,20 @@ body.light-theme {
   color: #000;
 }
 
+body.dark-theme {
+  .text-muted {
+    color: #fff !important;
+  }
+}
+
 .gold-text {
   color: #ffd700;
 }
-
-
 
 /* استایل لوگو و برند */
 .navbar-brand img {
   border-radius: 4px;
 }
-
-
-
 
 /* منوی دسکتاپ */
 .navbar-nav .nav-link {
@@ -38,9 +39,6 @@ body.light-theme {
   color: #ffd700;
 }
 
-
-
-
 /* دکمه تغییر تم */
 .btn-outline-light {
   border-color: #ffd700;
@@ -50,9 +48,6 @@ body.light-theme {
   background-color: #ffd700;
   color: #000;
 }
-
-
-
 
 /* offcanvas موبایل */
 .offcanvas {
@@ -75,18 +70,12 @@ body.light-theme {
 /* تغییر رنگ متن و نمایش border هنگام هاور */
 .offcanvas .nav-link:hover {
   color: #ffd700; /* رنگ تم طلایی */
-  
 }
 
 /* فاصله بین آیتم‌ها */
 .offcanvas .nav-link + .nav-link {
   margin-top: 0.5rem;
 }
-
-
-
-
-
 
 // loadingBar
 .loading-bar {
@@ -156,9 +145,6 @@ body.light-theme {
   color: #fff;
 }
 
-
-
-
 //dropdown-menu
 .custom-dropdown {
   position: relative;
@@ -180,7 +166,8 @@ body.light-theme {
     opacity: 0;
     transform: translateY(-10px);
     visibility: hidden;
-    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out, visibility 0.2s;
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out,
+      visibility 0.2s;
 
     /* تغییر رنگ بر اساس تم */
     body.light-theme & {
@@ -209,5 +196,304 @@ body.light-theme {
   &:hover {
     background: rgba(255, 215, 0, 0.15);
     color: #ffd700;
+  }
+}
+
+.token-stats {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 12px;
+
+  &.dark-card {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  .token-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #333;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .token-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .token-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .token-symbol {
+        color: #888;
+        font-size: 0.9rem;
+      }
+    }
+
+    .token-price {
+      text-align: left;
+
+      @media (min-width: 768px) {
+        text-align: right;
+      }
+
+      .price {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #fff;
+        display: block;
+
+        @media (min-width: 768px) {
+          font-size: 1.5rem;
+        }
+      }
+
+      .price-change {
+        font-size: 0.85rem;
+
+        @media (min-width: 768px) {
+          font-size: 0.9rem;
+        }
+
+        &.positive {
+          color: #00b894;
+        }
+        &.negative {
+          color: #ff7675;
+        }
+      }
+    }
+  }
+
+  .stats-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 1.5rem;
+
+    @media (min-width: 992px) {
+      flex-direction: row;
+    }
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    flex: 1;
+
+    @media (min-width: 576px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 400px;
+    }
+  }
+
+  .stat-box {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+
+    .label {
+      display: block;
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+
+    .value {
+      font-weight: bold;
+      color: #fff;
+      font-size: 0.9rem;
+
+      @media (min-width: 576px) {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .chart-container {
+    flex: 2;
+    min-width: 0;
+
+    .chart-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1rem;
+
+      @media (min-width: 576px) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 250px;
+      width: 100%;
+
+      @media (min-width: 768px) {
+        height: 300px;
+      }
+
+      @media (min-width: 992px) {
+        height: 350px;
+      }
+
+      canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+    }
+
+    .range-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+
+      button {
+        background: transparent;
+        border: 1px solid #444;
+        padding: 0.3rem 0.6rem;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #888;
+        transition: 0.2s;
+        font-size: 0.8rem;
+        white-space: nowrap;
+
+        @media (min-width: 576px) {
+          padding: 0.4rem 0.75rem;
+          font-size: 0.85rem;
+        }
+
+        &.active,
+        &:hover {
+          background: #ffd700;
+          color: #000;
+          border-color: #ffd700;
+        }
+      }
+    }
+  }
+}
+
+// استایل‌های ریسپانسیو برای حالت‌های مختلف
+@media (max-width: 991.98px) {
+  .token-stats {
+    .stats-content {
+      gap: 1.5rem;
+    }
+
+    .chart-container {
+      .chart-wrapper {
+        height: 280px;
+      }
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .token-stats {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-container {
+      .chart-wrapper {
+        height: 250px;
+      }
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .token-stats {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+      .chart-wrapper {
+        height: 220px;
+      }
+
+      .range-buttons {
+        justify-content: center;
+
+        button {
+          flex: 1;
+          min-width: 60px;
+        }
+      }
+    }
+  }
+}
+
+/* لایت مد برای token-stats */
+body.light-theme {
+  .token-stats {
+    background: #fff; // کارت سفید
+    border: 1px solid #ddd;
+    color: #000; // متن مشکی
+
+    .stat-box {
+      background: #f8f9fa; // خاکستری خیلی روشن
+      border: 1px solid #ddd;
+
+      .label {
+        color: #555; // خاکستری متوسط برای لیبل
+      }
+
+      .value {
+        color: #000; // مشکی برای مقدار
+      }
+    }
+
+    .token-price {
+      .price {
+        color: #000; // متن اصلی مشکی
+      }
+
+      .price-change.positive {
+        color: #28a745; // سبز برای مثبت
+      }
+      .price-change.negative {
+        color: #dc3545; // قرمز برای منفی
+      }
+    }
+
+    .chart-container {
+      .range-buttons {
+        button {
+          border: 1px solid #ccc;
+          color: #555;
+
+          &.active,
+          &:hover {
+            background: #ffd700;
+            color: #000;
+            border-color: #ffd700;
+          }
+        }
+      }
+    }
   }
 }

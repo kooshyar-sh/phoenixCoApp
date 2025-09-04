@@ -119,3 +119,47 @@
     border-radius: 50%;
   }
 }
+
+
+
+
+
+.toggle-nav {
+  position: relative;
+  display: flex;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 150px; // اندازه کلی
+  height: 36px;
+
+  .toggle-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #aaa;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    z-index: 2;
+    transition: color 0.3s ease;
+
+    &.active {
+      color: #000;
+      font-weight: bold;
+    }
+  }
+
+  .slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: #ffd700;
+    border-radius: 20px;
+    transition: left 0.3s ease;
+    z-index: 1;
+  }
+}
