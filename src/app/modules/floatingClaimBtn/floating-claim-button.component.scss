@@ -1,0 +1,101 @@
+.floating-claim-container {
+  position: fixed;
+  top: 145px;  /* پایین هدر */
+  left: 60px;  /* فاصله از چپ */
+  z-index: 2000;
+}
+
+.floating-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #ffd700;
+  color: #000;
+  font-weight: bold;
+  font-size: 10px; /* متن کوچکتر شد */
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column; /* ایموجی بالا، متن پایین */
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  animation: balloon 1.5s ease-in-out infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  gap: 2px;
+}
+
+/* ایموجی داخل دایره */
+.floating-btn span.emoji {
+  font-size: 20px;
+}
+.floating-btn span.text {
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* گرادیان روی هاور */
+.floating-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: skewX(-20deg);
+  z-index: 0;
+}
+
+.floating-btn:hover::before {
+  animation: shine 1.5s ease-in-out forwards;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes balloon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* متن‌هایی که پرواز میکنن */
+.xp-fly {
+  position: absolute;
+  top: 0;
+  font-weight: bold;
+  color: #ffd700;
+  animation: flyUp 2s ease-out forwards;
+  pointer-events: none;
+  left: 50%; /* شروع تقریبی وسط دکمه */
+  transform: translateX(-50%);
+}
+@keyframes flyUp {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-80px); }
+}
+
+/* متن نهایی */
+.claimed-text {
+  margin-top: 8px;
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 1.1rem;
+  animation: fadeInOut 2s ease-in forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  20% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}

@@ -1,0 +1,23 @@
+.user-menu {
+  min-width: 250px;
+  padding: 1rem;
+  border-radius: 8px;
+  color: #fff;
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .progress {
+    height: 8px;
+    background: #333;
+    border-radius: 6px;
+
+    .progress-bar {
+      border-radius: 6px;
+    }
+  }
+}

@@ -103,3 +103,19 @@
   background-size: 1rem rem;
   opacity: 1;
 }
+
+
+
+
+.profile-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+}

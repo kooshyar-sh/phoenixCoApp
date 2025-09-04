@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { DropdownDirective } from '../shared/directives/dropdown/dropdown.directive';
+import { UserMenuComponent } from '../userMenu/user-menu.component';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
-  imports: [DropdownDirective]
+  imports: [DropdownDirective, UserMenuComponent]
 })
 export class HeaderComponent implements OnInit {
   isMenuOpen = false;

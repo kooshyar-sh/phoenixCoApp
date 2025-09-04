@@ -1,0 +1,27 @@
+<div class="user-menu">
+  <div class="user-header d-flex align-items-center gap-2">
+    <img [src]="user.avatar" alt="Avatar" class="avatar" />
+    <div>
+      <h6 class="mb-0">{{ user.name }}</h6>
+      <small class="text-muted">{{ user.email }}</small>
+    </div>
+  </div>
+
+  <div class="user-body mt-3">
+    <div class="d-flex justify-content-between">
+      <span>Level {{ user.level }}</span>
+      <span>{{ user.progress }}%</span>
+    </div>
+    <div class="progress mt-1">
+      <div class="progress-bar bg-warning" role="progressbar"
+           [style.width.%]="user.progress"></div>
+    </div>
+  </div>
+
+  <div class="user-footer mt-3">
+    <button class="btn btn-sm btn-outline-light w-100"
+            (click)="increaseProgress()">
+      Simulate Progress
+    </button>
+  </div>
+</div>

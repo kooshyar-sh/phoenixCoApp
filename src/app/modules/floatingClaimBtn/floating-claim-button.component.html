@@ -1,0 +1,19 @@
+<div class="floating-claim-container">
+  <!-- دکمه اصلی -->
+  @if (!claimed) {
+  <button class="floating-btn" (click)="claim()">
+    <span class="emoji">🚀</span>
+    <span class="text">today claim</span>
+  </button>
+  }
+
+  <!-- متن XP هایی که پرواز میکنن -->
+  @for (xp of xpTexts; track xp.id) {
+  <div class="xp-fly" [style.left.px]="xp.left">XP</div>
+  }
+
+  <!-- نمایش نتیجه -->
+  @if (claimed && showClaimedText) {
+  <div class="claimed-text">+10 XP</div>
+  }
+</div>

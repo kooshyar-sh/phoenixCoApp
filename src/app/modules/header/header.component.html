@@ -29,20 +29,38 @@
     >
       <ul class="navbar-nav gap-3">
         <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
-        <li class="nav-item">
+        <!-- <li class="nav-item">
           <a class="nav-link" routerLink="/account">Account</a>
+        </li> -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/staking">DeFi</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/staking">Staking</a>
+          <a class="nav-link" routerLink="/staking">CeFi</a>
         </li>
-        <li class="nav-item">
+        <!-- <li class="nav-item">
           <a class="nav-link" routerLink="/swap">Swap</a>
-        </li>
+        </li> -->
       </ul>
     </div>
 
     <!-- سمت راست: دکمه‌ها -->
     <div class="d-none d-lg-flex align-items-center ms-auto">
+
+      <!-- پروفایل کاربر -->
+      <div class="custom-dropdown ms-3" appDropdown [triggerMode]="'hover'">
+        <button class="profile-btn">
+          <img
+            src="../../../assets/images/profile.jpg"
+            class="avatar"
+            alt="Profile"
+          />
+        </button>
+        <div class="custom-dropdown-menu">
+          <app-user-menu></app-user-menu>
+        </div>
+      </div>
+
       <!-- تغییر زبان -->
       <div class="custom-dropdown" appDropdown [triggerMode]="'hover'">
         <button class="lang-btn">🌐</button>
@@ -117,9 +135,10 @@
   <div class="offcanvas-body d-flex flex-column">
     <ul class="list-unstyled flex-grow-1">
       <li><a routerLink="/" class="nav-link">Home</a></li>
-      <li><a routerLink="/account" class="nav-link">Account</a></li>
-      <li><a routerLink="/staking" class="nav-link">Staking</a></li>
-      <li><a routerLink="/swap" class="nav-link">Swap</a></li>
+      <!-- <li><a routerLink="/account" class="nav-link">Account</a></li> -->
+      <li><a routerLink="/staking" class="nav-link">DeFi</a></li>
+      <li><a routerLink="/staking" class="nav-link">CeFi</a></li>
+      <!-- <li><a routerLink="/swap" class="nav-link">Swap</a></li> -->
     </ul>
 
     <!-- دکمه کانکت ولت پایین -->

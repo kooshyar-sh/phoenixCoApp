@@ -15,6 +15,7 @@ import { LoadingBarComponent } from '../../modules/shared/components/loading-bar
 import { HeaderComponent } from '../../modules/header/header.component';
 import { FooterComponent } from '../../modules/footer/footer.component';
 import { CryptoTickerComponent } from '../../modules/cryptoTicker/crypto-ticker.component';
+import { FloatingClaimButtonComponent } from '../../modules/floatingClaimBtn/floating-claim-button.component';
 
 @Component({
   selector: 'app-master',
@@ -25,7 +26,8 @@ import { CryptoTickerComponent } from '../../modules/cryptoTicker/crypto-ticker.
     RouterModule,
     HeaderComponent,
     FooterComponent,
-    CryptoTickerComponent
+    CryptoTickerComponent,
+    FloatingClaimButtonComponent
   ]
 })
 export class MasterComponent implements OnInit, OnDestroy {
