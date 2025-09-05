@@ -1,4 +1,4 @@
-<div class="token-stats card dark-card p-3">
+<div class="token-stats card main-card p-3">
   <div class="token-header mb-3">
     <div class="token-info">
       <img src="../../../assets/images/logo.png" alt="XPHX Logo" class="token-logo">
@@ -15,27 +15,27 @@
 
   <div class="stats-content">
     <div class="stats-grid">
-      <div class="stat-box">
+      <div class="stat-box item-card">
         <span class="label">Market Cap</span>
         <span class="value">${{ tokenData?.quote?.USD?.market_cap | number }}</span>
       </div>
-      <div class="stat-box">
+      <div class="stat-box item-card">
         <span class="label">Volume (24h)</span>
         <span class="value">${{ tokenData?.quote?.USD?.volume_24h | number }}</span>
       </div>
-      <div class="stat-box">
+      <div class="stat-box item-card">
         <span class="label">Circulating Supply</span>
         <span class="value">{{ tokenData?.circulating_supply | number }} XPHX</span>
       </div>
-      <div class="stat-box">
+      <div class="stat-box item-card">
         <span class="label">Total Supply</span>
         <span class="value">{{ tokenData?.total_supply | number }} XPHX</span>
       </div>
-      <div class="stat-box">
+      <div class="stat-box item-card">
         <span class="label">Holders</span>
         <span class="value">724</span>
       </div>
-      <div class="stat-box">
+      <div class="stat-box item-card">
         <span class="label">Max Supply</span>
         <span class="value">3,300,000 XPHX</span>
       </div>

@@ -3,19 +3,91 @@
 /* Importing Bootstrap SCSS file. */
 @use "bootstrap/scss/bootstrap" as *;
 
-/* حالت روشن و تاریک */
+/* حالت تاریک */
 body.dark-theme {
   background: #121212;
   color: #fff;
+
+  .text-muted {
+    color: #fff !important;
+  }
+
+  .main-card {
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 8px;
+  }
+
+  .item-card{
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+  }
 }
+
+/* حالت روشن */
 body.light-theme {
   background: #f8f9fa;
   color: #000;
-}
 
-body.dark-theme {
-  .text-muted {
-    color: #fff !important;
+  .main-card {
+    background: #fbfbfb;
+    color: #000;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  .item-card{
+    background: #f8f9fa; // خاکستری خیلی روشن
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  .glass-navbar {
+    background-color: rgb(137, 137, 137);
+  }
+
+  /* لایت مد برای token-stats */
+  .token-stats {
+    .stat-box {
+      .label {
+        color: #555; // خاکستری متوسط برای لیبل
+      }
+
+      .value {
+        color: #000; // مشکی برای مقدار
+      }
+    }
+
+    .token-price {
+      .price {
+        color: #000; // متن اصلی مشکی
+      }
+
+      .price-change.positive {
+        color: #28a745; // سبز برای مثبت
+      }
+      .price-change.negative {
+        color: #dc3545; // قرمز برای منفی
+      }
+    }
+
+    .chart-container {
+      .range-buttons {
+        button {
+          border: 1px solid #ccc;
+          color: #555;
+
+          &.active,
+          &:hover {
+            background: #ffd700;
+            color: #000;
+            border-color: #ffd700;
+          }
+        }
+      }
+    }
   }
 }
 
@@ -131,7 +203,7 @@ body.dark-theme {
 }
 
 .glass-navbar {
-  background: rgba(20, 20, 20, 0.6);
+  // background: rgba(20, 20, 20, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -154,13 +226,12 @@ body.dark-theme {
     display: block;
     position: absolute;
     top: 100%;
-    left: 0;
+    right: 0;
     min-width: max-content; /* عرض بر اساس محتوا */
     width: auto; /* عرض خودکار */
     padding: 0.5rem 0.8rem; /* پدینگ چپ و راست */
     margin-top: 0.25rem;
-    border: 1px solid #ffd700;
-    border-radius: 8px;
+    border: 1px solid #ffd700 !important;
     box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); /* shadow کمتر */
     z-index: 1000;
     opacity: 0;
@@ -168,16 +239,6 @@ body.dark-theme {
     visibility: hidden;
     transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out,
       visibility 0.2s;
-
-    /* تغییر رنگ بر اساس تم */
-    body.light-theme & {
-      background: #fff;
-      color: #000;
-    }
-    body.dark-theme & {
-      background: #000;
-      color: #fff;
-    }
   }
 
   &.open .custom-dropdown-menu {
@@ -188,7 +249,7 @@ body.dark-theme {
 }
 
 .custom-dropdown-item {
-  padding: 0.5rem 0.3rem; /* پدینگ کمتر برای آیتم‌ها */
+  padding: 0.5rem; /* پدینگ کمتر برای آیتم‌ها */
   cursor: pointer;
   transition: background 0.2s;
   white-space: nowrap; /* جلوگیری از شکسته شدن متن */
@@ -196,18 +257,11 @@ body.dark-theme {
   &:hover {
     background: rgba(255, 215, 0, 0.15);
     color: #ffd700;
+    border-radius: 5px;
   }
 }
 
 .token-stats {
-  background: #1e1e1e;
-  border: 1px solid #333;
-  border-radius: 12px;
-
-  &.dark-card {
-    background: #1a1a1a;
-    color: #fff;
-  }
 
   .token-header {
     display: flex;
@@ -303,9 +357,6 @@ body.dark-theme {
   }
 
   .stat-box {
-    background: #252525;
-    border: 1px solid #333;
-    border-radius: 8px;
     padding: 1rem;
     text-align: center;
 
@@ -441,57 +492,6 @@ body.dark-theme {
         button {
           flex: 1;
           min-width: 60px;
-        }
-      }
-    }
-  }
-}
-
-/* لایت مد برای token-stats */
-body.light-theme {
-  .token-stats {
-    background: #fff; // کارت سفید
-    border: 1px solid #ddd;
-    color: #000; // متن مشکی
-
-    .stat-box {
-      background: #f8f9fa; // خاکستری خیلی روشن
-      border: 1px solid #ddd;
-
-      .label {
-        color: #555; // خاکستری متوسط برای لیبل
-      }
-
-      .value {
-        color: #000; // مشکی برای مقدار
-      }
-    }
-
-    .token-price {
-      .price {
-        color: #000; // متن اصلی مشکی
-      }
-
-      .price-change.positive {
-        color: #28a745; // سبز برای مثبت
-      }
-      .price-change.negative {
-        color: #dc3545; // قرمز برای منفی
-      }
-    }
-
-    .chart-container {
-      .range-buttons {
-        button {
-          border: 1px solid #ccc;
-          color: #555;
-
-          &.active,
-          &:hover {
-            background: #ffd700;
-            color: #000;
-            border-color: #ffd700;
-          }
         }
       }
     }
