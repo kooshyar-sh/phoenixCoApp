@@ -4,6 +4,7 @@ import { HomeRoutingModule } from './home-routing.module';
 import { PageTwoComponent } from './pages/page-two/page-two.component';
 import { TokenStatsComponent } from "../../modules/XphxState/token-stats.component";
 import { AboutPhoenixComponent } from '../../modules/aboutPhoenix/about-phoenix.component';
+import { BlockPartners } from '../../modules/blocks/block-partners/block-partners/block-partners';
 
 @NgModule({
   declarations: [
@@ -13,7 +14,8 @@ import { AboutPhoenixComponent } from '../../modules/aboutPhoenix/about-phoenix.
     CommonModule,
     HomeRoutingModule,
     TokenStatsComponent,
-    AboutPhoenixComponent  
+    AboutPhoenixComponent,
+    BlockPartners
 ]
 })
 export class HomeModule {}

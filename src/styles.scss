@@ -100,7 +100,8 @@ body.light-theme {
     }
   }
 
-  .contract , .copy-btn {
+  .contract,
+  .copy-btn {
     --bs-text-opacity: 1;
     color: var(--bs-secondary-color) !important;
   }
@@ -508,6 +509,66 @@ body.light-theme {
           min-width: 60px;
         }
       }
+    }
+  }
+}
+
+
+
+// block-partners Styles
+.partners {
+  .swiper-container-partners {
+    width: 100%;
+    padding: 20px 0;
+
+    .swiper-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .partner-box {
+        transition: all 0.3s ease;
+        filter: grayscale(100%);
+        opacity: 0.5;
+
+        img {
+          max-height: 80px;
+          max-width: 100%;
+        }
+
+        &.active {
+          filter: grayscale(0);
+          opacity: 1;
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+
+  /* کاستوم استایل برای pagination */
+  .swiper-pagination-partners {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    .custom-bullet {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #555;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .custom-bullet-active {
+      width: 22px; 
+      height: 10px; 
+      border-radius: 12px; 
+      background: #ffd600;
+      opacity: 1;
     }
   }
 }

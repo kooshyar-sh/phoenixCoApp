@@ -1,0 +1,20 @@
+<section class="partners my-5">
+  <div class="title-section">
+    <div class="text-container">
+      <h3 class="gold-text">Our Partners</h3>
+    </div>
+  </div>
+
+  <div #swiperContainer class="swiper swiper-container-partners">
+    <div class="swiper-wrapper">
+      @for (partner of partners; track partner.alt) {
+        <div class="swiper-slide">
+          <div class="partner-box">
+            <img [src]="partner.image" [alt]="partner.alt" />
+          </div>
+        </div>
+      }
+    </div>
+    <div class="swiper-pagination-partners"></div>
+  </div>
+</section>

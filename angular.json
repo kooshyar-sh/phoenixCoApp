@@ -26,16 +26,14 @@
             "outputPath": "dist/phoenix-co-app",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": [
-              "zone.js",
-              "@angular/localize/init"
-            ],
+            "polyfills": ["zone.js", "@angular/localize/init"],
             "tsConfig": "tsconfig.app.json",
             "assets": ["src/favicon.ico", "src/assets"],
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.scss",
-               "src/assets/phoenixco-font/iconly.css"
+              "src/assets/phoenixco-font/iconly.css",
+              "node_modules/swiper/swiper-bundle.min.css"
             ],
             "scripts": []
           },
