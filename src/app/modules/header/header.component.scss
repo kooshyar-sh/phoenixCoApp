@@ -104,9 +104,6 @@
   opacity: 1;
 }
 
-
-
-
 .profile-btn {
   background: transparent;
   border: none;
@@ -119,10 +116,6 @@
     border-radius: 50%;
   }
 }
-
-
-
-
 
 .toggle-nav {
   position: relative;
@@ -167,37 +160,27 @@
 /* حالت موبایل */
 @media (max-width: 991px) {
   .toggle-nav {
-    width: 80%;        // عرض بیشتر بگیره
-    max-width: 300px;  // حداکثر عرض برای زیبایی
+    width: 80%; // عرض بیشتر بگیره
+    max-width: 300px; // حداکثر عرض برای زیبایی
     margin: 0 auto 1rem auto; // بیاد وسط و پایینش فاصله داشته باشه
-    height: 42px;      // کمی بلندتر
+    height: 42px; // کمی بلندتر
 
     .toggle-btn {
-      font-size: 1rem;  // بزرگ‌تر برای موبایل
+      font-size: 1rem; // بزرگ‌تر برای موبایل
     }
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-.sticky-content.fixed {
+@media (min-width: 992px) {
+  .sticky-content.fixed {
     position: fixed;
     right: 0;
     left: 0;
-    opacity: 1;
     transform: translateY(0);
     z-index: 1051;
     box-shadow: #0000001a 0 0 10px !important;
-}
-.sticky-content.fix-top {
+  }
+  .sticky-content.fix-top {
     top: 0;
+  }
 }
