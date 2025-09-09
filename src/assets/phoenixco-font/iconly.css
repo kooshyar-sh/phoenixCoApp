@@ -7,12 +7,8 @@
   font-family: "Iconly";
   font-style: normal;
   font-weight: 400;
-  src: url("/assets/phoenixco-font/iconly.eot");
-  src: url("/assets/phoenixco-font/iconly.eot?#iefix") format("embedded-opentype"),
-       url("/assets/phoenixco-font/iconly.woff2") format("woff2"),
-       url("/assets/phoenixco-font/iconly.woff") format("woff"),
-       url("/assets/phoenixco-font/iconly.ttf") format("truetype"),
-       url("/assets/phoenixco-font/iconly.svg#Iconly") format("svg");
+  src: url("./iconly.eot?1757410348748");
+  src: url("./iconly.eot?#iefix") format("embedded-opentype"), url("./iconly.woff2?1757410348748") format("woff2"), url("./iconly.woff?1757410348748") format("woff"), url("./iconly.ttf?1757410348748") format("truetype"), url("./iconly.svg?1757410348748#Iconly") format("svg");
 }
 
 [class="icon"], [class^="icon-"], [class*=" icon-"] {
@@ -29,4 +25,12 @@
 
 .icon-menu:before {
   content: "\e000";
+}
+
+.icon-language:before {
+  content: "\e001";
+}
+
+.icon-content-copy:before {
+  content: "\e002";
 }

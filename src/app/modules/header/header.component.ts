@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { DropdownDirective } from '../shared/directives/dropdown/dropdown.directive';
 import { UserMenuComponent } from '../userMenu/user-menu.component';
+import { MasterService } from '../../core/services/master.service';
 
 @Component({
   selector: 'app-header',
@@ -8,14 +9,20 @@ import { UserMenuComponent } from '../userMenu/user-menu.component';
   styleUrls: ['./header.component.scss'],
   imports: [DropdownDirective, UserMenuComponent]
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit , AfterViewInit{
   isMenuOpen = false;
   isDarkMode = true;
 
   activeTab: 'defi' | 'cefi' = 'cefi';
 
+  public headerHeight: number = 0;
 
-  constructor() {}
+  @ViewChild('stickyMenu') stickyMenu!: ElementRef;
+  @ViewChild('observerTrigger') observerTrigger!: ElementRef;
+  private observer!: IntersectionObserver;
+
+
+  constructor(public master: MasterService) {}
 
   toggleTheme() {
     this.isDarkMode = !this.isDarkMode;
@@ -24,4 +31,28 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {}
+
+  ngAfterViewInit(): void {
+    this.headerHeight = this.stickyMenu.nativeElement.offsetHeight;
+
+    this.master.setHeaderMenuHeight(this.headerHeight);
+
+          this.observer = new IntersectionObserver(
+        ([entry]) => {
+          const isVisible = entry.isIntersecting;
+          const el = this.stickyMenu.nativeElement as HTMLElement;
+
+          if (!isVisible) {
+            el.classList.add('fixed');
+          } else {
+            el.classList.remove('fixed');
+          }
+        },
+        {
+          threshold: 0.1
+        }
+      );
+
+      this.observer.observe(this.observerTrigger.nativeElement);
+  }
 }

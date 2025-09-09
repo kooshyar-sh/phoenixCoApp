@@ -1,4 +1,5 @@
-<nav class="navbar navbar-expand-lg navbar-dark glass-navbar px-3">
+<div #observerTrigger></div>
+<nav class="navbar navbar-expand-lg navbar-dark glass-navbar px-3 sticky-content fix-top sticky-header" #stickyMenu>
   <div class="container">
     <!-- لوگو + نام برند -->
     <a class="navbar-brand d-flex align-items-center me-3" routerLink="/">
@@ -135,9 +136,7 @@
 <!-- منوی موبایل -->
 <div class="offcanvas offcanvas-end" [class.show]="isMenuOpen" tabindex="-1">
   <!-- هدر موبایل -->
-  <div
-    class="offcanvas-header d-flex align-items-center justify-content-between"
-  >
+  <div class="offcanvas-header d-flex align-items-center justify-content-between">
     <a class="navbar-brand d-flex align-items-center" routerLink="/">
       <img
         src="../../../assets/images/logo.png"
@@ -176,7 +175,6 @@
     </div>
   </div>
 
-  <!-- بدنه منو -->
   <!-- بدنه منو -->
   <div class="offcanvas-body d-flex flex-column">
     <!-- دکمه‌های سوییچ DeFi / CeFi -->

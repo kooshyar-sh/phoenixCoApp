@@ -177,3 +177,27 @@
     }
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+.sticky-content.fixed {
+    position: fixed;
+    right: 0;
+    left: 0;
+    opacity: 1;
+    transform: translateY(0);
+    z-index: 1051;
+    box-shadow: #0000001a 0 0 10px !important;
+}
+.sticky-content.fix-top {
+    top: 0;
+}

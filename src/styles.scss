@@ -19,7 +19,12 @@ body.dark-theme {
     border-radius: 8px;
   }
 
-  .item-card{
+  .main-bg {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  .item-card {
     background: #252525;
     border: 1px solid #333;
     border-radius: 8px;
@@ -38,7 +43,12 @@ body.light-theme {
     border-radius: 8px;
   }
 
-  .item-card{
+  .main-bg {
+    background: #fbfbfb;
+    color: #000;
+  }
+
+  .item-card {
     background: #f8f9fa; // خاکستری خیلی روشن
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -88,6 +98,11 @@ body.light-theme {
         }
       }
     }
+  }
+
+  .contract , .copy-btn {
+    --bs-text-opacity: 1;
+    color: var(--bs-secondary-color) !important;
   }
 }
 
@@ -262,7 +277,6 @@ body.light-theme {
 }
 
 .token-stats {
-
   .token-header {
     display: flex;
     flex-direction: column;
