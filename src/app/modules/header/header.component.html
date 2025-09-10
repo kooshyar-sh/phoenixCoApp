@@ -1,5 +1,8 @@
 <div #observerTrigger></div>
-<nav class="navbar navbar-expand-lg navbar-dark glass-navbar px-3 sticky-content fix-top sticky-header" #stickyMenu>
+<nav
+  class="navbar navbar-expand-lg navbar-dark glass-navbar px-3 sticky-content fix-top sticky-header"
+  #stickyMenu
+>
   <div class="container">
     <!-- لوگو + نام برند -->
     <a class="navbar-brand d-flex align-items-center me-3" routerLink="/">
@@ -25,7 +28,9 @@
     </button>
 
     <!-- منوی دسکتاپ (وسط) -->
-    <div class="collapse navbar-collapse d-none d-lg-flex px-4 justify-content-center">
+    <div
+      class="collapse navbar-collapse d-none d-lg-flex px-4 justify-content-center"
+    >
       <ul class="navbar-nav gap-3 align-items-center">
         <!-- دکمه‌های اسلایدی -->
         <!-- <li class="nav-item">
@@ -67,18 +72,34 @@
           <a class="nav-link" routerLink="/saving">Saving</a>
         </li>
         } -->
-        <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/about">About</a>
+          <a class="nav-link" routerLink="/">
+            <i class="icon-home-2"></i> Home
+          </a>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link" routerLink="/contact">Contact</a>
+          <a class="nav-link" routerLink="/about">
+            <i class="icon-information"></i> About
+          </a>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link" routerLink="/staking">Staking</a>
+          <a class="nav-link" routerLink="/contact">
+            <i class="icon-contact-phone"></i> Contact
+          </a>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link" routerLink="/saving">Saving</a>
+          <a class="nav-link" routerLink="/staking">
+            <i class="icon-bar-chart-2"></i> Staking
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/saving">
+            <i class="icon-money-bag-dollar"></i> Saving
+          </a>
         </li>
 
         <!-- منوی DeFi -->
@@ -161,7 +182,6 @@
       <button class="btn connect-button">
         <span>Launch Web3</span>
       </button>
-
     </div>
   </div>
 </nav>
@@ -169,7 +189,9 @@
 <!-- منوی موبایل -->
 <div class="offcanvas offcanvas-end" [class.show]="isMenuOpen" tabindex="-1">
   <!-- هدر موبایل -->
-  <div class="offcanvas-header d-flex align-items-center justify-content-between">
+  <div
+    class="offcanvas-header d-flex align-items-center justify-content-between"
+  >
     <a class="navbar-brand d-flex align-items-center" routerLink="/">
       <img
         src="../../../assets/images/logo.png"
@@ -240,11 +262,23 @@
     </ul>
     } -->
     <ul class="list-unstyled flex-grow-1">
-      <li><a routerLink="/" class="nav-link">Home</a></li>
-      <li><a routerLink="/about" class="nav-link">About</a></li>
-      <li><a routerLink="/contact" class="nav-link">Contact</a></li>
-      <li><a routerLink="/staking" class="nav-link">Staking</a></li>
-      <li><a routerLink="/saving" class="nav-link">Saving</a></li>
+      <li>
+        <a routerLink="/" class="nav-link">
+          <i class="icon-home-2"></i> Home
+        </a>
+      </li>
+      <li><a routerLink="/about" class="nav-link">
+        <i class="icon-information"></i> About
+      </a></li>
+      <li><a routerLink="/contact" class="nav-link">
+        <i class="icon-contact-phone"></i> Contact
+      </a></li>
+      <li><a routerLink="/staking" class="nav-link">
+        <i class="icon-bar-chart-2"></i> Staking
+      </a></li>
+      <li><a routerLink="/saving" class="nav-link">
+        <i class="icon-money-bag-dollar"></i> Saving
+      </a></li>
     </ul>
 
     <!-- منوی DeFi -->
@@ -265,6 +299,5 @@
     <div class="mt-auto">
       <button class="btn connect-button w-100">🔌 Launch Web3</button>
     </div>
-
   </div>
 </div>

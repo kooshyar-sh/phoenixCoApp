@@ -22,16 +22,16 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/contact/contact.component').then(c => c.ContactComponent)
       },
-      // {
-      //   path: 'staking',
-      //   loadComponent: () =>
-      //     import('./pages/staking/staking.component').then(c => c.StakingComponent)
-      // },
-      // {
-      //   path: 'saving',
-      //   loadComponent: () =>
-      //     import('./pages/saving/saving.component').then(c => c.SavingComponent)
-      // }
+      {
+        path: 'staking',
+        loadComponent: () =>
+          import('./pages/staking/staking.component').then(c => c.StakingComponent)
+      },
+      {
+        path: 'saving',
+        loadComponent: () =>
+          import('./pages/saving/saving.component').then(c => c.SavingComponent)
+      }
     ]
   },
   { path: '**', redirectTo: '' }

@@ -10,7 +10,7 @@
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { LoadingBarComponent } from '../../modules/shared/components/loading-bar/loading-bar.component';
 import { HeaderComponent } from '../../modules/header/header.component';
 import { FooterComponent } from '../../modules/footer/footer.component';
@@ -22,6 +22,7 @@ import { ScrollTopBtnComponent } from '../../modules/shared/components/float-btn
   selector: 'app-master',
   templateUrl: './master.component.html',
   styleUrls: ['./master.component.scss'],
+  standalone: true,
   imports:[
     LoadingBarComponent,
     RouterModule,
