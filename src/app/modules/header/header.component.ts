@@ -13,7 +13,7 @@ export class HeaderComponent implements OnInit , AfterViewInit{
   isMenuOpen = false;
   isDarkMode = true;
 
-  activeTab: 'defi' | 'cefi' = 'cefi';
+  // activeTab: 'defi' | 'cefi' = 'cefi';
 
   public headerHeight: number = 0;
 

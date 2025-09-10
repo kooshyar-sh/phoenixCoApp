@@ -137,6 +137,62 @@ body.light-theme {
   color: #000;
 }
 
+
+
+.connect-button {
+  background-color: #ffd700 !important; /* طلایی پیش‌فرض */
+  color: #000 !important;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* افکت هاور اصلی */
+.connect-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: skewX(-20deg);
+  z-index: -1;
+}
+
+/* انیمیشن هنگام هاور */
+.connect-button:hover::before {
+  animation: shine 1.5s ease-in-out forwards;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* افکت کوچیک شدن و سایه */
+.connect-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+}
+
+
 /* offcanvas موبایل */
 .offcanvas {
   background-color: #1c1c1c;

@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { NewsletterComponent } from '../newsLetter/newsletter.component';
 // import { IMasterInfo } from 'src/app/interfaces/master-page/MasterInfo';
 // import { MasterService } from 'src/app/services/master.service';
 
@@ -6,6 +7,7 @@ import { Component, Input } from '@angular/core';
     selector: 'app-footer',
     templateUrl: './footer.component.html',
     styleUrls: ['./footer.component.scss'],
+    imports:[NewsletterComponent]
 })
 export class FooterComponent {
 

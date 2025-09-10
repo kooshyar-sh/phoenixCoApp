@@ -25,10 +25,10 @@
     </button>
 
     <!-- منوی دسکتاپ (وسط) -->
-    <div class="collapse navbar-collapse d-none d-lg-flex px-4">
+    <div class="collapse navbar-collapse d-none d-lg-flex px-4 justify-content-center">
       <ul class="navbar-nav gap-3 align-items-center">
         <!-- دکمه‌های اسلایدی -->
-        <li class="nav-item">
+        <!-- <li class="nav-item">
           <div class="toggle-nav">
             <button
               class="toggle-btn"
@@ -49,10 +49,10 @@
               [style.left.%]="activeTab === 'cefi' ? 0 : 50"
             ></div>
           </div>
-        </li>
+        </li> -->
 
         <!-- منوی CeFi -->
-        @if (activeTab === 'cefi') {
+        <!-- @if (activeTab === 'cefi') {
         <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/about">About</a>
@@ -66,10 +66,23 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/saving">Saving</a>
         </li>
-        }
+        } -->
+        <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/staking">Staking</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/saving">Saving</a>
+        </li>
 
         <!-- منوی DeFi -->
-        @if (activeTab === 'defi') {
+        <!-- @if (activeTab === 'defi') {
         <li class="nav-item">
           <a class="nav-link" routerLink="/item1">Item1</a>
         </li>
@@ -79,7 +92,7 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/item3">Item3</a>
         </li>
-        }
+        } -->
       </ul>
     </div>
 
@@ -104,7 +117,7 @@
       </button>
 
       <!-- پروفایل (فقط در CeFi نمایش داده میشه) -->
-      @if (activeTab === 'cefi') {
+      <!-- @if (activeTab === 'cefi') {
       <div
         class="custom-dropdown me-3 ms-2"
         appDropdown
@@ -121,14 +134,34 @@
           <app-user-menu></app-user-menu>
         </div>
       </div>
-      }
+      } -->
+      <div
+        class="custom-dropdown me-3 ms-2"
+        appDropdown
+        [triggerMode]="'hover'"
+      >
+        <button class="profile-btn">
+          <img
+            src="../../../assets/images/profile.jpg"
+            class="avatar"
+            alt="Profile"
+          />
+        </button>
+        <div class="custom-dropdown-menu main-card">
+          <app-user-menu></app-user-menu>
+        </div>
+      </div>
 
       <!-- دکمه Connect Wallet -->
-      @if (activeTab === 'defi') {
+      <!-- @if (activeTab === 'defi') {
       <button class="btn connect-button">
         <span>Connect Wallet</span>
       </button>
-      }
+      } -->
+      <button class="btn connect-button">
+        <span>Launch Web3</span>
+      </button>
+
     </div>
   </div>
 </nav>
@@ -178,7 +211,7 @@
   <!-- بدنه منو -->
   <div class="offcanvas-body d-flex flex-column">
     <!-- دکمه‌های سوییچ DeFi / CeFi -->
-    <div class="toggle-nav mb-3">
+    <!-- <div class="toggle-nav mb-3">
       <button
         class="toggle-btn"
         [class.active]="activeTab === 'cefi'"
@@ -194,10 +227,10 @@
         DeFi
       </button>
       <div class="slider" [style.left.%]="activeTab === 'cefi' ? 0 : 50"></div>
-    </div>
+    </div> -->
 
     <!-- منوی CeFi -->
-    @if (activeTab === 'cefi') {
+    <!-- @if (activeTab === 'cefi') {
     <ul class="list-unstyled flex-grow-1">
       <li><a routerLink="/" class="nav-link">Home</a></li>
       <li><a routerLink="/about" class="nav-link">About</a></li>
@@ -205,22 +238,33 @@
       <li><a routerLink="/staking" class="nav-link">Staking</a></li>
       <li><a routerLink="/saving" class="nav-link">Saving</a></li>
     </ul>
-    }
+    } -->
+    <ul class="list-unstyled flex-grow-1">
+      <li><a routerLink="/" class="nav-link">Home</a></li>
+      <li><a routerLink="/about" class="nav-link">About</a></li>
+      <li><a routerLink="/contact" class="nav-link">Contact</a></li>
+      <li><a routerLink="/staking" class="nav-link">Staking</a></li>
+      <li><a routerLink="/saving" class="nav-link">Saving</a></li>
+    </ul>
 
     <!-- منوی DeFi -->
-    @if (activeTab === 'defi') {
+    <!-- @if (activeTab === 'defi') {
     <ul class="list-unstyled flex-grow-1">
       <li><a routerLink="/item1" class="nav-link">Item1</a></li>
       <li><a routerLink="/item2" class="nav-link">Item2</a></li>
       <li><a routerLink="/item3" class="nav-link">Item3</a></li>
     </ul>
-    }
+    } -->
 
     <!-- دکمه کانکت ولت فقط برای DeFi -->
-    @if (activeTab === 'defi') {
+    <!-- @if (activeTab === 'defi') {
     <div class="mt-auto">
       <button class="btn connect-button w-100">🔌 Connect Wallet</button>
     </div>
-    }
+    } -->
+    <div class="mt-auto">
+      <button class="btn connect-button w-100">🔌 Launch Web3</button>
+    </div>
+
   </div>
 </div>

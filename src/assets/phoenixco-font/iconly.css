@@ -7,8 +7,8 @@
   font-family: "Iconly";
   font-style: normal;
   font-weight: 400;
-  src: url("./iconly.eot?1757410348748");
-  src: url("./iconly.eot?#iefix") format("embedded-opentype"), url("./iconly.woff2?1757410348748") format("woff2"), url("./iconly.woff?1757410348748") format("woff"), url("./iconly.ttf?1757410348748") format("truetype"), url("./iconly.svg?1757410348748#Iconly") format("svg");
+  src: url("./iconly.eot?1757437126306");
+  src: url("./iconly.eot?#iefix") format("embedded-opentype"), url("./iconly.woff2?1757437126306") format("woff2"), url("./iconly.woff?1757437126306") format("woff"), url("./iconly.ttf?1757437126306") format("truetype"), url("./iconly.svg?1757437126306#Iconly") format("svg");
 }
 
 [class="icon"], [class^="icon-"], [class*=" icon-"] {
@@ -33,4 +33,8 @@
 
 .icon-content-copy:before {
   content: "\e002";
+}
+
+.icon-email:before {
+  content: "\e003";
 }
