@@ -73,31 +73,36 @@
         </li>
         } -->
         <li class="nav-item">
-          <a class="nav-link" routerLink="/">
+          <a
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: true }"
+            routerLinkActive="active"
+            routerLink="/"
+          >
             <i class="icon-home-2"></i> Home
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/about">
+          <a class="nav-link" routerLinkActive="active" routerLink="/about">
             <i class="icon-information"></i> About
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/contact">
+          <a class="nav-link" routerLinkActive="active" routerLink="/contact">
             <i class="icon-contact-phone"></i> Contact
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/staking">
+          <a class="nav-link" routerLinkActive="active" routerLink="/staking">
             <i class="icon-bar-chart-2"></i> Staking
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/saving">
+          <a class="nav-link" routerLinkActive="active" routerLink="/saving">
             <i class="icon-money-bag-dollar"></i> Saving
           </a>
         </li>
@@ -119,6 +124,8 @@
 
     <!-- سمت راست: دکمه‌ها -->
     <div class="d-none d-lg-flex align-items-center ms-auto">
+      <app-search-bar class="me-3"></app-search-bar>
+
       <!-- تغییر زبان -->
       <div class="custom-dropdown" appDropdown [triggerMode]="'hover'">
         <button class="lang-btn">🌐</button>
@@ -199,7 +206,7 @@
         height="30"
         class="me-2"
       />
-      <span class="fw-bold">PhoenixCo</span>
+      <span class="fw-bold gold-text">PhoenixCo</span>
     </a>
 
     <div class="d-flex align-items-center">
@@ -232,6 +239,10 @@
 
   <!-- بدنه منو -->
   <div class="offcanvas-body d-flex flex-column">
+    <div class="mb-3">
+      <app-search-bar></app-search-bar>
+    </div>
+
     <!-- دکمه‌های سوییچ DeFi / CeFi -->
     <!-- <div class="toggle-nav mb-3">
       <button
@@ -263,22 +274,35 @@
     } -->
     <ul class="list-unstyled flex-grow-1">
       <li>
-        <a routerLink="/" class="nav-link">
+        <a
+          routerLink="/"
+          class="nav-link"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
           <i class="icon-home-2"></i> Home
         </a>
       </li>
-      <li><a routerLink="/about" class="nav-link">
-        <i class="icon-information"></i> About
-      </a></li>
-      <li><a routerLink="/contact" class="nav-link">
-        <i class="icon-contact-phone"></i> Contact
-      </a></li>
-      <li><a routerLink="/staking" class="nav-link">
-        <i class="icon-bar-chart-2"></i> Staking
-      </a></li>
-      <li><a routerLink="/saving" class="nav-link">
-        <i class="icon-money-bag-dollar"></i> Saving
-      </a></li>
+      <li>
+        <a routerLink="/about" class="nav-link" routerLinkActive="active">
+          <i class="icon-information"></i> About
+        </a>
+      </li>
+      <li>
+        <a routerLink="/contact" class="nav-link" routerLinkActive="active">
+          <i class="icon-contact-phone"></i> Contact
+        </a>
+      </li>
+      <li>
+        <a routerLink="/staking" class="nav-link" routerLinkActive="active">
+          <i class="icon-bar-chart-2"></i> Staking
+        </a>
+      </li>
+      <li>
+        <a routerLink="/saving" class="nav-link" routerLinkActive="active">
+          <i class="icon-money-bag-dollar"></i> Saving
+        </a>
+      </li>
     </ul>
 
     <!-- منوی DeFi -->

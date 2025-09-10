@@ -64,6 +64,10 @@ body.light-theme {
     background-color: rgb(137, 137, 137);
   }
 
+  .offcanvas {
+    background-color: rgb(137, 137, 137);
+  }
+
   /* لایت مد برای token-stats */
   .token-stats {
     .stat-box {
@@ -117,6 +121,23 @@ body.light-theme {
     color: #ffd700;
     border-color: #ddd;
   }
+
+  .search-wrapper {
+    background: #fbfbfb;
+    border: 1px solid #ddd;
+
+    &:hover {
+      border-color: #ffd700;
+    }
+
+    .search-input {
+      color: #000;
+    }
+
+    .search-icon {
+      color: #555;
+    }
+  }
 }
 
 .gold-text {
@@ -135,6 +156,11 @@ body.light-theme {
   transition: color 0.2s;
   cursor: pointer;
 }
+
+.nav-item .nav-link.active {
+  color: #ffd700 ;
+}
+
 .navbar-nav .nav-link:hover {
   color: #ffd700;
 }
@@ -206,6 +232,7 @@ body.light-theme {
 .offcanvas {
   background-color: #1c1c1c;
   color: #fff;
+  width: 100%;
 }
 
 .offcanvas .nav-link {
@@ -673,5 +700,47 @@ body.light-theme {
   &.show {
     opacity: 1;
     visibility: visible;
+  }
+}
+
+// search-bar styles
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 4px 12px;
+  transition: border 0.3s ease;
+  width: 200px;
+
+  &:hover {
+    border: 1px solid #ffd700;
+  }
+
+  .search-icon {
+    color: #aaa;
+    margin-right: 8px;
+    font-size: 16px;
+  }
+
+  .search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 14px;
+
+    &::placeholder {
+      color: #888;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .search-wrapper {
+    width: 100%;
   }
 }

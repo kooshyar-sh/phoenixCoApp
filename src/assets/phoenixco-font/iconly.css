@@ -7,8 +7,8 @@
   font-family: "Iconly";
   font-style: normal;
   font-weight: 400;
-  src: url("./iconly.eot?1757514351615");
-  src: url("./iconly.eot?#iefix") format("embedded-opentype"), url("./iconly.woff2?1757514351615") format("woff2"), url("./iconly.woff?1757514351615") format("woff"), url("./iconly.ttf?1757514351615") format("truetype"), url("./iconly.svg?1757514351615#Iconly") format("svg");
+  src: url("./iconly.eot?1757515902809");
+  src: url("./iconly.eot?#iefix") format("embedded-opentype"), url("./iconly.woff2?1757515902809") format("woff2"), url("./iconly.woff?1757515902809") format("woff"), url("./iconly.ttf?1757515902809") format("truetype"), url("./iconly.svg?1757515902809#Iconly") format("svg");
 }
 
 [class="icon"], [class^="icon-"], [class*=" icon-"] {
@@ -81,4 +81,8 @@
 
 .icon-contact-phone:before {
   content: "\e00e";
+}
+
+.icon-search:before {
+  content: "\e00f";
 }

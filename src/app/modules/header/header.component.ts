@@ -2,15 +2,15 @@ import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angula
 import { DropdownDirective } from '../shared/directives/dropdown/dropdown.directive';
 import { UserMenuComponent } from '../userMenu/user-menu.component';
 import { MasterService } from '../../core/services/master.service';
-import { Router, RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { SearchBarComponent } from '../shared/components/search-bar/search-bar.component';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [DropdownDirective, UserMenuComponent, RouterModule]
+  imports: [DropdownDirective, UserMenuComponent, RouterModule,SearchBarComponent]
 })
 export class HeaderComponent implements OnInit , AfterViewInit{
   isMenuOpen = false;
