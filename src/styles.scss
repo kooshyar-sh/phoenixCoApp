@@ -29,6 +29,12 @@ body.dark-theme {
     border: 1px solid #333;
     border-radius: 8px;
   }
+
+  .scroll-top {
+    background: #252525;
+    color: #ffd700;
+    border-color: #444;
+  }
 }
 
 /* حالت روشن */
@@ -105,6 +111,12 @@ body.light-theme {
     --bs-text-opacity: 1;
     color: var(--bs-secondary-color) !important;
   }
+
+  .scroll-top {
+    background: #fbfbfb;
+    color: #ffd700;
+    border-color: #ddd;
+  }
 }
 
 .gold-text {
@@ -136,8 +148,6 @@ body.light-theme {
   background-color: #ffd700;
   color: #000;
 }
-
-
 
 .connect-button {
   background-color: #ffd700 !important; /* طلایی پیش‌فرض */
@@ -191,7 +201,6 @@ body.light-theme {
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
 }
-
 
 /* offcanvas موبایل */
 .offcanvas {
@@ -569,8 +578,6 @@ body.light-theme {
   }
 }
 
-
-
 // block-partners Styles
 .partners {
   .swiper-container-partners {
@@ -620,11 +627,51 @@ body.light-theme {
     }
 
     .custom-bullet-active {
-      width: 22px; 
-      height: 10px; 
-      border-radius: 12px; 
+      width: 22px;
+      height: 10px;
+      border-radius: 12px;
       background: #ffd600;
       opacity: 1;
     }
+  }
+}
+
+// scrol-top-btn styles
+.scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--btn-bg, #1a1a1a);
+  color: var(--btn-color, #fff);
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+  z-index: 999;
+
+  i {
+    font-size: 20px;
+  }
+
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
   }
 }

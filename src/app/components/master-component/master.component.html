@@ -7,13 +7,14 @@
   <app-header></app-header>
   }
 
-  <app-floating-claim-button></app-floating-claim-button>
-
   <router-outlet></router-outlet>
-
+  
   @if (showHeaderAndFooter) {
-  <app-footer></app-footer>
+    <app-footer></app-footer>
   }
+
+  <app-floating-claim-button></app-floating-claim-button>
+  <scroll-top-btn></scroll-top-btn>
 
   <!-- bottome nav fixed -->
   <div class="bottom-nav">
