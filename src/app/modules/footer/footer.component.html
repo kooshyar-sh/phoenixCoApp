@@ -1,1 +1,51 @@
-<app-newsletter></app-newsletter>
+<footer class="main-card py-5">
+  <div class="container">
+    <div class="row gy-4 align-items-start">
+      
+      <!-- ستون چپ: لوگو + توضیح -->
+      <div class="col-12 col-md-4 text-center text-md-start">
+        <div class="d-flex align-items-center mb-2 justify-content-center justify-content-md-start">
+          <img
+            src="../../../assets/images/logo.png"
+            alt="PhoenixCo Logo"
+            height="50"
+            class="me-2"
+          />
+          <span class="fw-bold gold-text fs-5">PhoenixCo</span>
+        </div>
+        <p class="small text-muted">
+          First blockchain-based investment company
+        </p>
+      </div>
+
+      <!-- ستون وسط: Newsletter -->
+      <div class="col-12 col-md-6">
+        
+        <app-newsletter></app-newsletter>
+      </div>
+
+      <!-- ستون راست: لینک‌ها -->
+      <div class="col-12 col-md-2 text-center text-md-start">
+        <h6 class="fw-bold mb-3 gold-text">Quick Links</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a routerLink="/about"><i class="icon-information me-1"></i>About Us</a></li>
+          <li><a routerLink="/contact"><i class="icon-contact-phone me-1"></i>Contact</a></li>
+          <li><a routerLink="/api-docs"><i class="icon-code-braces me-1"></i>API Documents</a></li>
+          <li><a routerLink="/fees"><i class="icon-attach-money me-1"></i>Fees</a></li>
+          <li><a routerLink="/terms"><i class="icon-document me-1"></i>Terms & Conditions</a></li>
+          <li><a routerLink="/privacy"><i class="icon-lock-outline me-1"></i>Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Social Links -->
+    <div class="d-flex justify-content-center my-4">
+      <app-social-links></app-social-links>
+    </div>
+
+    <!-- کپی‌رایت -->
+    <div class="text-center mt-3">
+      <p class="mb-0 text-muted">© 2025 PhoenixCo. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

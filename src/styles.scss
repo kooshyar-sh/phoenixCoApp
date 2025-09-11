@@ -3,6 +3,10 @@
 /* Importing Bootstrap SCSS file. */
 @use "bootstrap/scss/bootstrap" as *;
 
+a{
+  text-decoration: none;
+}
+
 /* حالت تاریک */
 body.dark-theme {
   background: #121212;
@@ -34,6 +38,11 @@ body.dark-theme {
     background: #252525;
     color: #ffd700;
     border-color: #444;
+  }
+
+  .social-links .x {
+    background: #fff;
+    color: #000;
   }
 }
 
@@ -68,7 +77,6 @@ body.light-theme {
     background-color: rgb(137, 137, 137);
   }
 
-  /* لایت مد برای token-stats */
   .token-stats {
     .stat-box {
       .label {
@@ -138,6 +146,23 @@ body.light-theme {
       color: #555;
     }
   }
+
+  .input-wrapper {
+    border: 1px solid #ddd !important;
+    background-color: #fbfbfb !important;
+
+    &:hover {
+      border-color: #ffd700 !important;
+    }
+
+    input {
+      color: #000 !important;
+    }
+  }
+
+  .social-links .x {
+    background: #111;
+  }
 }
 
 .gold-text {
@@ -158,7 +183,7 @@ body.light-theme {
 }
 
 .nav-item .nav-link.active {
-  color: #ffd700 ;
+  color: #ffd700;
 }
 
 .navbar-nav .nav-link:hover {
@@ -232,7 +257,7 @@ body.light-theme {
 .offcanvas {
   background-color: #1c1c1c;
   color: #fff;
-  width: 100%;
+  width: 100% !important;
 }
 
 .offcanvas .nav-link {
@@ -367,6 +392,10 @@ body.light-theme {
     color: #ffd700;
     border-radius: 5px;
   }
+}
+
+footer {
+  border-radius: 0px !important;
 }
 
 .token-stats {
@@ -742,5 +771,103 @@ body.light-theme {
 @media (max-width: 991px) {
   .search-wrapper {
     width: 100%;
+  }
+}
+
+// news-letter styles
+.newsletter {
+  // text-align: center;
+  // padding: 3rem 1rem;
+  background: transparent;
+
+  .newsletter-title {
+    font-size: 1.5rem;
+    // margin-bottom: 1.5rem;
+  }
+
+  .newsletter-form {
+    display: flex;
+    // justify-content: center;
+    // flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-color: #111;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      width: 300px;
+      transition: border 0.3s ease;
+
+      &:hover {
+        border-color: #ffd700;
+      }
+
+      i {
+        color: #aaa;
+        margin-right: 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 0.95rem;
+      }
+    }
+  }
+}
+
+// social links styles
+.social-links {
+  display: flex;
+  gap: 14px;
+
+  .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  /* رنگ پس‌زمینه برندها */
+  .telegram {
+    background: #0088cc;
+  }
+
+  .discord {
+    background: #5865f2;
+  }
+
+  .youtube {
+    background: #ff0000;
+  }
+
+  .linkedin {
+    background: #0077b5;
+  }
+
+  .x {
+    background: #000; // حالت دارک
+  }
+
+  .instagram {
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
   }
 }
