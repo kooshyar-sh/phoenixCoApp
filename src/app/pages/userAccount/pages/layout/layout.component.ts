@@ -1,4 +1,10 @@
-import { Component, ElementRef, HostListener } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  ViewChild,
+  AfterViewInit,
+} from '@angular/core';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
@@ -8,30 +14,67 @@ import { filter } from 'rxjs/operators';
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './layout.component.html',
-  styleUrls: ['./layout.component.scss']
+  styleUrls: ['./layout.component.scss'],
 })
-export class LayoutComponent {
+export class LayoutComponent implements AfterViewInit {
   currentRoute = '';
   sidebarOpen = false;
 
+  @ViewChild('chevronIcon') chevronIcon!: ElementRef;
+
   constructor(private router: Router, private eRef: ElementRef) {
     this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
+      .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: any) => {
         this.currentRoute = event.url;
         this.sidebarOpen = false; // بعد از کلیک روی لینک بسته شود
       });
   }
 
+  ngAfterViewInit() {
+    // لحظه اول → انیمیشن اجرا شود
+    if (this.chevronIcon) {
+      const icon = this.chevronIcon.nativeElement;
+      icon.classList.add('animate-chevron');
+    }
+  }
+
   toggleSidebar() {
+    if (this.sidebarOpen) {
+      this.runCloseAnimation(); // اگه بازه → بستن با انیمیشن
+    }
     this.sidebarOpen = !this.sidebarOpen;
   }
 
-  // بستن منو وقتی بیرونش کلیک بشه
+  closeSidebar() {
+    if (this.sidebarOpen) {
+      this.sidebarOpen = false;
+      this.runCloseAnimation();
+    }
+  }
+
+  private runCloseAnimation() {
+    const icon = this.chevronIcon?.nativeElement;
+    if (icon) {
+      icon.classList.remove('animate-chevron'); // حذف کلاس
+      void icon.offsetWidth; // ری‌فورس
+      icon.classList.add('animate-chevron'); // دوباره اضافه کن
+    }
+  }
+
+  // بستن منو وقتی بیرون کلیک بشه
   @HostListener('document:click', ['$event'])
   clickOutside(event: Event) {
     if (this.sidebarOpen && !this.eRef.nativeElement.contains(event.target)) {
       this.sidebarOpen = false;
+
+      // وقتی بیرون کلیک شد و بسته شد → انیمیشن بزنه
+      const icon = this.chevronIcon?.nativeElement;
+      if (icon) {
+        icon.classList.remove('animate-chevron');
+        void icon.offsetWidth;
+        icon.classList.add('animate-chevron');
+      }
     }
   }
 }

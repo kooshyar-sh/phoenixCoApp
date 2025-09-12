@@ -17,19 +17,17 @@
   cursor: pointer;
   margin-bottom: 1rem;
 }
-
-/* آیکون */
+/* آیکون انیمیشن اولیه و بسته شدن */
 .animate-chevron {
   display: inline-block;
-  animation: wiggle 1s ease-in-out 1; /* دوبار اجرا بشه */
+  animation: wiggle 1s ease-in-out 1;
 }
 
-/* انیمیشن فلش */
 @keyframes wiggle {
   0%   { transform: translateX(0); }
-  25%  { transform: translateX(4px); }
+  25%  { transform: translateX(-4px); }
   50%  { transform: translateX(0); }
-  75%  { transform: translateX(4px); }
+  75%  { transform: translateX(-4px); }
   100% { transform: translateX(0); }
 }
 
@@ -111,7 +109,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.5);
   z-index: 900;
 }
 
@@ -135,11 +133,6 @@
     flex: 1 1 100%;
   }
 }
-
-
-
-
-
 
 /* حالت روشن */
 :host-context(.light-theme) {

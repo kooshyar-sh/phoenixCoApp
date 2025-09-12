@@ -1,11 +1,13 @@
 <div class="user-account-container">
   <!-- دکمه باز/بسته شدن برای موبایل -->
   <button class="sidebar-toggle d-md-none fw-bold" (click)="toggleSidebar()">
-    User Menu <i class="bi bi-chevron-right animate-chevron"></i>
+    User Menu <i #chevronIcon class="bi bi-chevron-right"></i>
   </button>
 
   <!-- Backdrop -->
-  <div class="backdrop" *ngIf="sidebarOpen" (click)="sidebarOpen = false"></div>
+  @if (sidebarOpen) {
+  <div class="backdrop" (click)="closeSidebar()"></div>
+  }
 
   <!-- Sidebar -->
   <aside class="sidebar" [class.open]="sidebarOpen">
