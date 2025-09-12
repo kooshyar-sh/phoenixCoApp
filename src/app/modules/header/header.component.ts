@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angula
 import { DropdownDirective } from '../shared/directives/dropdown/dropdown.directive';
 import { UserMenuComponent } from '../userMenu/user-menu.component';
 import { MasterService } from '../../core/services/master.service';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { SearchBarComponent } from '../shared/components/search-bar/search-bar.component';
 import { AssetsMenuComponent } from '../assets-menu/assets-menu.component';
 
@@ -32,7 +32,7 @@ export class HeaderComponent implements OnInit , AfterViewInit{
   private observer!: IntersectionObserver;
 
 
-  constructor(public master: MasterService) {}
+  constructor(public master: MasterService, private router: Router) {}
 
   toggleTheme() {
     this.isDarkMode = !this.isDarkMode;
@@ -64,5 +64,9 @@ export class HeaderComponent implements OnInit , AfterViewInit{
       );
 
       this.observer.observe(this.observerTrigger.nativeElement);
+  }
+
+  goToUserPanel() {
+    this.router.navigate(['/user']);
   }
 }

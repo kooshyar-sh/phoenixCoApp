@@ -31,6 +31,11 @@ export const routes: Routes = [
         path: 'saving',
         loadComponent: () =>
           import('./pages/saving/saving.component').then(c => c.SavingComponent)
+      },
+      {
+        path: 'user',
+        loadChildren: () =>
+          import('./pages/userAccount/user-account.routes').then(m => m.USER_ACCOUNT_ROUTES)
       }
     ]
   },

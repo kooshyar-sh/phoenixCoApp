@@ -1,0 +1,83 @@
+/* کانتینر اصلی */
+.user-account-container {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 0 0 250px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: var(--bg-sidebar);
+}
+
+.account-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-nav li a {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: var(--text-color);
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.account-nav li a:hover {
+  background-color: var(--hover-bg);
+  color: var(--hover-text);
+}
+
+.account-nav li a.active {
+  background-color: var(--active-bg);
+  color: var(--active-text);
+}
+
+/* Main content */
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Responsive برای موبایل */
+@media (max-width: 768px) {
+  .user-account-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex: 1 1 100%;
+  }
+}
+
+/* حالت روشن */
+:host-context(.light-theme) {
+  --bg-sidebar: #fbfbfb;
+  --border-color: #ddd;
+  --text-color: #000;
+  --hover-bg: #fff3b0;       /* زرد کمرنگ */
+  --hover-text: #333;        /* متن تیره */
+  --active-bg: #f9e79f;      /* زرد ملایم برای حالت فعال */
+  --active-text: #333;
+}
+
+/* حالت تاریک */
+:host-context(.dark-theme) {
+  --bg-sidebar: #1a1a1a;
+  --border-color: #333;
+  --text-color: #fff;
+  --hover-bg: #333;
+  --hover-text: #ffd700;
+  --active-bg: #252525;
+  --active-text: #ffd700;
+}
