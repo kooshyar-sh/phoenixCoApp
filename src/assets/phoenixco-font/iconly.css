@@ -7,8 +7,8 @@
   font-family: "Iconly";
   font-style: normal;
   font-weight: 400;
-  src: url("./iconly.eot?1757550542398");
-  src: url("./iconly.eot?#iefix") format("embedded-opentype"), url("./iconly.woff2?1757550542398") format("woff2"), url("./iconly.woff?1757550542398") format("woff"), url("./iconly.ttf?1757550542398") format("truetype"), url("./iconly.svg?1757550542398#Iconly") format("svg");
+  src: url("./iconly.eot?1757693343969");
+  src: url("./iconly.eot?#iefix") format("embedded-opentype"), url("./iconly.woff2?1757693343969") format("woff2"), url("./iconly.woff?1757693343969") format("woff"), url("./iconly.ttf?1757693343969") format("truetype"), url("./iconly.svg?1757693343969#Iconly") format("svg");
 }
 
 [class="icon"], [class^="icon-"], [class*=" icon-"] {
@@ -161,4 +161,20 @@
 
 .icon-lock-outline:before {
   content: "\e022";
+}
+
+.icon-chevron-right:before {
+  content: "\e023";
+}
+
+.icon-chevron-left:before {
+  content: "\e024";
+}
+
+.icon-chevron-down:before {
+  content: "\e025";
+}
+
+.icon-person-skeleton:before {
+  content: "\e02b";
 }

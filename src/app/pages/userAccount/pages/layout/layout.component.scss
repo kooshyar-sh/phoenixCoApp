@@ -4,6 +4,33 @@
   gap: 1rem;
   padding: 1rem;
   flex-wrap: wrap;
+  position: relative;
+}
+
+/* دکمه منو برای موبایل */
+.sidebar-toggle {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+/* آیکون */
+.animate-chevron {
+  display: inline-block;
+  animation: wiggle 1s ease-in-out 1; /* دوبار اجرا بشه */
+}
+
+/* انیمیشن فلش */
+@keyframes wiggle {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(4px); }
+  50%  { transform: translateX(0); }
+  75%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
 }
 
 /* Sidebar */
@@ -13,8 +40,10 @@
   border-radius: 8px;
   padding: 1rem;
   background-color: var(--bg-sidebar);
+  transition: transform 0.3s ease-in-out;
 }
 
+/* Nav */
 .account-nav {
   list-style: none;
   padding: 0;
@@ -25,12 +54,18 @@
 }
 
 .account-nav li a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 10px 15px;
   text-decoration: none;
   color: var(--text-color);
   border-radius: 6px;
   transition: all 0.2s;
+}
+
+.account-nav li a i {
+  font-size: 1.2rem;
 }
 
 .account-nav li a:hover {
@@ -51,24 +86,71 @@
 
 /* Responsive برای موبایل */
 @media (max-width: 768px) {
-  .user-account-container {
-    flex-direction: column;
+  .sidebar {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 220px;
+    transform: translateX(-100%);
+    z-index: 1000;
   }
 
-  .sidebar {
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .content {
     flex: 1 1 100%;
   }
 }
+
+/* Backdrop */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 900;
+}
+
+/* Sidebar موبایل */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 220px;
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .content {
+    flex: 1 1 100%;
+  }
+}
+
+
+
+
+
 
 /* حالت روشن */
 :host-context(.light-theme) {
   --bg-sidebar: #fbfbfb;
   --border-color: #ddd;
   --text-color: #000;
-  --hover-bg: #fff3b0;       /* زرد کمرنگ */
-  --hover-text: #333;        /* متن تیره */
-  --active-bg: #f9e79f;      /* زرد ملایم برای حالت فعال */
+  --hover-bg: #fff3b0;
+  --hover-text: #333;
+  --active-bg: #f9e79f;
   --active-text: #333;
+  --primary: #f1c40f;
 }
 
 /* حالت تاریک */
@@ -80,4 +162,5 @@
   --hover-text: #ffd700;
   --active-bg: #252525;
   --active-text: #ffd700;
+  --primary: #ffd700;
 }
