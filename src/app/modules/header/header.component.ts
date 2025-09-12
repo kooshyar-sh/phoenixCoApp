@@ -4,13 +4,20 @@ import { UserMenuComponent } from '../userMenu/user-menu.component';
 import { MasterService } from '../../core/services/master.service';
 import { RouterModule } from '@angular/router';
 import { SearchBarComponent } from '../shared/components/search-bar/search-bar.component';
+import { AssetsMenuComponent } from '../assets-menu/assets-menu.component';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [DropdownDirective, UserMenuComponent, RouterModule,SearchBarComponent]
+  imports: [
+    DropdownDirective, 
+    UserMenuComponent, 
+    RouterModule,
+    SearchBarComponent,
+    AssetsMenuComponent
+  ]
 })
 export class HeaderComponent implements OnInit , AfterViewInit{
   isMenuOpen = false;

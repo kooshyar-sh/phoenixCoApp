@@ -3,7 +3,7 @@
   class="navbar navbar-expand-lg navbar-dark glass-navbar px-3 sticky-content fix-top sticky-header"
   #stickyMenu
 >
-  <div class="container">
+  <div class="container-fluid">
     <!-- لوگو + نام برند -->
     <a class="navbar-brand d-flex align-items-center me-3" routerLink="/">
       <img
@@ -28,9 +28,7 @@
     </button>
 
     <!-- منوی دسکتاپ (وسط) -->
-    <div
-      class="collapse navbar-collapse d-none d-lg-flex px-4"
-    >
+    <div class="collapse navbar-collapse d-none d-lg-flex px-4">
       <ul class="navbar-nav gap-3 align-items-center">
         <!-- دکمه‌های اسلایدی -->
         <!-- <li class="nav-item">
@@ -144,6 +142,20 @@
         <span>🌙</span> }
       </button>
 
+      <!-- دکمه Assets -->
+      <div
+        class="custom-dropdown me-3 ms-2"
+        appDropdown
+        [triggerMode]="'hover'"
+      >
+        <button class="assets-btn">
+          💰
+        </button>
+        <div class="custom-dropdown-menu main-card">
+          <app-assets-menu></app-assets-menu>
+        </div>
+      </div>
+
       <!-- پروفایل (فقط در CeFi نمایش داده میشه) -->
       <!-- @if (activeTab === 'cefi') {
       <div
@@ -213,7 +225,7 @@
       <!-- تغییر زبان -->
       <div class="custom-dropdown" appDropdown [triggerMode]="'click'">
         <button class="lang-btn">🌐</button>
-        <div class="custom-dropdown-menu">
+        <div class="custom-dropdown-menu main-card">
           <div class="custom-dropdown-item">English</div>
           <div class="custom-dropdown-item">Persian</div>
           <div class="custom-dropdown-item">简体中文</div>

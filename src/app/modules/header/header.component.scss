@@ -131,3 +131,17 @@
     top: 0;
   }
 }
+
+
+
+
+.assets-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  &:hover {
+    transform: scale(1.1);
+  }
+}

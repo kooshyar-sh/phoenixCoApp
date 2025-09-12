@@ -871,3 +871,50 @@ footer {
     background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
   }
 }
+
+
+// assets-menu styles
+.assets-menu {
+  min-width: 250px;
+
+  .balance-row {
+    border-bottom: 1px solid #333;
+    padding-bottom: 12px;
+  }
+
+  .btn-deposit,
+  .btn-withdraw {
+    flex: 1; // پر کردن عرض مساوی
+    font-weight: 600;
+    padding: 8px 0;
+    border-radius: 6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #fff;
+    border: none;
+  }
+
+  .btn-deposit {
+    background: linear-gradient(135deg, #06d151, #059b3c); // سبز روشن‌تر و براق
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.6);
+    }
+  }
+
+  .btn-withdraw {
+    background: linear-gradient(135deg, #f94c4c, #f40f0f); // قرمز روشن‌تر و براق
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.6);
+    }
+  }
+
+  .menu-item {
+    padding: 8px 0;
+    cursor: pointer;
+    transition: color 0.2s;
+    &:hover {
+      color: #ffd700;
+    }
+  }
+}
