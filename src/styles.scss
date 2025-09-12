@@ -34,6 +34,10 @@ body.dark-theme {
     border-radius: 8px;
   }
 
+  .mobile-menu {
+    background-color: #121212;
+  }
+
   .scroll-top {
     background: #252525;
     color: #ffd700;
@@ -73,7 +77,7 @@ body.light-theme {
     background-color: rgb(137, 137, 137);
   }
 
-  .offcanvas {
+  .mobile-menu {
     background-color: rgb(137, 137, 137);
   }
 
@@ -253,14 +257,14 @@ body.light-theme {
   box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
 }
 
-/* offcanvas موبایل */
-.offcanvas {
+/* mobile-menu موبایل */
+.mobile-menu {
   background-color: #1c1c1c;
   color: #fff;
   width: 100% !important;
 }
 
-.offcanvas .nav-link {
+.mobile-menu .nav-link {
   display: block;
   padding: 0.6rem 0;
   color: #fff; /* رنگ متن در حالت تاریک */
@@ -273,12 +277,12 @@ body.light-theme {
 }
 
 /* تغییر رنگ متن و نمایش border هنگام هاور */
-.offcanvas .nav-link:hover {
+.mobile-menu .nav-link:hover {
   color: #ffd700; /* رنگ تم طلایی */
 }
 
 /* فاصله بین آیتم‌ها */
-.offcanvas .nav-link + .nav-link {
+.mobile-menu .nav-link + .nav-link {
   margin-top: 0.5rem;
 }
 

@@ -19,7 +19,7 @@
     <button
       class="hamburger-btn d-lg-none"
       type="button"
-      (click)="isMenuOpen = !isMenuOpen"
+      (click)="toggleMenu()"
       [class.open]="isMenuOpen"
     >
       <span></span>
@@ -28,7 +28,7 @@
     </button>
 
     <!-- منوی دسکتاپ (وسط) -->
-    <div class="collapse navbar-collapse d-none d-lg-flex px-4">
+    <div class="d-none d-lg-flex px-4">
       <ul class="navbar-nav gap-3 align-items-center">
         <!-- دکمه‌های اسلایدی -->
         <!-- <li class="nav-item">
@@ -148,9 +148,7 @@
         appDropdown
         [triggerMode]="'hover'"
       >
-        <button class="assets-btn">
-          💰
-        </button>
+        <button class="assets-btn">💰</button>
         <div class="custom-dropdown-menu main-card">
           <app-assets-menu></app-assets-menu>
         </div>
@@ -206,10 +204,10 @@
 </nav>
 
 <!-- منوی موبایل -->
-<div class="offcanvas offcanvas-end" [class.show]="isMenuOpen" tabindex="-1">
+<div class="mobile-menu p-3" [class.open]="isMenuOpen">
   <!-- هدر موبایل -->
   <div
-    class="offcanvas-header d-flex align-items-center justify-content-between"
+    class="mobile-menu-header mb-3 d-flex align-items-center justify-content-between"
   >
     <a class="navbar-brand d-flex align-items-center" routerLink="/">
       <img
@@ -241,16 +239,14 @@
       </button>
 
       <!-- دکمه بستن -->
-      <button
-        type="button"
-        class="btn-close"
-        (click)="isMenuOpen = false"
-      ></button>
+      <button type="button" class="close-btn" (click)="closeMenu()">
+        <i class="bi bi-x-lg"></i>
+      </button>
     </div>
   </div>
 
   <!-- بدنه منو -->
-  <div class="offcanvas-body d-flex flex-column">
+  <div class="mobile-menu-body d-flex flex-column flex-grow-1">
     <div class="mb-3">
       <app-search-bar></app-search-bar>
     </div>
@@ -300,11 +296,6 @@
           <i class="icon-swap-horiz"></i> Swap
         </a>
       </li>
-      <!-- <li>
-        <a routerLink="/contact" class="nav-link" routerLinkActive="active">
-          <i class="icon-contact-phone"></i> Contact
-        </a>
-      </li> -->
       <li>
         <a routerLink="/staking" class="nav-link" routerLinkActive="active">
           <i class="icon-bar-chart-2"></i> Staking
@@ -326,13 +317,13 @@
     </ul>
     } -->
 
-    <!-- دکمه کانکت ولت فقط برای DeFi -->
-    <!-- @if (activeTab === 'defi') {
+    <div class="mobbile-menu-footer mt-auto">
+      <!-- دکمه کانکت ولت فقط برای DeFi -->
+      <!-- @if (activeTab === 'defi') {
     <div class="mt-auto">
       <button class="btn connect-button w-100">🔌 Connect Wallet</button>
     </div>
     } -->
-    <div class="mt-auto">
       <button class="btn connect-button w-100">🔌 Launch Web3</button>
     </div>
   </div>

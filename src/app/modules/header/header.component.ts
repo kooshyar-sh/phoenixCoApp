@@ -40,6 +40,14 @@ export class HeaderComponent implements OnInit , AfterViewInit{
     document.body.classList.toggle('dark-theme', this.isDarkMode);
   }
 
+  toggleMenu() {
+  this.isMenuOpen = !this.isMenuOpen;
+}
+
+closeMenu() {
+  this.isMenuOpen = false;
+}
+
   ngOnInit(): void {}
 
   ngAfterViewInit(): void {
