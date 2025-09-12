@@ -1,14 +1,16 @@
-<app-marquee [speed]="40" [pauseOnHover]="true">
-  @for (coin of coins; track coin.symbol) {
-    <div class="ticker-item">
-      <img [src]="coin.image" alt="{{coin.name}}" class="coin-logo" />
-      <span class="coin-name">{{coin.symbol.toUpperCase()}}</span>
-      <span class="coin-price">
-        ${{coin.current_price | number:'1.2-2'}}
-      </span>
-      <span [ngClass]="{'up': coin.price_change_percentage_24h >= 0, 'down': coin.price_change_percentage_24h < 0}">
-        {{coin.price_change_percentage_24h | number:'1.2-2'}}%
-      </span>
-    </div>
-  }
+<app-marquee [speed]="80" [pauseOnHover]="true">
+  <ng-template>
+    @for (coin of coins; track coin.symbol) {
+      <div class="ticker-item">
+        <img [src]="coin.image" alt="{{coin.name}}" class="coin-logo" />
+        <span class="coin-name">{{ coin.symbol.toUpperCase() }}</span>
+        <span class="coin-price">
+          ${{ coin.current_price | number: '1.2-2' }}
+        </span>
+        <span [ngClass]="{ 'up': coin.price_change_percentage_24h >= 0, 'down': coin.price_change_percentage_24h < 0 }">
+          {{ coin.price_change_percentage_24h | number: '1.2-2' }}%
+        </span>
+      </div>
+    }
+  </ng-template>
 </app-marquee>

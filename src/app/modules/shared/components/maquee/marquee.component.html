@@ -1,6 +1,10 @@
 <div class="marquee-container" [class.paused]="isHovered">
   <div class="marquee-track" [style.animation-duration]="speed + 's'">
-    <ng-content></ng-content>
-    <ng-content></ng-content> 
+    <div class="marquee-content">
+      <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
+    </div>
+    <div class="marquee-content">
+      <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
+    </div>
   </div>
 </div>
