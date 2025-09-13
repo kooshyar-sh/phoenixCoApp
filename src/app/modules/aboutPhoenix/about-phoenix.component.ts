@@ -1,6 +1,7 @@
 import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgbModal, NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
+import { ToastService } from '../shared/widgets/toast/toast.service';
 
 @Component({
   selector: 'app-about-phoenix',
@@ -10,7 +11,6 @@ import { NgbModal, NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
   styleUrls: ['./about-phoenix.component.scss'],
 })
 export class AboutPhoenixComponent {
-  // داده‌های توکن‌ها (XPHX واقعی در اینجا و دو مورد فیک)
   tokens = [
     {
       id: 'xphx',
@@ -72,29 +72,32 @@ export class AboutPhoenixComponent {
   ];
 
   selectedToken: any = null;
-
   @ViewChild('tokenModal', { static: true }) tokenModal!: TemplateRef<any>;
 
-  constructor(private modalService: NgbModal) {}
+  constructor(
+    private modalService: NgbModal,
+    private toastService: ToastService
+  ) {}
 
+  // باز کردن مودال توکن
   openTokenModal(token: any) {
     this.selectedToken = token;
     this.modalService.open(this.tokenModal, { centered: true, size: 'lg' });
   }
 
+  // کپی کردن به کلیپ‌بورد با Toast کاستوم
   copyToClipboard(text: string) {
     navigator.clipboard.writeText(text).then(
-      () => {
-        // می‌تونی به جای alert از toast استفاده کنی
-        alert('Copied to clipboard: ' + text);
-      },
-      () => {
-        alert('Could not copy to clipboard');
-      }
+      () =>
+        this.toastService.success('Copied successfully', {
+          title: 'Clipboard',
+        }),
+      () => this.toastService.error('Copy failed', { title: 'Clipboard' })
     );
   }
 
-  getExplorerLink(address: string, network: string) {
+  // گرفتن لینک اکسپلورر هر شبکه
+  getExplorerLink(address: string, network: string): string {
     switch (network.toUpperCase()) {
       case 'BEP20 - BINANCE SMART CHAIN':
         return `https://bscscan.com/address/${address}`;

@@ -10,103 +10,123 @@
     role="tablist"
   >
     @for (token of tokenList; track token) {
-      <li [ngbNavItem]="token">
-        <button ngbNavLink class="btn btn-token">
-          {{ token.toUpperCase() }}
-        </button>
+    <li [ngbNavItem]="token">
+      <button ngbNavLink class="btn btn-token">
+        {{ token.toUpperCase() }}
+      </button>
 
-        <ng-template ngbNavContent>
-          <!-- هدر هر تب -->
-          <div class="token-header mb-3">
-            <div class="token-info">
-              <img
-                src="../../../assets/images/logo.png"
-                alt="{{ token }} Logo"
-                class="token-logo"
-              />
-              <div>
-                <h3 class="gold-text mb-0">{{ token }} Price</h3>
-                <span class="token-symbol">${{ token }}</span>
-              </div>
+      <ng-template ngbNavContent>
+        <!-- هدر هر تب -->
+        <div class="token-header mb-3">
+          <div class="token-info">
+            <img
+              [src]="'../../../assets/images/' + token.toUpperCase() + '.png'"
+              alt="{{ token }} Logo"
+              class="token-logo"
+            />
+            <div>
+              <h3 class="gold-text mb-0">{{ token }} Price</h3>
+              <span class="token-symbol">${{ token }}</span>
             </div>
-            <div class="token-price">
-              <span class="price text-muted">
-                ${{ tokenMetrics[token]?.price | number:'1.4-4' }}
-              </span>
-              <span
-                class="price-change"
-                [ngClass]="{
-                  positive: tokenMetrics[token]?.change >= 0,
-                  negative: tokenMetrics[token]?.change < 0
-                }"
+          </div>
+          <div class="token-price">
+            <span class="price text-muted">
+              ${{ tokenMetrics[token]?.price | number : "1.4-4" }}
+            </span>
+            <span
+              class="price-change"
+              [ngClass]="{
+                positive: tokenMetrics[token]?.change >= 0,
+                negative: tokenMetrics[token]?.change < 0
+              }"
+            >
+              {{ tokenMetrics[token]?.change >= 0 ? "+" : ""
+              }}{{ tokenMetrics[token]?.change | number : "1.2-2" }}%
+            </span>
+          </div>
+        </div>
+
+        <!-- ستون اطلاعات -->
+        <div class="stats-content">
+          <div class="stats-grid">
+            <div class="stat-box item-card">
+              <span class="label">Market Cap</span>
+              <span class="value text-muted">{{
+                tokenMetrics[token]?.market_cap | number
+              }}</span>
+            </div>
+            <div class="stat-box item-card">
+              <span class="label">Volume (24h)</span>
+              <span class="value text-muted">{{
+                tokenMetrics[token]?.volume_24h | number
+              }}</span>
+            </div>
+            <div class="stat-box item-card">
+              <span class="label">Circulating Supply</span>
+              <span class="value text-muted"
+                >{{ tokenMetrics[token]?.circulating_supply | number }}
+                {{ token }}</span
               >
-                {{ tokenMetrics[token]?.change >= 0 ? '+' : ''}}{{ tokenMetrics[token]?.change | number:'1.2-2' }}%
-              </span>
+            </div>
+            <div class="stat-box item-card">
+              <span class="label">Total Supply</span>
+              <span class="value text-muted"
+                >{{ tokenMetrics[token]?.total_supply | number }}
+                {{ token }}</span
+              >
+            </div>
+            <div class="stat-box item-card">
+              <span class="label">Holders</span>
+              <span class="value text-muted">{{
+                tokenMetrics[token]?.holders | number
+              }}</span>
+            </div>
+            <div class="stat-box item-card">
+              <span class="label">Max Supply</span>
+              <span class="value text-muted"
+                >{{ tokenMetrics[token]?.max_supply | number }}
+                {{ token }}</span
+              >
             </div>
           </div>
 
-          <!-- ستون اطلاعات -->
-          <div class="stats-content">
-            <div class="stats-grid">
-              <div class="stat-box item-card">
-                <span class="label">Market Cap</span>
-                <span class="value text-muted">{{ tokenMetrics[token]?.market_cap | number }}</span>
-              </div>
-              <div class="stat-box item-card">
-                <span class="label">Volume (24h)</span>
-                <span class="value text-muted">{{ tokenMetrics[token]?.volume_24h | number }}</span>
-              </div>
-              <div class="stat-box item-card">
-                <span class="label">Circulating Supply</span>
-                <span class="value text-muted">{{ tokenMetrics[token]?.circulating_supply | number }} {{ token }}</span>
-              </div>
-              <div class="stat-box item-card">
-                <span class="label">Total Supply</span>
-                <span class="value text-muted">{{ tokenMetrics[token]?.total_supply | number }} {{ token }}</span>
-              </div>
-              <div class="stat-box item-card">
-                <span class="label">Holders</span>
-                <span class="value text-muted">{{ tokenMetrics[token]?.holders | number }}</span>
-              </div>
-              <div class="stat-box item-card">
-                <span class="label">Max Supply</span>
-                <span class="value text-muted">{{ tokenMetrics[token]?.max_supply | number }} {{ token }}</span>
+          <!-- ستون نمودار -->
+          <div class="chart-container">
+            <div class="chart-header">
+              <h4 class="gold-text">{{ token.toUpperCase() }} Price Chart</h4>
+              <div class="range-buttons">
+                <button
+                  (click)="changeRange(token, '30d')"
+                  [class.active]="selectedRange[token] === '30d'"
+                >
+                  30d
+                </button>
+                <button
+                  (click)="changeRange(token, '1y')"
+                  [class.active]="selectedRange[token] === '1y'"
+                >
+                  1y
+                </button>
+                <button
+                  (click)="changeRange(token, 'all')"
+                  [class.active]="selectedRange[token] === 'all'"
+                >
+                  All
+                </button>
               </div>
             </div>
 
-            <!-- ستون نمودار -->
-            <div class="chart-container">
-              <div class="chart-header">
-                <h4 class="gold-text">{{ token.toUpperCase() }} Price Chart</h4>
-                <div class="range-buttons">
-                  <button
-                    (click)="changeRange(token, '30d')"
-                    [class.active]="selectedRange[token] === '30d'"
-                  >
-                    30d
-                  </button>
-                  <button
-                    (click)="changeRange(token, '1y')"
-                    [class.active]="selectedRange[token] === '1y'"
-                  >
-                    1y
-                  </button>
-                  <button
-                    (click)="changeRange(token, 'all')"
-                    [class.active]="selectedRange[token] === 'all'"
-                  >
-                    All
-                  </button>
-                </div>
-              </div>
-
-              <div class="chart-wrapper">
-                <canvas #chartCanvas [attr.data-token]="token" height="300"></canvas>
-              </div>
+            <div class="chart-wrapper">
+              <canvas
+                #chartCanvas
+                [attr.data-token]="token"
+                height="300"
+              ></canvas>
             </div>
           </div>
-        </ng-template>
-      </li>
+        </div>
+      </ng-template>
+    </li>
     }
   </ul>
 
