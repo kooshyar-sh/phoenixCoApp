@@ -17,6 +17,7 @@ import { FooterComponent } from '../../modules/footer/footer.component';
 import { CryptoTickerComponent } from '../../modules/cryptoTicker/crypto-ticker.component';
 import { FloatingClaimButtonComponent } from '../../modules/floatingClaimBtn/floating-claim-button.component';
 import { ScrollTopBtnComponent } from '../../modules/shared/components/float-btn/scroll-top-btn.component';
+import { BottomNavComponent } from '../../modules/bottomNav/bottom-nav.component';
 
 @Component({
   selector: 'app-master',
@@ -30,7 +31,8 @@ import { ScrollTopBtnComponent } from '../../modules/shared/components/float-btn
     FooterComponent,
     CryptoTickerComponent,
     FloatingClaimButtonComponent,
-    ScrollTopBtnComponent
+    ScrollTopBtnComponent,
+    BottomNavComponent
   ]
 })
 export class MasterComponent implements OnInit, OnDestroy {

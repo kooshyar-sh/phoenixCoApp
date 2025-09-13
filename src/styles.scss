@@ -517,7 +517,7 @@ footer {
 .scroll-top {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: 90px;
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -920,3 +920,60 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
   color: #fff;
   border-color: red;
 }
+
+
+// bottom-nav styles
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background-color: var(--main-bg, #fff); // حالت لایت
+  border-top: 1px solid var(--border-color, #ddd);
+  padding: 8px 0;
+  z-index: 1000;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15); // اضافه شد
+
+  // حالت دارک مد
+  body.dark-theme & {
+    background-color: var(--active-bg, #252525);
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted, #6c757d); // رنگ متن عادی
+    text-decoration: none;
+    transition: color 0.3s;
+
+    i {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    &:hover {
+      color: var(--hover-text, #ffd700);
+    }
+
+    &.active {
+      color: var(--primary, #ffd700); // فقط متن زرد
+    }
+
+    // حذف اندیکاتور پایین
+    .indicator {
+      display: none !important;
+    }
+  }
+}
+
+/* حالت موبایل بهینه */
+@media (min-width: 576px) {
+  .bottom-nav {
+    display: none;
+  }
+}
+
