@@ -1,59 +1,115 @@
 <div class="token-stats card main-card p-3">
-  <div class="token-header mb-3">
-    <div class="token-info">
-      <img src="../../../assets/images/logo.png" alt="XPHX Logo" class="token-logo">
-      <div>
-        <h3 class="gold-text mb-0">XPHX Price</h3>
-        <span class="token-symbol">$XPHX</span>
-      </div>
-    </div>
-    <div class="token-price">
-      <span class="price">$0.002182</span>
-      <span class="price-change positive">+0.00%</span>
-    </div>
-  </div>
+  <!-- تب‌ها بالای همه -->
+  <ul
+    ngbNav
+    #nav="ngbNav"
+    [(activeId)]="activeToken"
+    (navChange)="onTokenChange($event)"
+    [destroyOnHide]="false"
+    class="nav nav-pills token-tabs mb-3"
+    role="tablist"
+  >
+    @for (token of tokenList; track token) {
+      <li [ngbNavItem]="token">
+        <button ngbNavLink class="btn btn-token">
+          {{ token.toUpperCase() }}
+        </button>
 
-  <div class="stats-content">
-    <div class="stats-grid">
-      <div class="stat-box item-card">
-        <span class="label">Market Cap</span>
-        <span class="value">${{ tokenData?.quote?.USD?.market_cap | number }}</span>
-      </div>
-      <div class="stat-box item-card">
-        <span class="label">Volume (24h)</span>
-        <span class="value">${{ tokenData?.quote?.USD?.volume_24h | number }}</span>
-      </div>
-      <div class="stat-box item-card">
-        <span class="label">Circulating Supply</span>
-        <span class="value">{{ tokenData?.circulating_supply | number }} XPHX</span>
-      </div>
-      <div class="stat-box item-card">
-        <span class="label">Total Supply</span>
-        <span class="value">{{ tokenData?.total_supply | number }} XPHX</span>
-      </div>
-      <div class="stat-box item-card">
-        <span class="label">Holders</span>
-        <span class="value">724</span>
-      </div>
-      <div class="stat-box item-card">
-        <span class="label">Max Supply</span>
-        <span class="value">3,300,000 XPHX</span>
-      </div>
-    </div>
+        <ng-template ngbNavContent>
+          <!-- هدر هر تب -->
+          <div class="token-header mb-3">
+            <div class="token-info">
+              <img
+                src="../../../assets/images/logo.png"
+                alt="{{ token }} Logo"
+                class="token-logo"
+              />
+              <div>
+                <h3 class="gold-text mb-0">{{ token }} Price</h3>
+                <span class="token-symbol">${{ token }}</span>
+              </div>
+            </div>
+            <div class="token-price">
+              <span class="price">
+                ${{ tokenMetrics[token]?.price | number:'1.4-4' }}
+              </span>
+              <span
+                class="price-change"
+                [ngClass]="{
+                  positive: tokenMetrics[token]?.change >= 0,
+                  negative: tokenMetrics[token]?.change < 0
+                }"
+              >
+                {{ tokenMetrics[token]?.change >= 0 ? '+' : ''}}{{ tokenMetrics[token]?.change | number:'1.2-2' }}%
+              </span>
+            </div>
+          </div>
 
-    <!-- Chart -->
-    <div class="chart-container">
-      <div class="chart-header">
-        <h4 class="gold-text">XPHX Price Chart</h4>
-        <div class="range-buttons">
-          <button (click)="changeRange('30d')" [class.active]="selectedRange==='30d'">30d</button>
-          <button (click)="changeRange('1y')" [class.active]="selectedRange==='1y'">1y</button>
-          <button (click)="changeRange('all')" [class.active]="selectedRange==='all'">All</button>
-        </div>
-      </div>
-      <div class="chart-wrapper">
-        <canvas #chartCanvas height="300"></canvas>
-      </div>
-    </div>
-  </div>
+          <!-- ستون اطلاعات -->
+          <div class="stats-content">
+            <div class="stats-grid">
+              <div class="stat-box item-card">
+                <span class="label">Market Cap</span>
+                <span class="value">{{ tokenMetrics[token]?.market_cap | number }}</span>
+              </div>
+              <div class="stat-box item-card">
+                <span class="label">Volume (24h)</span>
+                <span class="value">{{ tokenMetrics[token]?.volume_24h | number }}</span>
+              </div>
+              <div class="stat-box item-card">
+                <span class="label">Circulating Supply</span>
+                <span class="value">{{ tokenMetrics[token]?.circulating_supply | number }} {{ token }}</span>
+              </div>
+              <div class="stat-box item-card">
+                <span class="label">Total Supply</span>
+                <span class="value">{{ tokenMetrics[token]?.total_supply | number }} {{ token }}</span>
+              </div>
+              <div class="stat-box item-card">
+                <span class="label">Holders</span>
+                <span class="value">{{ tokenMetrics[token]?.holders | number }}</span>
+              </div>
+              <div class="stat-box item-card">
+                <span class="label">Max Supply</span>
+                <span class="value">{{ tokenMetrics[token]?.max_supply | number }} {{ token }}</span>
+              </div>
+            </div>
+
+            <!-- ستون نمودار -->
+            <div class="chart-container">
+              <div class="chart-header">
+                <h4 class="gold-text">{{ token.toUpperCase() }} Price Chart</h4>
+                <div class="range-buttons">
+                  <button
+                    (click)="changeRange(token, '30d')"
+                    [class.active]="selectedRange[token] === '30d'"
+                  >
+                    30d
+                  </button>
+                  <button
+                    (click)="changeRange(token, '1y')"
+                    [class.active]="selectedRange[token] === '1y'"
+                  >
+                    1y
+                  </button>
+                  <button
+                    (click)="changeRange(token, 'all')"
+                    [class.active]="selectedRange[token] === 'all'"
+                  >
+                    All
+                  </button>
+                </div>
+              </div>
+
+              <div class="chart-wrapper">
+                <canvas #chartCanvas [attr.data-token]="token" height="300"></canvas>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </li>
+    }
+  </ul>
+
+  <!-- خروجی تب‌ها -->
+  <div [ngbNavOutlet]="nav"></div>
 </div>

@@ -552,6 +552,7 @@ footer {
   .stat-box {
     padding: 1rem;
     text-align: center;
+    transition: transform 0.2s ease, background 0.2s ease;
 
     .label {
       display: block;
@@ -568,6 +569,11 @@ footer {
       @media (min-width: 576px) {
         font-size: 1rem;
       }
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 215, 0, 0.1);
     }
   }
 
@@ -986,7 +992,6 @@ footer {
   }
 }
 
-
 /* =================== about-phoenix styles =================== */
 .about-phoenix {
   padding: 3rem 0;
@@ -1022,7 +1027,7 @@ footer {
         object-fit: contain;
         transition: all 0.3s;
 
-        &:hover{
+        &:hover {
           scale: 1.2;
         }
       }
@@ -1107,7 +1112,7 @@ body.light-theme .token-chains .main-card button.btn-outline-secondary:hover {
   transition: color 0.2s ease;
 }
 
-.btn-close:focus{
+.btn-close:focus {
   box-shadow: none;
   border: none;
 }
@@ -1137,11 +1142,13 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
   gap: 0.5rem;
 }
 
-.modal-body{
+.modal-body {
   overflow-x: auto;
 }
 
-.modal-header{ padding-top: 0;}
+.modal-header {
+  padding-top: 0;
+}
 
 .modal-footer .btn-warning {
   color: #000; /* متن روی زرد */

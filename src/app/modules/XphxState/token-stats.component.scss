@@ -1,0 +1,177 @@
+.token-tabs {
+  .nav-link {
+    background: transparent;
+    border: 1px solid #444 !important;
+    color: #888 !important;
+    margin-right: 0.5rem;
+    border-radius: 6px;
+    transition: 0.2s;
+
+    &.active {
+      background: #ffd700 !important;
+      color: #000;
+      border-color: #ffd700 !important;
+    }
+
+    &:hover {
+      background: #ffd700 !important;
+      color: #000 !important;
+    }
+  }
+}
+
+body.light-theme .token-tabs .nav-link {
+  border-color: #ccc !important;
+  color: #000 !important;
+
+  &.active {
+    background: #ffd700 !important;
+    color: #000 !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.token-stats {
+  .stats-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* ستون چپ اطلاعات – ستون راست چارت */
+    gap: 1rem;
+
+    @media (max-width: 992px) {
+      grid-template-columns: 1fr; /* در موبایل زیر هم */
+    }
+  }
+
+  /* ستون متریک‌ها */
+  .token-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* دو ستون کارت‌ها */
+    gap: 1rem;
+
+    // .metric {
+    //   background: rgba(255, 255, 255, 0.05);
+    //   border-radius: 8px;
+    //   padding: 1rem;
+    //   text-align: center;
+    //   transition: transform 0.2s ease, background 0.2s ease;
+
+    //   span {
+    //     font-size: 0.9rem;
+    //     color: #aaa;
+    //     display: block;
+    //     margin-bottom: 0.25rem;
+    //   }
+
+    //   strong {
+    //     font-size: 1.1rem;
+    //     color: #fff;
+    //   }
+
+    //   &:hover {
+    //     transform: translateY(-3px);
+    //     background: rgba(255, 215, 0, 0.1);
+    //   }
+    // }
+  }
+
+  /* ستون نمودار */
+  .chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+
+      h4 {
+        margin: 0;
+      }
+
+      .range-buttons {
+        display: flex;
+        gap: 0.5rem;
+
+        button {
+          border: 1px solid #444;
+          background: transparent;
+          color: #aaa;
+          padding: 0.35rem 0.75rem;
+          border-radius: 6px;
+          font-size: 0.85rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &.active,
+          &:hover {
+            background: #ffd700;
+            border-color: #ffd700;
+            color: #000;
+          }
+        }
+      }
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 320px; /* ارتفاع ثابت */
+    }
+  }
+
+  /* دکمه‌های تب */
+  .token-tabs {
+    margin-bottom: 1.5rem;
+    gap: 0.5rem;
+
+    .btn-token {
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid #444;
+      color: #aaa;
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+
+      &.active,
+      &:hover {
+        background: #ffd700;
+        border-color: #ffd700;
+        color: #000;
+      }
+    }
+  }
+}
+
+
+
+.token-price {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .price {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+
+  .price-change {
+    font-size: 0.9rem;
+    &.positive { color: #0f0; }
+    &.negative { color: #f00; }
+  }
+}

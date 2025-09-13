@@ -1,192 +1,111 @@
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  ElementRef,
-  ViewChild,
-  AfterViewInit,
-  HostListener,
-} from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { Component, OnInit, AfterViewInit, OnDestroy, QueryList, ViewChildren, ElementRef } from '@angular/core';
 import { Chart } from 'chart.js/auto';
+import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { DecimalPipe, NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-token-stats',
   templateUrl: './token-stats.component.html',
   styleUrls: ['./token-stats.component.scss'],
   standalone: true,
-  imports: [DecimalPipe],
+  imports: [NgbNavModule, DecimalPipe, NgClass],
 })
 export class TokenStatsComponent implements OnInit, AfterViewInit, OnDestroy {
-  @ViewChild('chartCanvas') chartCanvas!: ElementRef<HTMLCanvasElement>;
+  @ViewChildren('chartCanvas') chartCanvasList!: QueryList<ElementRef<HTMLCanvasElement>>;
 
-  tokenData: any;
-  selectedRange = '30d';
-  chart: Chart | null = null;
-  currentPrice = 0.002182;
+  activeToken = 'XPHX';
+  tokenList = ['XPHX', 'NEOSUN', 'PHSUN'];
+
+  charts: { [key: string]: Chart | null } = {};
+  selectedRange: { [key: string]: string } = {};
+
+  tokenMetrics: Record<string, any> = {
+    XPHX: { market_cap: 34260, volume_24h: 444.62, circulating_supply: 15490000, total_supply: 3300000, price: 0.002182, change: 0.0, max_supply: 3300000, holders: 724 },
+    NEOSUN: { market_cap: 120000, volume_24h: 2200, circulating_supply: 5000000, total_supply: 8000000, price: 0.0051, change: 1.23, max_supply: 8000000, holders: 1020 },
+    PHSUN: { market_cap: 78000, volume_24h: 1300, circulating_supply: 2100000, total_supply: 5000000, price: 0.0123, change: -0.45, max_supply: 5000000, holders: 540 },
+  };
 
   ngOnInit() {
-    this.tokenData = {
-      quote: {
-        USD: {
-          market_cap: 34260,
-          volume_24h: 444.62,
-        },
-      },
-      circulating_supply: 15490000,
-      total_supply: 3300000,
-    };
+    this.tokenList.forEach(t => this.selectedRange[t] = '30d');
   }
 
   ngAfterViewInit() {
-    this.loadChart();
+    this.renderChart(this.activeToken);
   }
 
-  // اضافه کردن HostListener برای رویداد resize
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    if (this.chart) {
-      // اضافه کردن تاخیر کوچک برای اطمینان از کامل شدن resize
-      setTimeout(() => {
-        this.chart?.resize();
-        this.chart?.update('none'); // آپدیت بدون انیمیشن
-      }, 100);
-    }
+  ngOnDestroy() {
+    Object.values(this.charts).forEach(c => c?.destroy());
   }
 
-  loadChart() {
-    if (this.chart) {
-      this.chart.destroy();
-    }
+  onTokenChange(event: any) {
+    this.activeToken = event.nextId;
+    this.renderChart(this.activeToken);
+  }
 
-    let fakeData;
-    if (this.selectedRange === '30d') {
-      fakeData = {
+  changeRange(token: string, range: string) {
+    this.selectedRange[token] = range;
+    this.renderChart(token);
+  }
+
+  private generateFakeData(range: string) {
+    if (range === '30d') {
+      return {
         labels: Array.from({ length: 30 }, (_, i) => `${i + 1}`),
-        prices: Array.from(
-          { length: 30 },
-          () => this.currentPrice * (0.95 + Math.random() * 0.1)
-        ),
+        prices: Array.from({ length: 30 }, () => 0.002 + Math.random() * 0.001),
       };
-    } else if (this.selectedRange === '1y') {
-      fakeData = {
-        labels: [
-          'Jan',
-          'Feb',
-          'Mar',
-          'Apr',
-          'May',
-          'Jun',
-          'Jul',
-          'Aug',
-          'Sep',
-          'Oct',
-          'Nov',
-          'Dec',
-        ],
-        prices: Array.from(
-          { length: 12 },
-          () => this.currentPrice * (0.8 + Math.random() * 0.4)
-        ),
+    } else if (range === '1y') {
+      return {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+        prices: Array.from({ length: 8 }, () => 1 + Math.random() * 0.5),
       };
     } else {
-      fakeData = {
-        labels: Array.from({ length: 12 }, (_, i) => `${2020 + i}`),
-        prices: Array.from(
-          { length: 12 },
-          () => this.currentPrice * (0.5 + Math.random() * 1)
-        ),
+      return {
+        labels: ['2020', '2021', '2022', '2023', '2024'],
+        prices: Array.from({ length: 5 }, () => 5 + Math.random() * 2),
       };
     }
+  }
 
-    this.chart = new Chart(this.chartCanvas.nativeElement, {
+  renderChart(token: string) {
+    this.charts[token]?.destroy();
+
+    const canvas = this.chartCanvasList.find(c => c.nativeElement.dataset['token'] === token)?.nativeElement;
+    if (!canvas) return;
+
+    const fakeData = this.generateFakeData(this.selectedRange[token]);
+
+    this.charts[token] = new Chart(canvas, {
       type: 'line',
       data: {
         labels: fakeData.labels,
-        datasets: [
-          {
-            label: 'XPHX Price',
-            data: fakeData.prices,
-            borderColor: '#FFD700',
-            backgroundColor: 'rgba(255,215,0,0.1)',
-            fill: true,
-            tension: 0.3,
-            pointBackgroundColor: '#FFD700',
-            pointBorderColor: '#000',
-            pointRadius: 2,
-            pointHoverRadius: 4,
-          },
-        ],
+        datasets: [{
+          label: `${token} Price`,
+          data: fakeData.prices,
+          borderColor: '#FFD700',
+          backgroundColor: 'rgba(255,215,0,0.1)',
+          fill: true,
+          tension: 0.3,
+          pointBackgroundColor: '#FFD700',
+          pointBorderColor: '#000',
+          pointRadius: 2,
+          pointHoverRadius: 4,
+        }],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            display: false,
-          },
-          tooltip: {
-            mode: 'index',
-            intersect: false,
-            backgroundColor: '#2a2a2a',
-            titleColor: '#ffd700',
-            bodyColor: '#fff',
-            borderColor: '#ffd700',
-            borderWidth: 1,
-            callbacks: {
-              label: function (context) {
-                let value = context.raw as number;
-                return '$' + value.toFixed(4); // یا کمتر/بیشتر بسته به نیاز
-              },
-            },
-          },
-        },
+        plugins: { legend: { display: false } },
         scales: {
-          x: {
-            grid: {
-              color: 'rgba(255,255,255,0.1)',
-            },
-            ticks: {
-              color: '#888',
-              maxRotation: 0,
-              autoSkip: true,
-              maxTicksLimit: 8,
-            },
-          },
+          x: { ticks: { color: '#888' }, grid: { color: 'rgba(255,255,255,0.1)' } },
           y: {
-            grid: {
-              color: 'rgba(255,255,255,0.1)',
-            },
             ticks: {
               color: '#888',
-              callback: function (value: string | number) {
-                const num = Number(value);
-                return '$' + num.toFixed(4); // نمایش با ۴ رقم اعشار
-              },
+              callback: (value) => '$' + Number(value).toFixed(4),
             },
+            grid: { color: 'rgba(255,255,255,0.1)' },
           },
-        },
-
-        interaction: {
-          mode: 'nearest',
-          axis: 'x',
-          intersect: false,
-        },
-        animation: {
-          duration: 0, // غیرفعال کردن انیمیشن برای عملکرد بهتر
         },
       },
     });
-  }
-
-  changeRange(range: string) {
-    this.selectedRange = range;
-    this.loadChart();
-  }
-
-  ngOnDestroy() {
-    if (this.chart) {
-      this.chart.destroy();
-    }
   }
 }
