@@ -1,27 +1,75 @@
 <div class="user-menu">
-  <div class="user-header d-flex align-items-center gap-2">
+  <!-- هدر کاربر -->
+  <div class="user-header d-flex align-items-center gap-2 mb-3">
     <img [src]="user.avatar" alt="Avatar" class="avatar" />
-    <div class="text-muted">
+    <div>
       <h6 class="mb-0">{{ user.name }}</h6>
-      <small>{{ user.email }}</small>
+      <small class="text-muted">{{ user.email }}</small>
     </div>
   </div>
 
-  <div class="user-body mt-3">
+  <!-- سطح کاربر -->
+  <div class="user-level mb-3">
     <div class="d-flex justify-content-between text-muted">
       <span>Level {{ user.level }}</span>
       <span>{{ user.progress }}%</span>
     </div>
     <div class="progress mt-1">
-      <div class="progress-bar bg-warning" role="progressbar"
-           [style.width.%]="user.progress"></div>
+      <div
+        class="progress-bar bg-warning"
+        role="progressbar"
+        [style.width.%]="user.progress"
+      ></div>
     </div>
   </div>
 
+  <!-- آیتم‌های منو -->
+  <ul class="list-unstyled user-nav mb-3">
+    <li>
+      <a routerLink="/user"> <i class="bi bi-speedometer2"></i> Dashboard </a>
+    </li>
+    <li>
+      <a routerLink="/user/profile"> <i class="bi bi-person"></i> Profile </a>
+    </li>
+    <li>
+      <a routerLink="/user/security">
+        <i class="bi bi-shield-lock"></i> Security
+      </a>
+    </li>
+    <li>
+      <a routerLink="/user/identification">
+        <i class="bi bi-card-checklist"></i> Identification
+
+        <span
+          class="badge"
+          [ngClass]="{
+            'badge-light-danger': user.kyc === 'Basic',
+            'badge-light-warning': user.kyc === 'Intermediate',
+            'badge-light-success': user.kyc === 'Advanced'
+          }"
+        >
+          {{ user.kyc }}
+        </span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/user/referral"> <i class="bi bi-people"></i> Referral </a>
+    </li>
+    <li>
+      <a routerLink="/settings"> <i class="bi bi-gear"></i> Settings </a>
+    </li>
+  </ul>
+
+  <!-- Footer -->
   <div class="user-footer mt-3">
-    <button class="btn btn-sm btn-outline-light w-100"
-            (click)="increaseProgress()">
+    <button
+      class="btn btn-sm btn-outline-light w-100"
+      (click)="increaseProgress()"
+    >
       Simulate Progress
+    </button>
+    <button class="btn btn-sm btn-outline-danger w-100 mt-2" (click)="master.logout()">
+      <i class="bi bi-box-arrow-right"></i> Log Out
     </button>
   </div>
 </div>

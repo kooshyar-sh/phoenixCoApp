@@ -1,6 +1,9 @@
 <div class="user-account-container">
   <!-- دکمه باز/بسته شدن برای موبایل -->
-  <button class="sidebar-toggle connect-button d-md-none fw-bold" (click)="toggleSidebar()">
+  <button
+    class="sidebar-toggle connect-button d-md-none fw-bold"
+    (click)="toggleSidebar()"
+  >
     User Menu <i #chevronIcon class="bi bi-chevron-right"></i>
   </button>
 
@@ -29,15 +32,33 @@
         </a>
       </li>
       <li>
+        <a [routerLink]="['/user/security']" routerLinkActive="active">
+          <i class="bi bi-shield-lock"></i>
+          <span>Security</span>
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="['/user/identification']" routerLinkActive="active">
+          <i class="bi bi-card-checklist"></i>
+          <span>Identification</span>
+        </a>
+      </li>
+      <li>
         <a [routerLink]="['/user/referral']" routerLinkActive="active">
           <i class="bi bi-people"></i>
           <span>Referral</span>
         </a>
       </li>
       <li>
-        <a [routerLink]="['/user/security']" routerLinkActive="active">
-          <i class="bi bi-shield-lock"></i>
-          <span>Security</span>
+        <a [routerLink]="['/user/settings']" routerLinkActive="active">
+          <i class="bi bi-gear"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+      <li class="logout">
+        <a (click)="master.logout()">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Logout</span>
         </a>
       </li>
     </ul>

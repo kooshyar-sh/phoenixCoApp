@@ -9,8 +9,6 @@
 
 /* دکمه منو برای موبایل */
 .sidebar-toggle {
-//   background: var(--primary);
-//   color: #fff;
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 6px;
@@ -76,6 +74,16 @@
   color: var(--active-text);
 }
 
+/* فقط برای Logout */
+.account-nav li.logout a {
+  color: #dc3545; // متن قرمز
+}
+
+.account-nav li.logout a:hover {
+  background-color: rgba(220, 53, 69, 0.1); // بک‌گراند قرمز خیلی ملایم
+  color: #dc3545; // متن قرمز پررنگ
+}
+
 /* Main content */
 .content {
   flex: 1;
@@ -132,28 +140,4 @@
   .content {
     flex: 1 1 100%;
   }
-}
-
-/* حالت روشن */
-:host-context(.light-theme) {
-  --bg-sidebar: #fbfbfb;
-  --border-color: #ddd;
-  --text-color: #000;
-  --hover-bg: #fff3b0;
-  --hover-text: #333;
-  --active-bg: #f9e79f;
-  --active-text: #333;
-  --primary: #f1c40f;
-}
-
-/* حالت تاریک */
-:host-context(.dark-theme) {
-  --bg-sidebar: #1a1a1a;
-  --border-color: #333;
-  --text-color: #fff;
-  --hover-bg: #333;
-  --hover-text: #ffd700;
-  --active-bg: #252525;
-  --active-text: #ffd700;
-  --primary: #ffd700;
 }

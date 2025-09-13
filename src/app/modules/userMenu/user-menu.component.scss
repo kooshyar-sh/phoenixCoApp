@@ -1,23 +1,52 @@
 .user-menu {
-  min-width: 250px;
+  min-width: 260px;
   padding: 1rem;
   border-radius: 8px;
-  color: #fff;
+  color: var(--text-color);
 
   .avatar {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     object-fit: cover;
   }
 
   .progress {
-    height: 8px;
+    height: 6px;
     background: #333;
     border-radius: 6px;
 
     .progress-bar {
       border-radius: 6px;
+    }
+  }
+
+  .user-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 0;
+        color: var(--text-color);
+        text-decoration: none;
+
+        i {
+          font-size: 1rem;
+        }
+
+        &:hover {
+          color: var(--hover-text);
+        }
+
+        .badge {
+          margin-left: auto;
+        }
+      }
     }
   }
 }

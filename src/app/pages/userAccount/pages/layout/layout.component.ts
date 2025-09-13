@@ -8,6 +8,7 @@ import {
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
+import { MasterService } from '../../../../core/services/master.service';
 
 @Component({
   selector: 'app-layout',
@@ -22,7 +23,7 @@ export class LayoutComponent implements AfterViewInit {
 
   @ViewChild('chevronIcon') chevronIcon!: ElementRef;
 
-  constructor(private router: Router, private eRef: ElementRef) {
+  constructor(private router: Router, private eRef: ElementRef, public master: MasterService) {
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: any) => {

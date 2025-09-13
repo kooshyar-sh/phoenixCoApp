@@ -3,12 +3,21 @@
 /* Importing Bootstrap SCSS file. */
 @use "bootstrap/scss/bootstrap" as *;
 
-a{
+a {
   text-decoration: none;
 }
 
 /* حالت تاریک */
 body.dark-theme {
+  --bg-sidebar: #1a1a1a;
+  --border-color: #333;
+  --text-color: #fff;
+  --hover-bg: #333;
+  --hover-text: #ffd700;
+  --active-bg: #252525;
+  --active-text: #ffd700;
+  --primary: #ffd700;
+
   background: #121212;
   color: #fff;
 
@@ -52,6 +61,15 @@ body.dark-theme {
 
 /* حالت روشن */
 body.light-theme {
+  --bg-sidebar: #fbfbfb;
+  --border-color: #ddd;
+  --text-color: #000;
+  --hover-bg: #fff3b0;
+  --hover-text: #333;
+  --active-bg: #f9e79f;
+  --active-text: #333;
+  --primary: #f1c40f;
+
   background: #f8f9fa;
   color: #000;
 
@@ -171,6 +189,41 @@ body.light-theme {
 
 .gold-text {
   color: #ffd700;
+}
+
+/* Badge های کاستوم */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.25em 0.6em;
+  border-radius: 0.5rem;
+  line-height: 1;
+}
+
+.badge-light-success {
+  color: #198754;
+  background-color: rgba(25, 135, 84, 0.15);
+}
+
+.badge-light-danger {
+  color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.15);
+}
+
+.badge-light-warning {
+  color: #ffc107;
+  background-color: rgba(255, 193, 7, 0.15);
+}
+
+.badge-light-info {
+  color: #0dcaf0;
+  background-color: rgba(13, 202, 240, 0.15);
+}
+
+.badge-light-secondary {
+  color: #6c757d;
+  background-color: rgba(108, 117, 125, 0.15);
 }
 
 /* استایل لوگو و برند */
@@ -872,10 +925,16 @@ footer {
   }
 
   .instagram {
-    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+    background: linear-gradient(
+      45deg,
+      #feda75,
+      #fa7e1e,
+      #d62976,
+      #962fbf,
+      #4f5bd5
+    );
   }
 }
-
 
 // assets-menu styles
 .assets-menu {
@@ -906,7 +965,11 @@ footer {
   }
 
   .btn-withdraw {
-    background: linear-gradient(135deg, #f94c4c, #f40f0f); // قرمز روشن‌تر و براق
+    background: linear-gradient(
+      135deg,
+      #f94c4c,
+      #f40f0f
+    ); // قرمز روشن‌تر و براق
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(239, 68, 68, 0.6);
