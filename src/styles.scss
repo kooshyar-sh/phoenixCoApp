@@ -985,3 +985,173 @@ footer {
     }
   }
 }
+
+
+/* =================== about-phoenix styles =================== */
+.about-phoenix {
+  padding: 3rem 0;
+
+  .about-img {
+    max-width: 80%;
+    border-radius: 12px;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .token-logos {
+    margin-top: 1rem;
+
+    .token-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      width: 90px;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+      text-align: center;
+      background: transparent;
+
+      img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        transition: all 0.3s;
+
+        &:hover{
+          scale: 1.2;
+        }
+      }
+
+      .token-name {
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+      }
+
+      &:hover {
+        transform: translateY(-4px);
+      }
+    }
+  }
+
+  /* دکمه Copy داخل modal */
+  .btn-outline-secondary i {
+    margin-right: 0.35rem;
+  }
+}
+
+/* =================== مدال =================== */
+.modal-content {
+  border-radius: 12px;
+  padding: 1rem;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  /* بکگراند و متن بر اساس تم */
+  body.light-theme & {
+    background: #fff;
+    color: #000;
+  }
+  body.dark-theme & {
+    background: #1a1a1a;
+    color: #fff;
+  }
+}
+
+/* =================== لوگوی مدال =================== */
+.modal-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 8px;
+
+  @media (max-width: 768px) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* =================== دکمه Copy =================== */
+body.dark-theme .token-chains .main-card button.btn-outline-secondary {
+  border-color: #ffd700;
+  color: #ffd700;
+  background: transparent;
+}
+body.dark-theme .token-chains .main-card button.btn-outline-secondary:hover {
+  background: #ffd700;
+  color: #000;
+}
+
+body.light-theme .token-chains .main-card button.btn-outline-secondary {
+  border-color: #000;
+  color: #000;
+  background: transparent;
+}
+body.light-theme .token-chains .main-card button.btn-outline-secondary:hover {
+  background: #ffd700;
+  color: #000;
+}
+
+/* =================== دکمه Close با آیکون Bootstrap =================== */
+.modal-header .btn.btn-icon {
+  border: none;
+  background: transparent;
+  font-size: 2rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.btn-close:focus{
+  box-shadow: none;
+  border: none;
+}
+
+/* حالت دارک مد */
+body.dark-theme .modal-header .btn.btn-icon i {
+  color: #ffd700;
+}
+body.dark-theme .modal-header .btn.btn-icon:hover i,
+body.dark-theme .modal-header .btn.btn-icon:focus i {
+  color: red;
+}
+
+/* حالت لایت مد */
+body.light-theme .modal-header .btn.btn-icon i {
+  color: #000;
+}
+body.light-theme .modal-header .btn.btn-icon:hover i,
+body.light-theme .modal-header .btn.btn-icon:focus i {
+  color: red;
+}
+
+/* =================== دکمه‌های فوتر =================== */
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.modal-body{
+  overflow-x: auto;
+}
+
+.modal-header{ padding-top: 0;}
+
+.modal-footer .btn-warning {
+  color: #000; /* متن روی زرد */
+  background-color: #ffd700;
+  border: 1px solid #ffd700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-footer .btn-warning:hover {
+  background-color: red;
+  color: #fff;
+  border-color: red;
+}

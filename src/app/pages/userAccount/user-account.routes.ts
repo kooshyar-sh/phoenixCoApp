@@ -45,7 +45,7 @@ export const USER_ACCOUNT_ROUTES: Routes = [
       {
         path: 'settings',
         loadComponent: () =>
-          import('./pages/settings/settings.component').then(
+          import('./pages/setting/settings.component').then(
             (c) => c.SettingsComponent
           ),
       },

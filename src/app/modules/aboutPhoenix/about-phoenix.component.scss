@@ -1,55 +1,35 @@
-.about-phoenix {
-  padding: 3rem 0;
+/* =================== کانترکت‌ها =================== */
+.token-chains .main-card {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.5rem 0.75rem !important;
+}
 
-  .about-img {
-    max-width: 80%;
-    border-radius: 12px;
+@media (max-width: 768px) {
+  .token-chains {
+    width: max-content;
   }
 
-  h2 {
-    font-size: 2rem;
+  .token-chains .main-card {
+    gap: 0.5rem;
   }
 
-  .contract-list {
-    list-style: none;
-    padding: 0;
+  .token-chains .main-card button.btn-outline-secondary {
+    align-self: flex-start;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
 
-    li {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      font-size: 0.9rem;
-
-      .contract {
-        font-family: monospace;
-        color: #ffd700;
-        padding: 0.2rem 0.5rem;
-        border-radius: 6px;
-        word-break: break-all;
+  .token-logos {
+    gap: 0.75rem;
+    .token-item {
+      width: 72px;
+      img {
+        width: 48px;
+        height: 48px;
       }
-
-      .copy-btn {
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        font-size: 1rem;
-        color: #ffd700;
-        transition: transform 0.2s;
-
-        &:hover {
-          transform: scale(1.1);
-          color: #fff;
-        }
-      }
-    }
-  }
-
-  /* ریسپانسیو برای موبایل */
-  @media (max-width: 768px) {
-    .contract-list li {
-      justify-content: flex-start; /* چپ‌چین در موبایل */
-      flex-wrap: wrap;
     }
   }
 }

@@ -1,6 +1,5 @@
 <div class="about-phoenix">
   <div class="row align-items-center">
-
     <div class="col-lg-7 text-start mb-4 mb-lg-0">
       <h2 class="gold-text fw-bold">PhoenixCo</h2>
       <h5 class="mb-3">A Home For Blockchain & Finance</h5>
@@ -12,66 +11,21 @@
         the ecosystem, Payment Method and various other benefits and services.
       </p>
 
-      <p class="fw-bold mt-3">Currently XPHX token is live on 4 Blockchains:</p>
+      <p class="fw-bold mt-3">Available tokens / networks</p>
 
-      <ul class="contract-list text-start">
-        <li>
-          <strong>BEP20 - Binance Smart Chain:</strong>
-          <span class="contract main-card">{{
-            "0x8729123aC749359144DB4396F8ecF32976f7A86e"
-          }}</span>
-          <button
-            class="copy-btn"
-            (click)="
-              copyToClipboard('0x8729123aC749359144DB4396F8ecF32976f7A86e')
-            "
-          >
-            <i class="icon-content-copy"></i>
-          </button>
-        </li>
-        <li>
-          <strong>POLYGON - MATIC:</strong>
-          <span class="contract main-card">{{
-            "0x7caa1e3bc7c0ce2edc83259cee54d91661246566"
-          }}</span>
-          <button
-            class="copy-btn"
-            (click)="
-              copyToClipboard('0x7caa1e3bc7c0ce2edc83259cee54d91661246566')
-            "
-          >
-            <i class="icon-content-copy"></i>
-          </button>
-        </li>
-        <li>
-          <strong>TRC20 - TRON Network:</strong>
-          <span class="contract main-card">{{
-            "TKSeBTJ5BWsnxugryFjASCuzPiWdWTHdnw"
-          }}</span>
-          <button
-            class="copy-btn"
-            (click)="copyToClipboard('TKSeBTJ5BWsnxugryFjASCuzPiWdWTHdnw')"
-          >
-            <i class="icon-content-copy"></i>
-          </button>
-        </li>
-        <li>
-          <strong>SLP - BitcoinCash:</strong>
-          <span class="contract main-card">{{
-            "95ad948d454404fd7efe26789738da6d598f2718e141563c3ae17e84100e4417"
-          }}</span>
-          <button
-            class="copy-btn"
-            (click)="
-              copyToClipboard(
-                '95ad948d454404fd7efe26789738da6d598f2718e141563c3ae17e84100e4417'
-              )
-            "
-          >
-            <i class="icon-content-copy"></i>
-          </button>
-        </li>
-      </ul>
+      <!-- ردیف لوگوها -->
+      <div class="token-logos d-flex gap-3 align-items-center">
+        <div
+          *ngFor="let t of tokens"
+          class="token-item"
+          (click)="openTokenModal(t)"
+          role="button"
+          tabindex="0"
+        >
+          <img [src]="t.logo" [alt]="t.name" />
+          <div class="token-name">{{ t.name }}</div>
+        </div>
+      </div>
     </div>
 
     <div class="col-lg-5 text-center">
@@ -83,3 +37,44 @@
     </div>
   </div>
 </div>
+
+<!-- modal template -->
+<ng-template #tokenModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title d-flex align-items-center gap-2">
+      <img [src]="selectedToken.logo" alt="{{selectedToken.name}}" class="modal-logo" />
+      {{ selectedToken.name }}
+    </h5>
+    <button type="button" class="btn btn-icon btn-close" (click)="modal.dismiss()">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <p class="text-muted">{{ selectedToken.description }}</p>
+
+    <ul class="list-unstyled token-chains">
+      <li *ngFor="let c of selectedToken.chains" class="main-card d-flex align-items-center justify-content-between mb-2 p-2">
+        <div class="contract-info">
+          <strong>{{ c.name }}</strong>
+          <div class="address monospace">{{ c.address }}</div>
+        </div>
+        <div class="contract-actions">
+          <button class="btn btn-sm btn-outline-secondary" (click)="copyToClipboard(c.address)">
+            <i class="bi bi-clipboard"></i> Copy
+          </button>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="modal-footer flex-wrap">
+    <ng-container *ngFor="let c of selectedToken.chains">
+      <a [href]="getExplorerLink(c.address, c.name)" target="_blank" class="btn btn-sm btn-warning">
+        Scan {{ c.name }}
+      </a>
+    </ng-container>
+  </div>
+</ng-template>
+
+
