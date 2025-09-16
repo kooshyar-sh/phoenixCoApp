@@ -4,6 +4,7 @@ import {
   HostListener,
   ViewChild,
   AfterViewInit,
+  OnInit,
 } from '@angular/core';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -17,13 +18,19 @@ import { MasterService } from '../../../../core/services/master.service';
   templateUrl: './layout.component.html',
   styleUrls: ['./layout.component.scss'],
 })
-export class LayoutComponent implements AfterViewInit {
+export class LayoutComponent implements AfterViewInit, OnInit {
   currentRoute = '';
   sidebarOpen = false;
 
+  public sideBarTopPosition: string = '';
+
   @ViewChild('chevronIcon') chevronIcon!: ElementRef;
 
-  constructor(private router: Router, private eRef: ElementRef, public master: MasterService) {
+  constructor(
+    private router: Router,
+    private eRef: ElementRef,
+    public master: MasterService
+  ) {
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: any) => {
@@ -38,6 +45,19 @@ export class LayoutComponent implements AfterViewInit {
       const icon = this.chevronIcon.nativeElement;
       icon.classList.add('animate-chevron');
     }
+  }
+
+  ngOnInit(): void {
+    this.updatePositions();
+  }
+
+  @HostListener('window:scroll', ['$event'])
+  onScroll(event: Event): void {
+    this.sideBarTopPosition = this.master.headerHeight + 20 + 'px';
+  }
+
+  updatePositions(): void {
+    this.sideBarTopPosition = this.master.headerHeight + 'px';
   }
 
   toggleSidebar() {

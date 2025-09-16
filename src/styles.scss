@@ -2,7 +2,17 @@
 
 /* Importing Bootstrap SCSS file. */
 @use "bootstrap/scss/bootstrap" as *;
+@font-face {
+  font-family: "Bahnschrift";
+  src: url("/assets/fonts/BAHNSCHRIFT.TTF") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
+body {
+  font-family: "Bahnschrift", Arial, sans-serif;
+}
 a {
   text-decoration: none;
 }
@@ -189,6 +199,7 @@ body.light-theme {
 
 .gold-text {
   color: #ffd700;
+  font-weight: bold;
 }
 
 /* Badge های کاستوم */
@@ -921,7 +932,6 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
   border-color: red;
 }
 
-
 // bottom-nav styles
 .bottom-nav {
   position: fixed;
@@ -977,3 +987,7 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
   }
 }
 
+.sticky-top {
+  z-index: 50;
+  top: 15px;
+}

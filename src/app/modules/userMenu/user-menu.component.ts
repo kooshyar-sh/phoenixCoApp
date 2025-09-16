@@ -24,7 +24,7 @@ export class UserMenuComponent {
 
   // افزایش سطح کاربر وقتی Progress پر بشه
   increaseProgress() {
-    this.user.progress += 20;
+    this.user.progress += 5;
     if (this.user.progress >= 100) {
       this.user.progress = 0;
       this.user.level++;
