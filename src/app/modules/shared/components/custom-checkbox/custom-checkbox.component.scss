@@ -1,0 +1,50 @@
+.custom-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  font-family: "Bahnschrift", Arial, sans-serif;
+  color: var(--text-color);
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .checkbox-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--main-bg);
+
+    .checkbox-inner {
+      width: 12px;
+      height: 12px;
+      background: var(--primary); // طلایی برای checked
+      display: none;
+      border-radius: 2px;
+    }
+  }
+
+  &.checked {
+    .checkbox-box {
+      .checkbox-inner {
+        display: block;
+      }
+    }
+  }
+
+  .checkbox-label {
+    font-size: 14px;
+  }
+}
+
+/* حالت hover */
+.custom-checkbox-wrapper:hover:not(.disabled) .checkbox-box {
+  border-color: var(--primary);
+}

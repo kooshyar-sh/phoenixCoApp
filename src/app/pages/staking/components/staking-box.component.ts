@@ -1,14 +1,20 @@
 import { DecimalPipe, NgClass } from '@angular/common';
 import { Component, Input } from '@angular/core';
+import { CustomCheckboxComponent } from '../../../modules/shared/components/custom-checkbox/custom-checkbox.component';
 
 @Component({
   selector: 'app-staking-box',
   templateUrl: './staking-box.component.html',
   styleUrls: ['./staking-box.component.scss'],
   standalone: true,
-  imports: [DecimalPipe, NgClass],
+  imports: [DecimalPipe, NgClass, CustomCheckboxComponent],
 })
 export class StakingBoxComponent {
+
+  autoCompound: boolean = false;
+
+  constructor(){}
+
   @Input() apr: number = 12; // نمونه برای مقدار APR
   @Input() allocation: number = 100000; // نمونه برای مقدار Allocation
   @Input() duration: number = 200; // نمونه برای مدت زمان

@@ -1,0 +1,11 @@
+<div
+  class="custom-checkbox-wrapper"
+  [class.checked]="checked"
+  [class.disabled]="disabled"
+  (click)="toggle()"
+>
+  <div class="checkbox-box">
+    <div class="checkbox-inner"></div>
+  </div>
+  <span class="checkbox-label">{{ label }}</span>
+</div>
