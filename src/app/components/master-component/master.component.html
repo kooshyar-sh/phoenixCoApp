@@ -4,19 +4,20 @@
   <app-crypto-ticker></app-crypto-ticker>
 
   @if (showHeaderAndFooter) {
-  <app-header></app-header>
+  <div class="header-wrapper">
+    <app-header></app-header>
+  </div>
   }
 
   <router-outlet></router-outlet>
-  
+
   @if (showHeaderAndFooter) {
-    <app-footer></app-footer>
+  <app-footer></app-footer>
   }
 
   <app-floating-claim-button></app-floating-claim-button>
   <scroll-top-btn></scroll-top-btn>
 
   <!-- bottome nav fixed -->
-   <app-bottom-nav></app-bottom-nav>
-
+  <app-bottom-nav></app-bottom-nav>
 </div>
