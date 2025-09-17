@@ -1,1 +1,17 @@
-<p>staking works!</p>
+<div class="container">
+  <div class="staking-container my-5 d-flex flex-wrap justify-content-between">
+    <app-staking-box
+      *ngFor="let box of boxes"
+      [apr]="box.apr"
+      [allocation]="box.allocation"
+      [duration]="box.duration"
+      [reward]="box.reward"
+      [frozen]="box.frozen"
+      [upcoming]="box.upcoming"
+      [claimable]="box.claimable"
+      [totalTokens]="box.totalTokens"
+      [progress]="box.progress"
+      [stakingType]="box.stakingType"
+    ></app-staking-box>
+  </div>
+</div>

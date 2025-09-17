@@ -1,0 +1,108 @@
+.content-wrapper {
+  display: flex;
+  flex-direction: column; /* حالت موبایل */
+  gap: 20px;
+}
+
+.left-side {
+  flex:3;
+}
+
+.right-side {
+  flex: 2;
+}
+
+.stake-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.my-reward {
+  color: var(--text-color);
+}
+
+.progress {
+  height: 18px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+// .progress-bar {
+//   height: 100%;
+//   background: linear-gradient(90deg, var(--primary), #ffea70); 
+//   border-radius: 10px;
+//   transition: width 1s ease-in-out; 
+//   background-size: 40px 40px;
+//   animation: progress-stripes 1s linear infinite;
+// }
+
+// @keyframes progress-stripes {
+//   from { background-position: 0 0; }
+//   to { background-position: 40px 0; }
+// }
+
+
+// .progress-bar {
+//   height: 100%;
+//   background: linear-gradient(270deg, var(--primary), #ffea70, var(--primary));
+//   background-size: 300% 100%;
+//   border-radius: 10px;
+//   transition: width 1.5s ease-in-out;
+//   animation: gradient-move 2s linear infinite;
+// }
+
+// @keyframes gradient-move {
+//   0%   { background-position: 0% 50%; }
+//   100% { background-position: 100% 50%; }
+// }
+
+// .progress-bar {
+//   height: 100%;
+//   background: var(--primary);
+//   border-radius: 10px;
+//   transition: width 1.5s ease-in-out;
+//   box-shadow: 0 0 10px var(--primary), 0 0 20px #ffea70;
+//   animation: glow-border 2s infinite alternate;
+// }
+
+// @keyframes glow-border {
+//   from { box-shadow: 0 0 5px var(--primary), 0 0 10px #ffea70; }
+//   to   { box-shadow: 0 0 15px var(--primary), 0 0 30px #ffea70; }
+// }
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(270deg, var(--primary), #ffea70, var(--primary));
+  background-size: 300% 100%;
+  border-radius: 10px;
+  transition: width 1.5s ease-in-out;
+
+  /* ترکیب دو انیمیشن */
+  animation: gradient-move 2.5s linear infinite,
+             glow-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes gradient-move {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes glow-pulse {
+  0%   { filter: brightness(1); }
+  50%  { filter: brightness(1.3); }
+  100% { filter: brightness(1); }
+}
+
+/* دسکتاپ: دوتا ستون */
+@media (min-width: 768px) {
+  .content-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .right-side {
+    margin-top: 0; /* چون در موبایل داشتیم mt-3 */
+  }
+}

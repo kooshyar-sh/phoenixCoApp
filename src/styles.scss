@@ -67,6 +67,22 @@ body.dark-theme {
     background: #fff;
     color: #000;
   }
+
+  .number-input {
+    background: var(--bg-sidebar); /* پس‌زمینه داخلی مثل سایدبار */
+    color: var(--primary); /* متن طلایی */
+    border: 1px solid var(--primary); /* بوردر طلایی */
+
+    &::placeholder {
+      color: var(--text-color); /* متن placeholder سفید */
+      opacity: 0.6;
+    }
+
+    &:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 5px var(--primary);
+    }
+  }
 }
 
 /* حالت روشن */
@@ -79,8 +95,9 @@ body.light-theme {
   --active-bg: #f9e79f;
   --active-text: #333;
   --primary: #f1c40f;
+  --active-bg: #f8f9fa;
 
-  background: #f8f9fa;
+  background: var(--active-bg);
   color: #000;
 
   .main-card {
@@ -195,6 +212,22 @@ body.light-theme {
   .social-links .x {
     background: #111;
   }
+
+  .number-input {
+    background: #fff; /* پس‌زمینه سفید روشن */
+    color: var(--text-color); /* متن تیره */
+    border: 1px solid #ccc; /* بوردر طوسی روشن */
+
+    &::placeholder {
+      color: #666;
+      opacity: 0.7;
+    }
+
+    &:focus {
+      border-color: var(--primary); /* بوردر زرد روی فوکس */
+      box-shadow: 0 0 5px var(--primary);
+    }
+  }
 }
 
 .gold-text {
@@ -235,6 +268,11 @@ body.light-theme {
 .badge-light-secondary {
   color: #6c757d;
   background-color: rgba(108, 117, 125, 0.15);
+}
+
+.badge-light-purple {
+  color: #6f42c1;
+  background-color: rgba(111, 66, 193, 0.15);
 }
 
 /* استایل لوگو و برند */
@@ -990,4 +1028,34 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
 .sticky-top {
   z-index: 50;
   top: 15px;
+}
+
+// number-input style
+.number-input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+// stake-btn style
+.stake-button {
+  background-color: var(--primary);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
 }

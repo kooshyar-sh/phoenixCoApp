@@ -1,0 +1,76 @@
+<div class="main-card p-3 d-flex flex-column">
+  <div
+    class="d-block text-center fs-5 mb-3 badge p-2"
+    [ngClass]="{
+      'badge-light-success': stakingType === 'XPHX Flexible Staking',
+      'badge-light-purple': stakingType === 'XPHX Locked Staking'
+    }"
+  >
+    {{ stakingType }}
+  </div>
+  <div class="content-wrapper">
+    <!-- سمت چپ -->
+    <div class="left-side">
+      <div class="d-flex justify-content-start align-items-start gap-2">
+        <img
+          src="../../../assets/images/logo.png"
+          alt="PhoenixCo Logo"
+          height="50"
+        />
+        <div class="stake-details ms-3">
+          <div><strong>APR:</strong> {{ apr }}%</div>
+          <div><strong>Allocation:</strong> {{ allocation | number }}</div>
+          <div><strong>Duration:</strong> {{ duration }} days</div>
+        </div>
+      </div>
+
+      <div class="input-container mt-3">
+        <label for="stakeInput" class="form-label me-2">Stake XPHX:</label>
+        <div class="d-flex">
+          <input
+            id="stakeInput"
+            type="number"
+            class="number-input me-2"
+            placeholder="Enter amount to stake"
+          />
+          <button class="stake-button">Stake</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- سمت راست -->
+    <div class="right-side item-card p-3 mt-3 mt-md-0">
+      <div class="my-reward">
+        <h5 class="gold-text">My Reward</h5>
+        <div>
+          <strong class="me-1">My stake:</strong> {{ reward | number }} XPHX
+        </div>
+        <div>
+          <strong class="me-1">Frozen:</strong> {{ frozen | number }} XPHX
+        </div>
+        <div>
+          <strong class="me-1">Upcoming:</strong> {{ upcoming | number }} XPHX
+        </div>
+        <div>
+          <strong class="me-1">Claimable:</strong> {{ claimable | number }} XPHX
+        </div>
+        <button class="btn connect-button mt-2">
+          Claim {{ claimable | number }} XPHX
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- همیشه پایین -->
+  <div class="d-block text-center mt-4 mb-2">Total Tokens Locked:</div>
+  <div class="progress item-card">
+    <div
+      class="progress-bar"
+      role="progressbar"
+      [style.width]="progress + '%'"
+      aria-valuenow="{{ progress }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    ></div>
+  </div>
+</div>
