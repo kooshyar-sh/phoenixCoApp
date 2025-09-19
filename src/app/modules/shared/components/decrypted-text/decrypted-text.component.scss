@@ -1,0 +1,27 @@
+:host {
+  display: inline-block;
+  position: relative;
+  white-space: pre-wrap;
+  cursor: pointer;
+}
+
+.char {
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.encrypted {
+  opacity: 0.6;
+  color: #888;
+}
+
+.revealed {
+  opacity: 1;
+  color: #fff; // یا هر رنگی که خواستی
+}
+
+.all-letters {
+  font-family: monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+}

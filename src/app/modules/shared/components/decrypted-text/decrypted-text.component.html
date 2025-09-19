@@ -1,0 +1,25 @@
+<!-- decrypted-text.component.html -->
+<span
+  class="{{ parentClassName }}"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+>
+  <span style="position:absolute;width:1px;height:1px;overflow:hidden;">
+    {{ displayText }}
+  </span>
+
+  <span aria-hidden="true">
+    <ng-container *ngFor="let char of displayText.split(''); let i = index">
+      <span
+        class="char"
+        [ngClass]="
+          revealedIndices.has(i) || !isScrambling || !isHovering
+            ? className
+            : encryptedClassName
+        "
+      >
+        {{ char }}
+      </span>
+    </ng-container>
+  </span>
+</span>
