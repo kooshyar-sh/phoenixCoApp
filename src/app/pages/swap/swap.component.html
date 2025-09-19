@@ -1,0 +1,53 @@
+<div class="container my-5">
+  <div class="swap-card main-card p-3 mx-auto">
+    <h5 class="fw-bold mb-3">Swap</h5>
+
+    <!-- From -->
+    <div
+      class="swap-box mb-3 p-3 item-card d-flex justify-content-between align-items-center"
+    >
+      <input type="" placeholder="0.0" class="swap-input no-spin"/>
+      <button
+        class="token-btn text-muted d-flex align-items-center"
+        (click)="openTokenModal('from')"
+      >
+        <img
+          [src]="selectedFromToken.logo"
+          [alt]="selectedFromToken.symbol"
+          class="token-icon me-2"
+        />
+        <span class="fw-bold">{{ selectedFromToken.symbol }}</span>
+        <i class="bi bi-caret-down-fill ms-1"></i>
+      </button>
+    </div>
+
+    <!-- Swap icon -->
+    <div class="text-center mb-3">
+      <button class="swap-switch-btn" (click)="swapTokens()">
+        <i class="bi bi-arrow-down-up"></i>
+      </button>
+    </div>
+
+    <!-- To -->
+    <div
+      class="swap-box mb-3 p-3 item-card d-flex justify-content-between align-items-center"
+    >
+      <input type="number" placeholder="0.0" class="swap-input no-spin"/>
+      <button
+        class="token-btn text-muted d-flex align-items-center"
+        (click)="openTokenModal('to')"
+      >
+        <img
+          [src]="selectedToToken.logo"
+          [alt]="selectedToToken.symbol"
+          class="token-icon me-2"
+        />
+        <span class="fw-bold">{{ selectedToToken.symbol }}</span>
+        <i class="bi bi-caret-down-fill ms-1"></i>
+      </button>
+    </div>
+
+    <!-- Swap Button -->
+    <button class="btn connect-button w-100 fw-bold">Swap</button>
+  </div>
+</div>

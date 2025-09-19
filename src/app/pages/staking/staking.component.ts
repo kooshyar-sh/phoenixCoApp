@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { StakingBoxComponent } from './components/staking-box.component';
+import { StakingBoxComponent } from './components/stakingBox/staking-box.component';
 import { NgFor } from '@angular/common';
 
 @Component({
@@ -10,7 +10,6 @@ import { NgFor } from '@angular/common';
   imports: [StakingBoxComponent, NgFor],
 })
 export class StakingComponent {
-  
   boxes = [
     {
       apr: 12.5,

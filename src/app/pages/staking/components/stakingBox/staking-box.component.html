@@ -30,7 +30,7 @@
           <input
             id="stakeInput"
             type="number"
-            class="number-input me-2"
+            class="number-input me-2 no-spin"
             placeholder="Enter amount to stake"
           />
           <button class="stake-button">Stake</button>
@@ -62,7 +62,7 @@
         <div>
           <strong class="me-1">Claimable:</strong> {{ claimable | number }} XPHX
         </div>
-        <button class="btn connect-button mt-2">
+        <button class="btn connect-button mt-2 w-100">
           Claim {{ claimable | number }} XPHX
         </button>
       </div>

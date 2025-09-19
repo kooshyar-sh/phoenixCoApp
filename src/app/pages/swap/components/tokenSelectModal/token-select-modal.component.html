@@ -1,0 +1,36 @@
+<div class="modal-header justify-content-between">
+  <h5 class="modal-title fw-bold">Select Token</h5>
+  <button type="button" class="btn btn-icon" (click)="activeModal.dismiss()">
+    <i class="bi bi-x"></i>
+  </button>
+</div>
+
+<div class="modal-body">
+  <!-- سرچ باکس -->
+  <div class="mb-3">
+    <div class="search-wrapper w-100">
+      <i class="bi bi-search search-icon"></i>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search by token name or address"
+        [(ngModel)]="searchText"
+      />
+    </div>
+  </div>
+
+  <!-- لیست توکن‌ها -->
+  <ul class="list-unstyled">
+    <li
+      *ngFor="let token of filteredTokens()"
+      class="main-card d-flex align-items-center justify-content-between mb-2 p-2"
+      (click)="selectToken(token)"
+    >
+      <div class="d-flex align-items-center gap-2">
+        <img [src]="token.logo" alt="{{ token.name }}" class="token-icon" />
+        <strong>{{ token.symbol }}</strong>
+        <span class="text-muted small">{{ token.name }}</span>
+      </div>
+    </li>
+  </ul>
+</div>
