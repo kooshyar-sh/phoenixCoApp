@@ -525,25 +525,27 @@ body.light-theme {
     left: 0;
     height: 100%;
     width: 0%;
-    background: #ffd700; // رنگ بار
+    background: var(--primary); // استفاده از رنگ تم
+    opacity: 0;
     transition: none;
-    transform: translateX(0);
   }
 
   &.loading-bar--start .loading-bar__inner {
     width: 100%;
-    transition: width 2s ease-out; // شبیه بارگذاری تدریجی
+    opacity: 1;
+    transition: width 2s ease-out, opacity 0.2s ease-in;
   }
 
   &.loading-bar--complete .loading-bar__inner {
     width: 100%;
-    transition: width 0.3s ease-in;
-    background: #ffd700;
+    opacity: 1;
+    transition: width 0.3s ease-in, opacity 0.3s ease-in;
   }
 
   &.loading-bar--reset .loading-bar__inner {
     width: 0%;
-    transition: none;
+    opacity: 0;
+    transition: width 0s, opacity 0.2s ease-out;
   }
 }
 // end of loadingBar
