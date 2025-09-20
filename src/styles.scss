@@ -143,7 +143,7 @@ body.light-theme {
   --text-color: #000;
   --hover-bg: #fff3b0;
   --hover-text: #333;
-  --active-bg: #f9e79f;
+  // --active-bg: #f9e79f;
   --active-text: #333;
   --primary: #f1c40f;
   --active-bg: #f8f9fa;
@@ -164,7 +164,7 @@ body.light-theme {
   }
 
   .item-card {
-    background: #f8f9fa; // خاکستری خیلی روشن
+    background: var(--active-bg); // خاکستری خیلی روشن
     border: 1px solid #ddd;
     border-radius: 8px;
   }
@@ -286,7 +286,7 @@ body.light-theme {
   }
 
   .countdown-box {
-    background: #f8f9fa;
+    background: var(--active-bg);
     border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 6px 8px;
@@ -426,7 +426,7 @@ body.light-theme {
   color: #000;
 }
 
-.shinig-button {
+.shining-button {
   background-color: #ffd700 !important; /* طلایی پیش‌فرض */
   color: #000 !important;
   font-weight: 600;
@@ -442,7 +442,7 @@ body.light-theme {
 }
 
 /* افکت هاور اصلی */
-.shinig-button::before {
+.shining-button::before {
   content: "";
   position: absolute;
   top: 0;
@@ -460,7 +460,7 @@ body.light-theme {
 }
 
 /* انیمیشن هنگام هاور */
-.shinig-button:hover::before {
+.shining-button:hover::before {
   animation: shine 1.5s ease-in-out forwards;
 }
 
@@ -474,7 +474,7 @@ body.light-theme {
 }
 
 /* افکت کوچیک شدن و سایه */
-.shinig-button:hover {
+.shining-button:hover {
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
 }
@@ -1266,3 +1266,94 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
   color: var(--text-color);
   opacity: 0.7;
 }
+
+// dashboard styles
+/* آیکون دوربین */
+.camera-icon {
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #000;
+  cursor: pointer;
+  font-size: 14px;
+  border: 2px solid #fff;
+}
+
+/* آیکون ویرایش */
+.edit-icon {
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--primary);
+
+  &:hover {
+    color: #ffae00;
+  }
+}
+
+/* اینپوت یوزرنیم */
+.username-input {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: transparent;
+  border: none;
+  outline: none;
+
+  min-width: 130px;
+  width: calc(1ch * var(--username-length));
+  max-width: 100%;
+
+  transition: all 0.3s ease;
+
+  &:read-only {
+    cursor: default;
+    background: transparent;
+    border: none;
+  }
+
+  &:not(:read-only) {
+    background: rgba(255, 215, 0, 0.05);
+    border-bottom: 1px dashed var(--primary);
+    padding: 2px 4px;
+  }
+}
+
+
+/* دارک مود */
+body.dark-theme .username-input {
+  color: #fff;
+}
+
+/* لایت مود */
+body.light-theme .username-input {
+  color: #000;
+}
+
+/* دکمه Save Changes با انیمیشن پالس */
+.save-btn {
+  background: linear-gradient(135deg, #06d151, #059b3c);
+  color: #fff;
+  border: none;
+  animation: pulse 1.5s infinite;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: linear-gradient(135deg, #05b946, #048a34);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(6, 209, 81, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(6, 209, 81, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(6, 209, 81, 0);
+  }
+}
+

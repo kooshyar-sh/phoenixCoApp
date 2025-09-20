@@ -1,1 +1,138 @@
-<div style="height: 1000px;"></div>
+<div class="dashboard-container my-5">
+  <!-- پروفایل بالا -->
+  <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap">
+    <!-- آواتار + نام -->
+    <div class="d-flex align-items-center gap-3 mb-3 mb-sm-0">
+      <!-- آواتار -->
+      <div class="position-relative">
+        <img
+          [src]="profileImage"
+          alt="User Avatar"
+          class="rounded-circle border"
+          width="80"
+          height="80"
+        />
+
+        <!-- آیکون دوربین -->
+        <label
+          for="avatarInput"
+          class="camera-icon position-absolute d-flex align-items-center justify-content-center"
+        >
+          <i class="bi bi-camera"></i>
+        </label>
+        <input
+          type="file"
+          id="avatarInput"
+          class="d-none"
+          (change)="onAvatarChange($event)"
+        />
+      </div>
+
+      <!-- نام کاربری -->
+      <div>
+        <h5 class="fw-bold mb-1 d-flex align-items-center gap-2">
+          <input
+            class="username-input"
+            [(ngModel)]="editedUsername"
+            [readonly]="!editingName"
+            [style.width]="usernameWidth"
+            (ngModelChange)="onUsernameChange()"
+          />
+          <i
+            class="bi bi-pencil-square edit-icon"
+            (click)="enableEditName()"
+          ></i>
+        </h5>
+        <span class="text-muted small">{{ email }}</span>
+      </div>
+    </div>
+
+    <!-- دکمه ذخیره -->
+    <div *ngIf="changesMade">
+      <button class="btn save-btn fw-bold" (click)="saveChanges()">
+        Save Changes
+      </button>
+    </div>
+  </div>
+
+  <!-- کارت‌های آماری -->
+  <div class="row g-3">
+    <!-- Total Balance -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div
+        class="main-card p-3 d-flex align-items-center justify-content-between"
+      >
+        <div>
+          <p class="mb-1 text-muted">Total Balance</p>
+          <h5 class="fw-bold gold-text">$0</h5>
+        </div>
+        <i class="bi bi-wallet2 fs-3 gold-text"></i>
+      </div>
+    </div>
+
+    <!-- Available Balance -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div
+        class="main-card p-3 d-flex align-items-center justify-content-between"
+      >
+        <div>
+          <p class="mb-1 text-muted">Available Balance</p>
+          <h5 class="fw-bold gold-text">$0</h5>
+        </div>
+        <i class="bi bi-cash-coin fs-3 gold-text"></i>
+      </div>
+    </div>
+
+    <!-- Total Saving Value -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div
+        class="main-card p-3 d-flex align-items-center justify-content-between"
+      >
+        <div>
+          <p class="mb-1 text-muted">Total Saving Value</p>
+          <h5 class="fw-bold gold-text">$0</h5>
+        </div>
+        <i class="bi bi-piggy-bank fs-3 gold-text"></i>
+      </div>
+    </div>
+
+    <!-- Total Staking Value -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div
+        class="main-card p-3 d-flex align-items-center justify-content-between"
+      >
+        <div>
+          <p class="mb-1 text-muted">Total Staking Value</p>
+          <h5 class="fw-bold gold-text">$0</h5>
+        </div>
+        <i class="bi bi-bar-chart-line fs-3 gold-text"></i>
+      </div>
+    </div>
+
+    <!-- Total Rewards -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div
+        class="main-card p-3 d-flex align-items-center justify-content-between"
+      >
+        <div>
+          <p class="mb-1 text-muted">Total Rewards</p>
+          <h5 class="fw-bold gold-text">$0</h5>
+        </div>
+        <i class="bi bi-gift fs-3 gold-text"></i>
+      </div>
+    </div>
+
+    <!-- Claimable Rewards -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div
+        class="main-card p-3 d-flex align-items-center justify-content-between"
+      >
+        <div>
+          <p class="mb-1 text-muted">Claimable Rewards</p>
+          <h5 class="fw-bold gold-text">$0</h5>
+        </div>
+        <button class="btn shining-button fw-bold">Claim</button>
+      </div>
+    </div>
+  </div>
+</div>
