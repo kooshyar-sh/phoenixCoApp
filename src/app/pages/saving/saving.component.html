@@ -1,1 +1,88 @@
-<p>saving works!</p>
+<div class="container my-5" style="min-height: 500px">
+  <!-- Brand Header -->
+  <div class="d-flex align-items-center mb-4">
+    <h4 class="fw-bold mb-0">
+      phoenixCo <span class="gold-text">$aving</span>
+    </h4>
+  </div>
+
+  <!-- Intro Section -->
+  <div class="text-center mb-4">
+    <i class="bi bi-piggy-bank text-warning" style="font-size: 3rem"></i>
+    <p class="mt-2 text-muted small">
+      Select your favorite cryptocurrency and save it for a specific period of
+      time to earn annual rewards. The longer you save, the higher the potential
+      yield.
+    </p>
+
+    <!-- Select Currency Button -->
+    <button class="btn shinig-button px-4 mt-2" (click)="openCurrencyModal()">
+      Select Currency
+    </button>
+  </div>
+
+  <!-- Save Box (after selecting token) -->
+  <div *ngIf="selectedToken" class="main-card p-3 col-md-6 mx-auto">
+    <div class="row align-items-center mb-2">
+      <!-- Token Logo & Symbol -->
+      <div class="col-auto d-flex align-items-center gap-2">
+        <img
+          [src]="selectedToken.logo"
+          class="token-icon"
+          alt="{{ selectedToken.name }}"
+        />
+        <strong>{{ selectedToken.symbol }}</strong>
+      </div>
+
+      <!-- Period Radio Buttons -->
+      <div class="col d-flex gap-3 justify-content-end">
+        <app-custom-radio
+          label="30d"
+          [checked]="selectedPeriod === 30"
+          (checkedChange)="selectedPeriod = 30; calculateYield()"
+        ></app-custom-radio>
+
+        <app-custom-radio
+          label="60d"
+          [checked]="selectedPeriod === 60"
+          (checkedChange)="selectedPeriod = 60; calculateYield()"
+        ></app-custom-radio>
+
+        <app-custom-radio
+          label="180d"
+          [checked]="selectedPeriod === 180"
+          (checkedChange)="selectedPeriod = 180; calculateYield()"
+        ></app-custom-radio>
+      </div>
+    </div>
+
+    <!-- Save Input & Yield Badge -->
+    <div class="input-container mt-3">
+      <label for="saveInput" class="form-label me-2"
+        >Save {{ selectedToken.symbol }}:</label
+      >
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex mb-2">
+          <input
+            id="saveInput"
+            type="number"
+            class="number-input me-2 no-spin form-control"
+            placeholder="Enter amount to save"
+            [(ngModel)]="saveAmount"
+            (input)="calculateYield()"
+          />
+          <button class="noshine-button" (click)="saveSave()">Save</button>
+        </div>
+        <span class="badge badge-yield-low">{{ currentYield }}%</span>
+      </div>
+    </div>
+
+    <!-- Estimated Yield -->
+    <div class="text-center mt-3 fw-bold">
+      Estimated Yield:
+      <span class="gold-text">
+        {{ estimatedYield | number : "1.2-2" }} {{ selectedToken.symbol }}
+      </span>
+    </div>
+  </div>
+</div>

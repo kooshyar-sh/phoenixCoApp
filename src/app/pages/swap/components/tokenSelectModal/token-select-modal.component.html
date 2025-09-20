@@ -1,29 +1,33 @@
 <div class="modal-header">
-  <h5 class="modal-title fw-bold">Select Token</h5>
-  <button type="button" class="btn btn-icon btn-close" (click)="activeModal.dismiss()">
+  <h5 class="modal-title fw-bold">Select Currency</h5>
+  <button
+    type="button"
+    class="btn btn-icon btn-close"
+    (click)="activeModal.dismiss()"
+  >
     <i class="bi bi-x"></i>
   </button>
 </div>
 
-<div class="modal-body">
-  <!-- سرچ باکس -->
-  <div class="mb-3">
-    <div class="search-wrapper w-100">
-      <i class="bi bi-search search-icon"></i>
-      <input
-        type="text"
-        class="search-input"
-        placeholder="Search by token name or address"
-        [(ngModel)]="searchText"
-      />
-    </div>
+<!-- سرچ باکس -->
+<div class="mt-3 mb-1">
+  <div class="search-wrapper w-100">
+    <i class="bi bi-search search-icon"></i>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search by token name or address"
+      [(ngModel)]="searchText"
+    />
   </div>
+</div>
 
+<div class="modal-body">
   <!-- لیست توکن‌ها -->
   <ul class="list-unstyled">
     <li
       *ngFor="let token of filteredTokens()"
-      class="main-card d-flex align-items-center justify-content-between mb-2 p-2"
+      class="main-card select-coin-item d-flex align-items-center justify-content-between mb-2 p-2"
       (click)="selectToken(token)"
     >
       <div class="d-flex align-items-center gap-2">
