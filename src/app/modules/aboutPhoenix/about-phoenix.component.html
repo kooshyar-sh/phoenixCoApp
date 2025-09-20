@@ -1,7 +1,13 @@
 <div class="about-phoenix">
   <div class="row align-items-center">
     <div class="col-lg-7 text-start mb-4 mb-lg-0">
-      <h2 class="gold-text fw-bold">PhoenixCo</h2>
+      <h2
+        class="gold-text fw-bold"
+        appDecryptedText="PhoenixCo"
+        [animateOn]="'both'"
+        [maxIterations]="12"
+        [speed]="45"
+      ></h2>
       <h5 class="mb-3">A Home For Blockchain & Finance</h5>
       <p>
         PhoenixCo is a blockchain-based investment company, which focuses on
@@ -42,10 +48,18 @@
 <ng-template #tokenModal let-modal>
   <div class="modal-header">
     <h5 class="modal-title d-flex align-items-center gap-2">
-      <img [src]="selectedToken.logo" alt="{{selectedToken.name}}" class="modal-logo" />
+      <img
+        [src]="selectedToken.logo"
+        alt="{{ selectedToken.name }}"
+        class="modal-logo"
+      />
       {{ selectedToken.name }}
     </h5>
-    <button type="button" class="btn btn-icon btn-close" (click)="modal.dismiss()">
+    <button
+      type="button"
+      class="btn btn-icon btn-close"
+      (click)="modal.dismiss()"
+    >
       <i class="bi bi-x"></i>
     </button>
   </div>
@@ -54,13 +68,19 @@
     <p class="text-muted">{{ selectedToken.description }}</p>
 
     <ul class="list-unstyled token-chains">
-      <li *ngFor="let c of selectedToken.chains" class="main-card d-flex align-items-center justify-content-between mb-2 p-2">
+      <li
+        *ngFor="let c of selectedToken.chains"
+        class="main-card d-flex align-items-center justify-content-between mb-2 p-2"
+      >
         <div class="contract-info">
           <strong>{{ c.name }}</strong>
           <div class="address monospace">{{ c.address }}</div>
         </div>
         <div class="contract-actions">
-          <button class="btn btn-sm btn-outline-secondary" (click)="copyToClipboard(c.address)">
+          <button
+            class="btn btn-sm btn-outline-secondary"
+            (click)="copyToClipboard(c.address)"
+          >
             <i class="bi bi-clipboard"></i> Copy
           </button>
         </div>
@@ -70,11 +90,13 @@
 
   <div class="modal-footer flex-wrap">
     <ng-container *ngFor="let c of selectedToken.chains">
-      <a [href]="getExplorerLink(c.address, c.name)" target="_blank" class="btn btn-sm btn-warning">
+      <a
+        [href]="getExplorerLink(c.address, c.name)"
+        target="_blank"
+        class="btn btn-sm btn-warning"
+      >
         Scan {{ c.name }}
       </a>
     </ng-container>
   </div>
 </ng-template>
-
-

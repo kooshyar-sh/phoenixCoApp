@@ -1,12 +1,13 @@
 import { Component, TemplateRef, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgFor } from '@angular/common';
 import { NgbModal, NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '../shared/widgets/toast/toast.service';
+import { DecryptedTextDirective } from '../shared/directives/decrypted-text/decrypted-text.directive';
 
 @Component({
   selector: 'app-about-phoenix',
   standalone: true,
-  imports: [CommonModule, NgbModalModule],
+  imports: [CommonModule, NgbModalModule, DecryptedTextDirective, NgFor],
   templateUrl: './about-phoenix.component.html',
   styleUrls: ['./about-phoenix.component.scss'],
 })
