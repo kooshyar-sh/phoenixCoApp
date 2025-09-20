@@ -62,6 +62,16 @@
         <div>
           <strong class="me-1">Claimable:</strong> {{ claimable | number }} XPHX
         </div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-wrapper mt-3">
+          <countdown
+            [config]="countConfig"
+            (event)="handleEvent($event)"
+            class="countdown-timer"
+          ></countdown>
+        </div>
+
         <button class="btn shinig-button mt-2 w-100">
           Claim {{ claimable | number }} XPHX
         </button>

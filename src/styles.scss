@@ -127,6 +127,13 @@ body.dark-theme {
     background: var(--hover-bg);
     color: var(--hover-text);
   }
+
+  .countdown-box {
+    background: #1a1a1a;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
 }
 
 /* حالت روشن */
@@ -276,6 +283,13 @@ body.light-theme {
   .select-coin-item:hover {
     background: var(--hover-bg);
     color: var(--hover-text);
+  }
+
+  .countdown-box {
+    background: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px 8px;
   }
 }
 
@@ -1227,4 +1241,26 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
   width: 28px;
   height: 28px;
   border-radius: 50%;
+}
+
+// countdown styles
+.countdown-wrapper {
+  margin-top: 10px;
+}
+
+.countdown-box {
+  text-align: center;
+  min-width: 55px;
+}
+
+.countdown-value {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.countdown-label {
+  font-size: 0.75rem;
+  color: var(--text-color);
+  opacity: 0.7;
 }
