@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.slot-labels {
+  position: absolute;
+  bottom: 0;
+  height: 32px;
+  pointer-events: none;
+  width: 100%;
+}
+
+.slot-label {
+  position: absolute;
+  bottom: 0;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 0.75rem;
+  color: #fff;
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+
+.slot-label.high { background: #e74c3c; }
+.slot-label.medium { background: #f39c12; }
+.slot-label.low { background: #27ae60; }
+
+.slot-label.hit { transform: scale(1.3); }
+
+@media (max-width: 500px) {
+  .slot-label {
+    font-size: 0.6rem;
+    height: 20px;
+  }
+}

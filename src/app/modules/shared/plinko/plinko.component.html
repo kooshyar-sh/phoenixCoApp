@@ -1,0 +1,31 @@
+<div class="flex flex-col items-center">
+  <div class="position-relative" [style.width.px]="width" [style.height.px]="height">
+    <button
+      (click)="dropBall()"
+      class="mt-4 px-4 py-2 shining-button text-white rounded"
+    >
+      Drop Ball
+    </button>
+
+    <div #plinkoCanvas class="main-card rounded position-relative"></div>
+
+    <!-- ضرایب دقیقاً وسط slot -->
+    <div class="slot-labels absolute bottom-0">
+      <div
+        *ngFor="let m of multipliers; let i = index"
+        class="slot-label"
+        [id]="'slot-' + i"
+        [ngClass]="{
+          high: m >= 9,
+          medium: m >= 2 && m < 9,
+          low: m < 2
+        }"
+        [ngStyle]="getSlotLabelStyle(i)"
+      >
+        {{ m }}x
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-text mt-4">Total Score: {{ totalScore }}</div>
+</div>
