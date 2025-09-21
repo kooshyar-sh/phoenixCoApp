@@ -25,6 +25,7 @@ export class PlinkoComponent implements AfterViewInit {
   width = 400;
   height = 500;
   slotWidth = 0;
+  slotMarginBottom = 30; // فاصله پایین اسلات‌ها برای لیبل‌ها
 
   multipliers: number[] = [26, 9, 4, 2, 0.2, 0.2, 0.2, 0.2, 2, 4, 9, 26];
   slotBodies: any[] = [];
@@ -41,12 +42,13 @@ export class PlinkoComponent implements AfterViewInit {
     this.listenCollisions();
   }
 
+  @HostListener('window:resize')
   updateDimensions() {
     const maxWidth = 350; // حداکثر عرض بورد
     const containerWidth =
       window.innerWidth < maxWidth ? window.innerWidth - 20 : maxWidth;
     this.width = containerWidth;
-    this.height = 400; // ارتفاع کمتر برای موبایل
+    this.height = 400; // ارتفاع مناسب موبایل
     this.slotWidth = this.width / this.multipliers.length;
 
     if (this.render) {
@@ -56,12 +58,11 @@ export class PlinkoComponent implements AfterViewInit {
   }
 
   createPegs() {
-    const spacingX = this.width / 14; // فاصله کمتر بین پگ‌ها
-    const spacingY = 35; // فاصله کمتر بین ردیف‌ها
+    const spacingX = this.width / 14;
+    const spacingY = 35;
     const firstRowY = 30;
 
     for (let row = 0; row < 10; row++) {
-      // تعداد ردیف کمتر
       const pegsInRow = 3 + row;
       const offsetX = this.width / 2 - ((pegsInRow - 1) * spacingX) / 2;
 
@@ -69,7 +70,7 @@ export class PlinkoComponent implements AfterViewInit {
         const peg = Bodies.circle(
           offsetX + col * spacingX,
           firstRowY + row * spacingY,
-          3, // پگ کوچکتر
+          3,
           { isStatic: true, render: { fillStyle: 'white' } }
         );
         World.add(this.world, peg);
@@ -80,7 +81,6 @@ export class PlinkoComponent implements AfterViewInit {
   dropBall() {
     const startX = this.width / 2;
     const ball = Bodies.circle(startX, 20, 5, {
-      // توپ کوچکتر
       restitution: 0.5,
       label: 'ball',
       render: { fillStyle: 'red' },
@@ -139,12 +139,11 @@ export class PlinkoComponent implements AfterViewInit {
 
   createSlots() {
     this.slotBodies = [];
-    const slotHeight = 40;
-    const marginBottom = 30; // فاصله از پایین برای جا دادن لیبل‌ها
+    const slotHeight = 20;
 
     this.multipliers.forEach((multiplier, i) => {
       const x = i * this.slotWidth + this.slotWidth / 2;
-      const y = this.height - slotHeight / 2 - marginBottom;;
+      const y = this.height - slotHeight / 2 - this.slotMarginBottom;
       const slot = Bodies.rectangle(x, y, this.slotWidth, slotHeight, {
         isStatic: true,
         label: `slot-${i}`,
@@ -186,10 +185,15 @@ export class PlinkoComponent implements AfterViewInit {
   }
 
   getSlotLabelStyle(index: number) {
-    // هر label دقیقاً وسط slot باشد
-    return {
-      width: `${this.slotWidth}px`,
-      left: `${index * this.slotWidth}px`,
-    };
-  }
+  const slotHeight = 20;
+  const y = this.height - slotHeight - this.slotMarginBottom + 5;
+
+  return {
+    width: `${this.slotWidth}px`,
+    left: `${index * this.slotWidth}px`,
+    top: `${y}px`,
+    position: 'absolute',
+  };
+}
+
 }
