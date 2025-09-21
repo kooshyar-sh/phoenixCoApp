@@ -27,7 +27,7 @@ export class PlinkoComponent implements AfterViewInit {
   slotWidth = 0;
   slotMarginBottom = 30; // فاصله پایین اسلات‌ها برای لیبل‌ها
 
-  multipliers: number[] = [26, 9, 4, 2, 0.2, 0.2, 0.2, 0.2, 2, 4, 9, 26];
+  multipliers: number[] = [9, 4, 2, 0.2, 0.2, 0.2, 2, 4, 9];
   slotBodies: any[] = [];
 
   totalScore: number = 0;
@@ -80,13 +80,13 @@ export class PlinkoComponent implements AfterViewInit {
 
   dropBall() {
     const startX = this.width / 2;
-    const ball = Bodies.circle(startX, 20, 5, {
-      restitution: 0.5,
+    const ball = Bodies.circle(startX, 20, 7, {
+      restitution: 0.45,
       label: 'ball',
       render: { fillStyle: 'red' },
     });
 
-    Body.setVelocity(ball, { x: (Math.random() - 0.5) * 3, y: 4 });
+    Body.setVelocity(ball, { x: (Math.random() - 0.5) * 1.5, y: 4 });
     World.add(this.world, ball);
   }
 
@@ -108,6 +108,16 @@ export class PlinkoComponent implements AfterViewInit {
     Render.run(this.render);
     const runner = Runner.create();
     Runner.run(runner, this.engine);
+
+    Events.on(this.engine, 'beforeUpdate', () => {
+      this.world.bodies.forEach((body) => {
+        if (body.label === 'ball') {
+          const centerX = this.width / 2;
+          const forceX = (centerX - body.position.x) * 0.0000002;
+          Body.applyForce(body, body.position, { x: forceX, y: 0 });
+        }
+      });
+    });
   }
 
   createWalls() {
@@ -185,15 +195,14 @@ export class PlinkoComponent implements AfterViewInit {
   }
 
   getSlotLabelStyle(index: number) {
-  const slotHeight = 20;
-  const y = this.height - slotHeight - this.slotMarginBottom + 5;
+    const slotHeight = 20;
+    const y = this.height - slotHeight - this.slotMarginBottom + 5;
 
-  return {
-    width: `${this.slotWidth}px`,
-    left: `${index * this.slotWidth}px`,
-    top: `${y}px`,
-    position: 'absolute',
-  };
-}
-
+    return {
+      width: `${this.slotWidth}px`,
+      left: `${index * this.slotWidth}px`,
+      top: `${y}px`,
+      position: 'absolute',
+    };
+  }
 }
