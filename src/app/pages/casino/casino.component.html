@@ -1,7 +1,42 @@
-<div class="container my-5">
-  <app-plinko></app-plinko>
+<div class="games-tabs p-3">
+  <!-- تب‌ها بالای همه -->
+  <ul
+    ngbNav
+    #nav="ngbNav"
+    [(activeId)]="activeTab"
+    [destroyOnHide]="false"
+    class="nav nav-pills token-tabs mb-5"
+    role="tablist"
+  >
+    <li ngbNavItem="plinko">
+      <button ngbNavLink class="btn btn-token">Plinko</button>
+      <ng-template ngbNavContent>
+        <app-plinko></app-plinko>
+      </ng-template>
+    </li>
 
-  <app-wheel></app-wheel>
+    <li ngbNavItem="wheel">
+      <button ngbNavLink class="btn btn-token">Wheel</button>
+      <ng-template ngbNavContent>
+        <app-wheel></app-wheel>
+      </ng-template>
+    </li>
 
-  <app-coin-flip></app-coin-flip>
+    <li ngbNavItem="coin">
+      <button ngbNavLink class="btn btn-token">Coin Flip</button>
+      <ng-template ngbNavContent>
+        <app-coin-flip></app-coin-flip>
+      </ng-template>
+    </li>
+
+    <li ngbNavItem="mines">
+      <button ngbNavLink class="btn btn-token">Mines</button>
+      <ng-template ngbNavContent>
+        <app-mines></app-mines>
+      </ng-template>
+    </li>
+  </ul>
+
+  <!-- خروجی تب‌ها -->
+  <div class="my-3" [ngbNavOutlet]="nav"></div>
 </div>

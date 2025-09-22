@@ -1,0 +1,78 @@
+.mines-game {
+  max-width: 300px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: repeat(5, 50px);
+  gap: 5px;
+}
+
+.cell-btn {
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background-color: var(--bg-sidebar);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: 0.3s all;
+}
+
+.cell-btn:hover {
+  background-color: var(--hover-bg);
+  color: var(--hover-text);
+}
+
+.cell-btn.revealed {
+  background-color: #ffd700;
+  color: #000;
+  animation: pop 0.3s;
+}
+
+.cell-btn.mine {
+  background-color: #ff4d4d;
+  color: #fff;
+  animation: explode 0.5s;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.buttons button {
+  margin: 5px;
+  padding: 5px 15px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cashout-btn {
+  background-color: #f1c40f;
+  color: #000;
+}
+
+.restart-btn {
+  background-color: var(--hover-bg);
+  color: var(--text-color);
+}

@@ -1,0 +1,24 @@
+<div class="mines-game main-card p-3">
+  <h3 class="gold-text">Mines Game</h3>
+  <p>Balance: {{ balance.toFixed(2) }} | Current Multiplier: {{ currentMultiplier.toFixed(2) }}×</p>
+
+  <div class="grid">
+    <div *ngFor="let row of cells" class="grid-row">
+      <button *ngFor="let cell of row"
+              class="cell-btn"
+              [ngClass]="{'revealed': cell.revealed, 'mine': cell.exploded}"
+              [disabled]="cell.revealed || gameOver"
+              (click)="revealCell(cell)">
+        <span *ngIf="cell.revealed">
+          {{ cell.hasMine ? '💣' : cell.multiplier + '×' }}
+        </span>
+        <span *ngIf="!cell.revealed">?</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="buttons mt-3">
+    <button class="cashout-btn" (click)="cashOut()" [disabled]="gameOver">Cash Out</button>
+    <button class="restart-btn" (click)="startGame()">Restart</button>
+  </div>
+</div>
