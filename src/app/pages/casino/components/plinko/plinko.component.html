@@ -1,0 +1,47 @@
+<div class="flex flex-col items-center">
+  <!-- موجودی و خرج و درآمد -->
+  <div class="mb-2 p-2 rounded bg-gray-800 text-white w-72 text-center">
+    <div>Balance (XPHX): ${{ balance }}</div>
+    <div>Spent: ${{ spent }}</div>
+    <div>Earned: ${{ earned | number : "1.2-2" }}</div>
+  </div>
+
+  <!-- 🔹 Stacked Bar -->
+  <div class="stacked-bar-container">
+    <div class="bar-spent" [style.width.%]="(spent / 300) * 100"></div>
+    <div class="bar-balance" [style.width.%]="(balance / 300) * 100"></div>
+    <div class="bar-earned" [style.width.%]="(earned / 300) * 100"></div>
+  </div>
+
+  <button
+    (click)="dropBall()"
+    class="mt-2 px-4 py-2 shining-button text-white rounded"
+  >
+    Drop Ball (${{ betAmount }})
+  </button>
+
+  <!-- برد اصلی -->
+  <div
+    class="position-relative"
+    [style.width.px]="width"
+    [style.height.px]="height"
+  >
+    <div #plinkoCanvas class="main-card rounded position-relative"></div>
+
+    <div class="slot-labels">
+      <div
+        *ngFor="let m of multipliers; let i = index"
+        class="slot-label"
+        [id]="'slot-' + i"
+        [ngClass]="{
+          high: m >= 9,
+          medium: m >= 2 && m < 9,
+          low: m < 2
+        }"
+        [ngStyle]="getSlotLabelStyle(i)"
+      >
+        {{ m }}x
+      </div>
+    </div>
+  </div>
+</div>

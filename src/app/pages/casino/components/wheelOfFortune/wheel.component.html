@@ -1,0 +1,15 @@
+<div class="flex flex-col items-center my-5">
+  <!-- موجودی -->
+  <div class="mb-2 p-2 rounded bg-gray-800 text-white w-72 text-center">
+    <div>Balance (XPHX): ${{ balance }}</div>
+    <div>Last Prize: <span class="text-yellow-400">{{ lastPrize }}</span></div>
+  </div>
+
+  <!-- چرخ گردون -->
+  <div class="wheel-wrapper">
+    <canvas #wheelCanvas width="350" height="350"></canvas>
+    <button class="spin-btn" (click)="spinWheel()" [disabled]="spinning">
+      {{ spinning ? "Spinning..." : "Spin" }}
+    </button>
+  </div>
+</div>

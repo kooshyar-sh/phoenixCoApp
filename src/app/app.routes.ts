@@ -42,6 +42,11 @@ export const routes: Routes = [
         path: 'user',
         loadChildren: () =>
           import('./pages/userAccount/user-account.routes').then(m => m.USER_ACCOUNT_ROUTES)
+      },
+      {
+        path: 'casino',
+        loadComponent: () =>
+          import('./pages/casino/casino.component').then(c => c.CasinoComponent)
       }
     ]
   },

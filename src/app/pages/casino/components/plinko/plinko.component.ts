@@ -1,4 +1,4 @@
-import { NgClass, NgFor, NgStyle } from '@angular/common';
+import { DecimalPipe, NgClass, NgFor, NgStyle } from '@angular/common';
 import {
   AfterViewInit,
   Component,
@@ -12,7 +12,7 @@ import { Engine, Render, Runner, World, Bodies, Body, Events } from 'matter-js';
   selector: 'app-plinko',
   templateUrl: './plinko.component.html',
   styleUrls: ['./plinko.component.scss'],
-  imports: [NgFor, NgClass, NgStyle],
+  imports: [NgFor, NgClass, NgStyle, DecimalPipe],
 })
 export class PlinkoComponent implements AfterViewInit {
   @ViewChild('plinkoCanvas', { static: false })
@@ -27,11 +27,15 @@ export class PlinkoComponent implements AfterViewInit {
   slotWidth = 0;
   slotMarginBottom = 30; // فاصله پایین اسلات‌ها برای لیبل‌ها
 
-  multipliers: number[] = [9, 4, 2, 0.2, 0.2, 0.2, 2, 4, 9];
+  multipliers: number[] = [100,31, 8, 4, 0.9, 0.5, 0.9, 4, 8, 31,100];
   slotBodies: any[] = [];
 
-  totalScore: number = 0;
-  betAmount: number = 10;
+  // 🟢 موجودی و خرج و درآمد
+  balance: number = 300; // XPHX
+  spent: number = 0;
+  earned: number = 0;
+
+  betAmount: number = 1;
 
   ngAfterViewInit(): void {
     this.updateDimensions();
@@ -71,7 +75,7 @@ export class PlinkoComponent implements AfterViewInit {
           offsetX + col * spacingX,
           firstRowY + row * spacingY,
           3,
-          { isStatic: true, render: { fillStyle: 'white' } }
+          { isStatic: true, render: { fillStyle: '#3498db' } }
         );
         World.add(this.world, peg);
       }
@@ -79,6 +83,12 @@ export class PlinkoComponent implements AfterViewInit {
   }
 
   dropBall() {
+    if (this.balance < this.betAmount) return; // اگه پول کافی نیست اجازه ندیم
+
+    // کم کردن موجودی و اضافه کردن به خرج شده
+    this.balance -= this.betAmount;
+    this.spent += this.betAmount;
+
     const startX = this.width / 2;
     const ball = Bodies.circle(startX, 20, 7, {
       restitution: 0.45,
@@ -109,15 +119,15 @@ export class PlinkoComponent implements AfterViewInit {
     const runner = Runner.create();
     Runner.run(runner, this.engine);
 
-    Events.on(this.engine, 'beforeUpdate', () => {
-      this.world.bodies.forEach((body) => {
-        if (body.label === 'ball') {
-          const centerX = this.width / 2;
-          const forceX = (centerX - body.position.x) * 0.0000002;
-          Body.applyForce(body, body.position, { x: forceX, y: 0 });
-        }
-      });
-    });
+    // Events.on(this.engine, 'beforeUpdate', () => {
+    //   this.world.bodies.forEach((body) => {
+    //     if (body.label === 'ball') {
+    //       const centerX = this.width / 2;
+    //       const forceX = (centerX - body.position.x) * 0.000000008;
+    //       Body.applyForce(body, body.position, { x: forceX, y: 0 });
+    //     }
+    //   });
+    // });
   }
 
   createWalls() {
@@ -183,7 +193,9 @@ export class PlinkoComponent implements AfterViewInit {
   handleBallHit(ball: any, slot: any) {
     const slotIndex = parseInt(slot.label.split('-')[1], 10);
     const multiplier = this.multipliers[slotIndex];
-    this.totalScore += this.betAmount * multiplier;
+
+    // 🟢 مقدار درآمد فقط با ضریب اسلات مشخص میشه
+    this.earned = this.betAmount * multiplier;
 
     const slotDiv = document.getElementById(`slot-${slotIndex}`);
     if (slotDiv) {

@@ -1,0 +1,32 @@
+.wheel-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+canvas {
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1rem;
+  background: radial-gradient(circle at center, #2c3e50, #1a252f);
+}
+
+.spin-btn {
+  background: linear-gradient(135deg, #06d151, #059b3c);
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.spin-btn:hover {
+  transform: scale(1.05);
+}
+.spin-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

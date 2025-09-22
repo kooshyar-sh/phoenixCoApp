@@ -48,3 +48,33 @@
     height: 20px;
   }
 }
+
+
+.stacked-bar-container {
+  height: 20px;           /* جایگزین h-5 */
+  border-radius: 8px;     /* جایگزین rounded */
+  overflow: hidden;       /* جایگزین overflow-hidden */
+  margin-bottom: 16px;    /* جایگزین mb-4 */
+  background: #2c2c2c;
+  border: 1px solid #444;
+  position: relative;
+  display: flex;
+}
+
+.stacked-bar-container div {
+  height: 100%;
+  transition: width 0.6s ease; /* انیمیشن نرم */
+}
+
+.bar-spent {
+  background: #cb1805; /* قرمز */
+}
+
+.bar-balance {
+  background: #40eb87; /* سبز */
+}
+
+.bar-earned {
+  background: #50b4f6; /* آبی */
+}
+
