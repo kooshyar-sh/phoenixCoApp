@@ -1,8 +1,14 @@
-import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {
+  Component,
+  ElementRef,
+  QueryList,
+  ViewChildren,
+  AfterViewInit,
+} from '@angular/core';
 import { NgClass, NgFor, NgIf } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { animate, stagger } from 'motion';
+import { animate, inView } from 'motion';
 
 @Component({
   selector: 'app-currency-select-modal',
@@ -39,7 +45,7 @@ export class CurrencySelectModalComponent implements AfterViewInit {
   constructor(public activeModal: NgbActiveModal) {}
 
   ngAfterViewInit() {
-    this.animateTokens();
+    this.observeInView();
   }
 
   filteredTokens() {
@@ -47,15 +53,6 @@ export class CurrencySelectModalComponent implements AfterViewInit {
       (t) =>
         t.name.toLowerCase().includes(this.searchText.toLowerCase()) ||
         t.symbol.toLowerCase().includes(this.searchText.toLowerCase())
-    );
-  }
-
-  async animateTokens() {
-    const elements = this.tokenItems.map((el) => el.nativeElement);
-    await animate(
-      elements,
-      { opacity: [0, 1], y: [20, 0] },
-      { duration: 0.4, delay: stagger(0.08) }
     );
   }
 
@@ -69,4 +66,21 @@ export class CurrencySelectModalComponent implements AfterViewInit {
     if (min <= 9) return 'badge-yield-low';
     return 'badge-yield-high';
   }
+
+  private observeInView() {
+  this.tokenItems.forEach((token) => {
+    inView(
+      token.nativeElement,
+      (el: Element, entry: IntersectionObserverEntry) => {
+        if (entry.isIntersecting) {
+          animate(el as any, { opacity: 1, transform: 'translateY(0px)' }, { duration: 0.5 });
+        } else {
+          animate(el as any, { opacity: 0, transform: 'translateY(20px)' }, { duration: 0 });
+        }
+      },
+      { margin: '0px 0px -50px 0px' }
+    );
+  });
+}
+
 }
