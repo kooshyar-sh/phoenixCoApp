@@ -298,6 +298,23 @@ body.light-theme {
   font-weight: bold;
 }
 
+.btn-outline-gold {
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid #444;
+  color: #aaa;
+  padding: 8px 0;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  min-width: 100px;
+
+  &:hover {
+    background: #ffd700;
+    border-color: #ffd700;
+    color: #000;
+  }
+}
+
 .select-coin-item {
   cursor: pointer;
 }
@@ -880,37 +897,6 @@ footer {
     padding-bottom: 12px;
   }
 
-  .btn-deposit,
-  .btn-withdraw {
-    flex: 1; // پر کردن عرض مساوی
-    font-weight: 600;
-    padding: 8px 0;
-    border-radius: 6px;
-    transition: transform 0.2s, box-shadow 0.2s;
-    color: #fff;
-    border: none;
-  }
-
-  .btn-deposit {
-    background: linear-gradient(135deg, #06d151, #059b3c); // سبز روشن‌تر و براق
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.6);
-    }
-  }
-
-  .btn-withdraw {
-    background: linear-gradient(
-      135deg,
-      #f94c4c,
-      #f40f0f
-    ); // قرمز روشن‌تر و براق
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.6);
-    }
-  }
-
   .menu-item {
     padding: 8px 0;
     cursor: pointer;
@@ -918,6 +904,34 @@ footer {
     &:hover {
       color: #ffd700;
     }
+  }
+}
+
+.btn-deposit,
+.btn-withdraw {
+  flex: 1; // پر کردن عرض مساوی
+  font-weight: 600;
+  padding: 8px 0;
+  border-radius: 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #fff;
+  border: none;
+  min-width: 100px;
+}
+
+.btn-deposit {
+  background: linear-gradient(135deg, #06d151, #059b3c); // سبز روشن‌تر و براق
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.6);
+  }
+}
+
+.btn-withdraw {
+  background: linear-gradient(135deg, #f94c4c, #f40f0f); // قرمز روشن‌تر و براق
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.6);
   }
 }
 
@@ -1321,7 +1335,6 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
   }
 }
 
-
 /* دارک مود */
 body.dark-theme .username-input {
   color: #fff;
@@ -1357,4 +1370,4 @@ body.light-theme .username-input {
   }
 }
 
-// plinko styles
+// wallet styles

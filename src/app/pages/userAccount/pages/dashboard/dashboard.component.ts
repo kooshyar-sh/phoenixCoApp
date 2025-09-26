@@ -13,7 +13,9 @@ export class DashboardComponent {
   username = 'John Doe';
   editedUsername = this.username;
   email = 'john.doe@example.com';
-
+  level = 3;
+  progress = 65; 
+  
   editingName = false;
   changesMade = false;
 

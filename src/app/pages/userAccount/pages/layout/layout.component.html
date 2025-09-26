@@ -1,7 +1,7 @@
 <div class="user-account-container my-5">
   <!-- دکمه باز/بسته شدن برای موبایل -->
   <button
-    class="sidebar-toggle shining-button d-md-none fw-bold"
+    class="sidebar-toggle shining-button d-lg-none fw-bold"
     (click)="toggleSidebar()"
   >
     User Menu <i #chevronIcon class="bi bi-chevron-right"></i>
@@ -26,9 +26,9 @@
         </a>
       </li>
       <li>
-        <a [routerLink]="['/user/profile']" routerLinkActive="active">
-          <i class="bi bi-person"></i>
-          <span>Profile</span>
+        <a [routerLink]="['/user/assets']" routerLinkActive="active">
+          <i class="icon-money-bag-dollar"></i>
+          <span>Assets</span>
         </a>
       </li>
       <li>
@@ -65,7 +65,7 @@
   </aside>
 
   <!-- Main content -->
-  <main class="content container">
+  <main class="content px-2">
     <router-outlet></router-outlet>
   </main>
 </div>

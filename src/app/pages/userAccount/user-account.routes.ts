@@ -15,10 +15,10 @@ export const USER_ACCOUNT_ROUTES: Routes = [
           ),
       },
       {
-        path: 'profile',
+        path: 'assets',
         loadComponent: () =>
-          import('./pages/profile/profile.component').then(
-            (c) => c.ProfileComponent
+          import('./pages/assets/assets.component').then(
+            (c) => c.AssetsComponent
           ),
       },
       {

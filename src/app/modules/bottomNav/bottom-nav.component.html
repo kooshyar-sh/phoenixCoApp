@@ -12,12 +12,12 @@
   </a>
 
   <a
-    class="bottom-nav-item"
-    [routerLink]="['/assets']"
+    class="bottom-nav-item justify-content-between"
+    [routerLink]="['user/assets']"
     routerLinkActive="active"
     (click)="setActive(1)"
   >
-    <i class="bi bi-box-seam"></i>
+    <i class="icon-money-bag-dollar mt-1"></i>
     <span>Assets</span>
     <span class="indicator" [ngStyle]="{ display: IndicatorStatus === 1 ? 'block' : 'none' }"></span>
   </a>

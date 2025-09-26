@@ -1,0 +1,92 @@
+<div class="main-card p-4 mt-3">
+  <div class="d-flex flex-wrap gap-5">
+    <!-- چپ: نمودار -->
+    <div class="chart-container d-none d-lg-block">
+      <canvas id="walletChart"></canvas>
+    </div>
+
+    <!-- راست: اطلاعات -->
+    <div class="wallet-info">
+      <h5 class="gold-text">Estimated Balance</h5>
+
+      <div class="balance-amount">
+        {{ mainBalance | number : "1.2-2" }} {{ mainSymbol }}
+      </div>
+      <div class="text-muted">≈ {{ totalBalance | number : "1.2-2" }} USDT</div>
+
+      <div class="mt-3 d-flex justify-content-center gap-3">
+        <button class="btn btn-deposit">Deposit</button>
+        <button class="btn btn-withdraw">Withdraw</button>
+        <button class="btn btn-outline-gold item-card">History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Legend سفارشی -->
+  <div class="token-legend d-none d-lg-flex">
+    <div *ngFor="let t of tokens; let i = index" class="token-badge">
+      <span class="color-dot" [style.background]="chartColors[i]"></span>
+      {{ t.symbol }}
+    </div>
+  </div>
+</div>
+
+<div class="main-card p-4 mt-3">
+  <h5 class="gold-text mb-3">My Assets</h5>
+
+  <div class="table-responsive">
+    <table class="table table-borderless align-middle asset-table mb-0 overflow-hidden">
+      <thead>
+        <tr>
+          <th class="text-muted" scope="col">Coin</th>
+          <th class="text-muted" scope="col">Price</th>
+          <th class="text-muted" scope="col">Amount</th>
+          <th class="text-muted" scope="col">Saved</th>
+          <th class="text-muted" scope="col">Staked</th>
+          <th class="text-muted" scope="col">Available</th>
+          <th class="text-muted" scope="col">Value</th>
+          <th scope="col" class="text-end text-muted">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of tokens">
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <img [src]="t.logo" alt="{{ t.symbol }}" class="coin-logo" />
+              <div>
+                <div class="fw-bold">{{ t.symbol }}</div>
+                <div class="text-muted small">{{ t.name }}</div>
+              </div>
+            </div>
+          </td>
+          <td>${{ t.price | number : "1.2-2" }}</td>
+          <td>{{ t.balance }}</td>
+          <td>{{ t.saved || 0 }}</td>
+          <td>{{ t.staked || 0 }}</td>
+          <td>
+            {{
+              t.balance - (t.saved || 0) - (t.staked || 0) | number : "1.2-2"
+            }}
+          </td>
+          <td>${{ t.balance * t.price | number : "1.2-2" }}</td>
+          <td class="text-end">
+            <div
+              class="custom-dropdown d-inline-block"
+              appDropdown
+              [triggerMode]="'click'"
+            >
+              <button class="btn btn-sm action-btn p-0">
+                <i class="bi bi-three-dots-vertical"></i>
+              </button>
+              <div class="custom-dropdown-menu main-card p-2 mt-0">
+                <div class="custom-dropdown-item">Deposit</div>
+                <div class="custom-dropdown-item">Withdraw</div>
+                <div class="custom-dropdown-item">History</div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

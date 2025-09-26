@@ -1,4 +1,6 @@
-<div class="dashboard-container my-5">
+<h3 class="gold-text">My Dashboard</h3>
+
+<div class="dashboard-container mt-3">
   <!-- پروفایل بالا -->
   <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap">
     <!-- آواتار + نام -->
@@ -28,7 +30,7 @@
         />
       </div>
 
-      <!-- نام کاربری -->
+      <!-- نام کاربری + سطح -->
       <div>
         <h5 class="fw-bold mb-1 d-flex align-items-center gap-2">
           <input
@@ -44,6 +46,21 @@
           ></i>
         </h5>
         <span class="text-muted small">{{ email }}</span>
+
+        <!-- 🔥 نوار پیشرفت و سطح -->
+        <div class="user-level mt-2">
+          <div class="d-flex justify-content-between text-muted">
+            <span>Level {{ level }}</span>
+            <span>{{ progress }}%</span>
+          </div>
+          <div class="progress mt-1">
+            <div
+              class="progress-bar bg-warning"
+              role="progressbar"
+              [style.width.%]="progress"
+            ></div>
+          </div>
+        </div>
       </div>
     </div>
 
