@@ -1,0 +1,60 @@
+<div class="main-card p-4 mt-3">
+  <h5 class="gold-text mb-3">Login Method</h5>
+  <p class="text-muted small">Choose how you want to receive your login code:</p>
+
+  <div class="d-flex gap-4 mt-3">
+    <app-custom-radio
+      [checked]="loginMethod === 'email'"
+      label="Receive via Email"
+      (checkedChange)="selectMethod('email')"
+    ></app-custom-radio>
+
+    <app-custom-radio
+      [checked]="loginMethod === 'app'"
+      label="Receive via Google Authenticator"
+      (checkedChange)="selectMethod('app')"
+    ></app-custom-radio>
+  </div>
+</div>
+
+<div class="main-card p-4 mt-3">
+  <h5 class="gold-text mb-3">Change Password</h5>
+
+  <div class="row g-3 mt-2">
+    <div class="col-md-4">
+      <input
+        type="password"
+        class="form-control number-input"
+        placeholder="Enter your current password..."
+        [(ngModel)]="currentPassword"
+        (input)="onChange()"
+      />
+    </div>
+
+    <div class="col-md-4">
+      <input
+        type="password"
+        class="form-control number-input"
+        placeholder="Enter your new password..."
+        [(ngModel)]="newPassword"
+        (input)="onChange()"
+      />
+    </div>
+
+    <div class="col-md-4">
+      <input
+        type="password"
+        class="form-control number-input"
+        placeholder="Repeat your new password..."
+        [(ngModel)]="repeatPassword"
+        (input)="onChange()"
+      />
+    </div>
+  </div>
+
+  <div class="mt-4 text-end" *ngIf="changesMade">
+    <button class="btn save-btn fw-bold" (click)="saveChanges()">
+      Save Changes
+    </button>
+  </div>
+</div>
