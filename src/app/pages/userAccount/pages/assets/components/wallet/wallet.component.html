@@ -35,7 +35,7 @@
   <h5 class="gold-text mb-3">My Assets</h5>
 
   <div class="table-responsive">
-    <table class="table table-borderless align-middle asset-table mb-0 overflow-hidden">
+    <table class="table table-borderless align-middle asset-table mb-0">
       <thead>
         <tr>
           <th class="text-muted" scope="col">Coin</th>
@@ -70,18 +70,14 @@
           </td>
           <td>${{ t.balance * t.price | number : "1.2-2" }}</td>
           <td class="text-end">
-            <div
-              class="custom-dropdown d-inline-block"
-              appDropdown
-              [triggerMode]="'click'"
-            >
-              <button class="btn btn-sm action-btn p-0">
+            <div ngbDropdown class="d-inline-block">
+              <button class="btn btn-sm action-btn p-0" ngbDropdownToggle>
                 <i class="bi bi-three-dots-vertical"></i>
               </button>
-              <div class="custom-dropdown-menu main-card p-2 mt-0">
-                <div class="custom-dropdown-item">Deposit</div>
-                <div class="custom-dropdown-item">Withdraw</div>
-                <div class="custom-dropdown-item">History</div>
+              <div ngbDropdownMenu class="main-card p-2 mt-0">
+                <div class="custom-dropdown-item" ngbDropdownItem>Deposit</div>
+                <div class="custom-dropdown-item" ngbDropdownItem>Withdraw</div>
+                <div class="custom-dropdown-item" ngbDropdownItem>History</div>
               </div>
             </div>
           </td>
@@ -89,4 +85,12 @@
       </tbody>
     </table>
   </div>
+
+  <app-pagination
+    [totalItems]="tokens.length"
+    [itemsPerPage]="itemsPerPage"
+    [(currentPage)]="currentPage"
+  >
+  </app-pagination>
+
 </div>

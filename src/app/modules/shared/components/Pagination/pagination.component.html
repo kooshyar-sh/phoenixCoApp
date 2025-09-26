@@ -1,0 +1,27 @@
+<nav class="pagination-container mt-2" *ngIf="totalPages > 1">
+  <ul class="custom-pagination">
+    <li class="custom-page-item" [class.disabled]="currentPage === 1">
+      <button class="custom-page-link" (click)="prev()">&laquo;</button>
+    </li>
+
+    <li
+      class="custom-page-item"
+      *ngFor="let page of pagesToShow()"
+      [class.active]="page === currentPage"
+      [class.disabled]="page === '...'"
+    >
+      <button
+        class="custom-page-link"
+        *ngIf="page !== '...'"
+        (click)="goToPageNumber(page)"
+      >
+        {{ page }}
+      </button>
+      <span class="custom-page-link" *ngIf="page === '...'">...</span>
+    </li>
+
+    <li class="custom-page-item" [class.disabled]="currentPage === totalPages">
+      <button class="custom-page-link" (click)="next()">&raquo;</button>
+    </li>
+  </ul>
+</nav>

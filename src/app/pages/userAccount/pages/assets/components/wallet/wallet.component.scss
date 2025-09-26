@@ -99,3 +99,21 @@
   height: 28px;
   border-radius: 50%;
 }
+
+.dropdown-menu {
+  min-width: max-content; /* عرض بر اساس محتوا */
+  width: auto; /* عرض خودکار */
+  padding: 0.5rem 0.8rem; /* پدینگ چپ و راست */
+  margin-top: 0.25rem;
+  border: 1px solid #ffd700 !important;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); /* shadow کمتر */
+  z-index: 10;
+}
+
+.custom-dropdown-item {
+  color: var(--text-color);
+}
+
+.dropdown-toggle::after {
+  display: none !important;
+}

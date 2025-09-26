@@ -1,13 +1,18 @@
 import { DecimalPipe, NgFor } from '@angular/common';
 import { Component, AfterViewInit } from '@angular/core';
 import { Chart } from 'chart.js/auto';
-import { DropdownDirective } from '../../../../../../modules/shared/directives/dropdown/dropdown.directive';
+import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+import { PaginationComponent } from '../../../../../../modules/shared/components/Pagination/pagination.component';
 
 @Component({
   selector: 'app-wallet',
   templateUrl: './wallet.component.html',
   styleUrls: ['./wallet.component.scss'],
-  imports: [DecimalPipe, NgFor, DropdownDirective],
+  imports: [DecimalPipe, 
+    NgFor, 
+    NgbDropdownModule,
+    PaginationComponent
+  ],
 })
 export class WalletComponent implements AfterViewInit {
   tokens = [
@@ -57,6 +62,9 @@ export class WalletComponent implements AfterViewInit {
       staked: 50,
     },
   ];
+
+  currentPage = 1;
+  itemsPerPage = 3;
 
   chartColors = ['#f1c40f', '#3498db', '#2ecc71', '#9b59b6', '#e74c3c'];
 
