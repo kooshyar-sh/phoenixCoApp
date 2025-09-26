@@ -309,9 +309,9 @@ body.light-theme {
   min-width: 100px;
 
   &:hover {
-    background: #ffd700;
-    border-color: #ffd700;
-    color: #000;
+    background: #ffd700 !important;
+    border-color: #ffd700 !important;
+    color: #000 !important;
   }
 }
 

@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import { WalletComponent } from './components/wallet/wallet.component';
+import { RouterModule } from "@angular/router";
 
 @Component({
-  selector: 'app-assets',
+  selector: 'app-rewards',
   templateUrl: './assets.component.html',
   styleUrls: ['./assets.component.scss'],
-  imports: [WalletComponent]
+  imports: [RouterModule]
 })
-export class AssetsComponent {}
+export class AssetsComponent {
+}

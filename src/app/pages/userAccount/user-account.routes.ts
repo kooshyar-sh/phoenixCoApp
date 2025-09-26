@@ -16,9 +16,9 @@ export const USER_ACCOUNT_ROUTES: Routes = [
       },
       {
         path: 'assets',
-        loadComponent: () =>
-          import('./pages/assets/assets.component').then(
-            (c) => c.AssetsComponent
+        loadChildren: () =>
+          import('./pages/assets/assets.routes').then(
+            (m) => m.ASSETS_ROUTES
           ),
       },
       {
