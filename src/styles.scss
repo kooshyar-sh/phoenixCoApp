@@ -1259,6 +1259,29 @@ body.light-theme .modal-header .btn.btn-icon:focus i {
   border-radius: 50%;
 }
 
+// percentBtn styles
+.available-text {
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.percent-btn {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.percent-btn:hover {
+  background-color: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+}
+
 // countdown styles
 .countdown-wrapper {
   margin-top: 10px;

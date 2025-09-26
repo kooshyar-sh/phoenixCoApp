@@ -26,6 +26,13 @@
 
       <div class="input-container mt-3">
         <label for="stakeInput" class="form-label me-2">Stake XPHX:</label>
+
+        <!-- Available -->
+        <div class="available-text mb-2">
+          Available: <strong>{{ totalTokens | number }} XPHX</strong>
+        </div>
+
+        <!-- Input + Button -->
         <div class="d-flex mb-2">
           <input
             id="stakeInput"
@@ -34,6 +41,14 @@
             placeholder="Enter amount to stake"
           />
           <button class="noshine-button">Stake</button>
+        </div>
+
+        <!-- درصدی‌ها -->
+        <div class="d-flex justify-content-between gap-2 mt-2">
+          <button class="percent-btn">25%</button>
+          <button class="percent-btn">50%</button>
+          <button class="percent-btn">75%</button>
+          <button class="percent-btn">100%</button>
         </div>
 
         <!-- Checkbox Auto Compound -->
