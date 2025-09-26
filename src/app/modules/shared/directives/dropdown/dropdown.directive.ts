@@ -12,20 +12,18 @@ import {
 export class DropdownDirective {
   @Input() triggerMode: 'hover' | 'click' = 'hover';
   private isOpen = false;
-  private insideMenu = false;
   private closeTimeout: any = null;
 
   constructor(private el: ElementRef, private renderer: Renderer2) {}
 
+  // ---------- hover mode ----------
   @HostListener('mouseenter')
   onMouseEnter() {
-    // پاک کردن تایمر بسته شدن اگر وجود دارد
-    if (this.closeTimeout) {
-      clearTimeout(this.closeTimeout);
-      this.closeTimeout = null;
-    }
-    
     if (this.triggerMode === 'hover' && window.innerWidth >= 992) {
+      if (this.closeTimeout) {
+        clearTimeout(this.closeTimeout);
+        this.closeTimeout = null;
+      }
       this.openDropdown();
     }
   }
@@ -33,40 +31,30 @@ export class DropdownDirective {
   @HostListener('mouseleave')
   onMouseLeave() {
     if (this.triggerMode === 'hover' && window.innerWidth >= 992) {
-      // ایجاد تاخیر 300 میلی‌ثانیه قبل از بستن منو
       this.closeTimeout = setTimeout(() => {
-        if (!this.insideMenu) {
-          this.closeDropdown();
-        }
+        this.closeDropdown();
         this.closeTimeout = null;
-      }, 300);
+      }, 200);
     }
   }
 
-  // بررسی حرکت موس روی منو
-  @HostListener('document:mouseover', ['$event'])
-  onDocumentHover(event: MouseEvent) {
-    const menu = this.el.nativeElement.querySelector('.custom-dropdown-menu');
-    if (menu && menu.contains(event.target)) {
-      this.insideMenu = true;
-      // پاک کردن تایمر بسته شدن اگر کاربر به منو برگردد
-      if (this.closeTimeout) {
-        clearTimeout(this.closeTimeout);
-        this.closeTimeout = null;
-      }
-    } else if (
-      this.isOpen &&
-      !this.el.nativeElement.contains(event.target)
-    ) {
-      this.insideMenu = false;
-      this.closeDropdown();
-    }
-  }
-
+  // ---------- click mode ----------
   @HostListener('click')
   onClick() {
     if (this.triggerMode === 'click' || window.innerWidth < 992) {
       this.isOpen ? this.closeDropdown() : this.openDropdown();
+    }
+  }
+
+  // وقتی بیرون کلیک شد
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (
+      this.triggerMode === 'click' &&
+      this.isOpen &&
+      !this.el.nativeElement.contains(event.target)
+    ) {
+      this.closeDropdown();
     }
   }
 
@@ -78,6 +66,5 @@ export class DropdownDirective {
   private closeDropdown() {
     this.renderer.removeClass(this.el.nativeElement, 'open');
     this.isOpen = false;
-    this.insideMenu = false;
   }
 }
