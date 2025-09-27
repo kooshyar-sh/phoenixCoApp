@@ -1,0 +1,19 @@
+<section class="faq-section py-5">
+  <div class="container text-center mb-4">
+    <h2 class="gold-text" style="font-size: 2.5rem; font-weight: bold;">
+      You've got questions.<br>
+      We've got answers
+    </h2>
+  </div>
+
+  <div class="container faq-accordion">
+    <div *ngFor="let faq of faqs" class="accordion-item" appAccordionItem>
+      <div class="accordion-header">
+        {{ faq.question }}
+      </div>
+      <div class="accordion-body">
+        {{ faq.answer }}
+      </div>
+    </div>
+  </div>
+</section>
