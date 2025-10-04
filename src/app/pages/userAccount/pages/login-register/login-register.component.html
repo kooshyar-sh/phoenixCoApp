@@ -1,23 +1,31 @@
 <div class="auth-container">
-  <div class="main-card">
-
+  <div class="auth-box">
     <!-- Login -->
     <div *ngIf="mode === 'login'">
-      <h2>Login</h2>
+      <h2 class="gold-text">Login</h2>
 
       <input type="email" [(ngModel)]="loginData.email" placeholder="Email" />
-      <input type="password" [(ngModel)]="loginData.password" placeholder="Password" />
+      <input
+        type="password"
+        [(ngModel)]="loginData.password"
+        placeholder="Password"
+      />
 
-      <div class="checkbox-group">
-        <input type="checkbox" id="remember" [(ngModel)]="loginData.remember" />
-        <label for="remember">Remember Me</label>
+      <div class="mb-3">
+        <app-custom-checkbox
+          [(checked)]="loginData.remember"
+          label="Remember Me"
+        >
+        </app-custom-checkbox>
       </div>
 
       <div class="links">
         <a (click)="showForgot()">Forgot Password?</a>
       </div>
 
-      <button class="shining-button w-100" (click)="submitLogin()">Login</button>
+      <button class="shining-button w-100" (click)="submitLogin()">
+        Login
+      </button>
 
       <div class="links">
         No Account? <a (click)="showRegister()">Register</a>
@@ -26,20 +34,38 @@
 
     <!-- Register -->
     <div *ngIf="mode === 'register'">
-      <h2>Register</h2>
+      <h2 class="gold-text">Register</h2>
 
       <input type="text" [(ngModel)]="registerData.name" placeholder="Name" />
-      <input type="email" [(ngModel)]="registerData.email" placeholder="Email" />
-      <input type="text" [(ngModel)]="registerData.referral" placeholder="Referral Code" />
-      <input type="password" [(ngModel)]="registerData.password" placeholder="Password" />
-      <input type="password" [(ngModel)]="registerData.confirm" placeholder="Confirm Password" />
+      <input
+        type="email"
+        [(ngModel)]="registerData.email"
+        placeholder="Email"
+      />
+      <input
+        type="text"
+        [(ngModel)]="registerData.referral"
+        placeholder="Referral Code"
+      />
+      <input
+        type="password"
+        [(ngModel)]="registerData.password"
+        placeholder="Password"
+      />
+      <input
+        type="password"
+        [(ngModel)]="registerData.confirm"
+        placeholder="Confirm Password"
+      />
 
-      <div class="checkbox-group">
-        <input type="checkbox" id="agree" [(ngModel)]="registerData.agree" />
-        <label for="agree">I Agree</label>
+      <div class="mb-3">
+        <app-custom-checkbox [(checked)]="registerData.agree" label="I Agree">
+        </app-custom-checkbox>
       </div>
 
-      <button class="shining-button w-100" (click)="submitRegister()">Register</button>
+      <button class="shining-button w-100" (click)="submitRegister()">
+        Register
+      </button>
 
       <div class="links">
         Already have an account? <a (click)="showLogin()">Login</a>
@@ -48,15 +74,19 @@
 
     <!-- Forgot Password -->
     <div *ngIf="mode === 'forgot'">
-      <h2>Forgot Password</h2>
+      <h2 class="gold-text">Forgot Password</h2>
 
       <input type="email" [(ngModel)]="forgotData.email" placeholder="Email" />
 
-      <button class="shining-button w-100" (click)="submitForgot()">Submit</button>
+      <button class="shining-button w-100" (click)="submitForgot()">
+        Submit
+      </button>
 
       <div class="links">
         Remember your password? <a (click)="showLogin()">Login</a>
       </div>
     </div>
+
+    inja
   </div>
 </div>

@@ -1,21 +1,36 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CustomCheckboxComponent } from '../../../../modules/shared/components/custom-checkbox/custom-checkbox.component';
 
 @Component({
   selector: 'app-login-register',
-  templateUrl: './login-register.component.html',
-  styleUrls: ['./login-register.component.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule]
+  imports: [CommonModule, FormsModule, CustomCheckboxComponent],
+  templateUrl: './login-register.component.html',
+  styleUrls: ['./login-register.component.scss']
 })
 export class LoginRegisterComponent {
   mode: 'login' | 'register' | 'forgot' = 'login';
 
-  // مقادیر فرم‌ها (دستی نگهداری می‌کنیم)
-  loginData = { email: '', password: '', remember: false };
-  registerData = { name: '', email: '', referral: '', password: '', confirm: '', agree: false };
-  forgotData = { email: '' };
+  loginData = {
+    email: '',
+    password: '',
+    remember: false
+  };
+
+  registerData = {
+    name: '',
+    email: '',
+    referral: '',
+    password: '',
+    confirm: '',
+    agree: false
+  };
+
+  forgotData = {
+    email: ''
+  };
 
   showLogin() {
     this.mode = 'login';

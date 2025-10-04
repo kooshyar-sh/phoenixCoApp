@@ -13,7 +13,6 @@
   padding: 2rem;
   width: 350px;
   border-radius: 16px;
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
   transition: all 0.3s ease;
 
   h2 {
@@ -28,28 +27,23 @@
     padding: 0.7rem;
     margin-bottom: 1rem;
     border-radius: 8px;
-    border: none;
+    border: 1px solid transparent;
     background: #1e1e1e;
     color: white;
     font-size: 0.95rem;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
 
     &::placeholder {
       color: #888;
     }
-  }
 
-  .checkbox-group {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.85rem;
-    margin-bottom: 1rem;
-
-    input[type='checkbox'] {
-      transform: scale(1.1);
+    &:hover,
+    &:focus {
+      border: 1px solid #ffd700;
+      outline: none;
+      box-shadow: 0 0 6px rgba(255, 215, 0, 0.3);
     }
   }
-
 
   .links {
     text-align: center;
@@ -64,3 +58,5 @@
     }
   }
 }
+
+
