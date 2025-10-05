@@ -2,21 +2,28 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CustomCheckboxComponent } from '../../../../modules/shared/components/custom-checkbox/custom-checkbox.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-register',
   standalone: true,
   imports: [CommonModule, FormsModule, CustomCheckboxComponent],
   templateUrl: './login-register.component.html',
-  styleUrls: ['./login-register.component.scss']
+  styleUrls: ['./login-register.component.scss'],
 })
 export class LoginRegisterComponent {
   mode: 'login' | 'register' | 'forgot' = 'login';
 
+  constructor(private router: Router) {}
+
+  goHome() {
+    this.router.navigate(['/']);
+  }
+
   loginData = {
     email: '',
     password: '',
-    remember: false
+    remember: false,
   };
 
   registerData = {
@@ -25,11 +32,11 @@ export class LoginRegisterComponent {
     referral: '',
     password: '',
     confirm: '',
-    agree: false
+    agree: false,
   };
 
   forgotData = {
-    email: ''
+    email: '',
   };
 
   showLogin() {
