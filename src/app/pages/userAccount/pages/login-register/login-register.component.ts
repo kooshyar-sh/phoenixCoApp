@@ -16,6 +16,18 @@ export class LoginRegisterComponent {
 
   constructor(private router: Router) {}
 
+  // 🔥 کنترل نمایش پسوردها
+  showLoginPassword = false;
+  showRegisterPassword = false;
+  showConfirmPassword = false;
+
+  togglePassword(type: 'login' | 'register' | 'confirm') {
+    if (type === 'login') this.showLoginPassword = !this.showLoginPassword;
+    if (type === 'register')
+      this.showRegisterPassword = !this.showRegisterPassword;
+    if (type === 'confirm') this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
   goHome() {
     this.router.navigate(['/']);
   }

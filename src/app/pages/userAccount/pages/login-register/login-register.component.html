@@ -1,22 +1,39 @@
 <div class="auth-container">
+  <!-- 🔥 لوگو و نام برند -->
+  <div class="brand-header mb-4">
+    <img
+      src="../../../assets/images/logo.png"
+      alt="PhoenixCo Logo"
+      class="brand-logo"
+    />
+    <h1 class="brand-name gold-text mb-0">PhoenixCo</h1>
+  </div>
+
   <div class="auth-box">
     <!-- Login -->
     <div *ngIf="mode === 'login'">
       <h2 class="gold-text">Login</h2>
 
       <input type="email" [(ngModel)]="loginData.email" placeholder="Email" />
-      <input
-        type="password"
-        [(ngModel)]="loginData.password"
-        placeholder="Password"
-      />
+
+      <div class="password-wrapper">
+        <input
+          [type]="showLoginPassword ? 'text' : 'password'"
+          [(ngModel)]="loginData.password"
+          placeholder="Password"
+        />
+        <i
+          class="bi"
+          [ngClass]="showLoginPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"
+          (click)="togglePassword('login')"
+        ></i>
+      </div>
 
       <div class="mb-3">
         <app-custom-checkbox
           [(checked)]="loginData.remember"
           label="Remember Me"
-        >
-        </app-custom-checkbox>
+        ></app-custom-checkbox>
       </div>
 
       <div class="links">
@@ -37,26 +54,38 @@
       <h2 class="gold-text">Register</h2>
 
       <input type="text" [(ngModel)]="registerData.name" placeholder="Name" />
-      <input
-        type="email"
-        [(ngModel)]="registerData.email"
-        placeholder="Email"
-      />
+      <input type="email" [(ngModel)]="registerData.email" placeholder="Email" />
       <input
         type="text"
         [(ngModel)]="registerData.referral"
         placeholder="Referral Code"
       />
-      <input
-        type="password"
-        [(ngModel)]="registerData.password"
-        placeholder="Password"
-      />
-      <input
-        type="password"
-        [(ngModel)]="registerData.confirm"
-        placeholder="Confirm Password"
-      />
+
+      <div class="password-wrapper">
+        <input
+          [type]="showRegisterPassword ? 'text' : 'password'"
+          [(ngModel)]="registerData.password"
+          placeholder="Password"
+        />
+        <i
+          class="bi"
+          [ngClass]="showRegisterPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"
+          (click)="togglePassword('register')"
+        ></i>
+      </div>
+
+      <div class="password-wrapper">
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          [(ngModel)]="registerData.confirm"
+          placeholder="Confirm Password"
+        />
+        <i
+          class="bi"
+          [ngClass]="showConfirmPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"
+          (click)="togglePassword('confirm')"
+        ></i>
+      </div>
 
       <div class="mb-3">
         <app-custom-checkbox [(checked)]="registerData.agree" label="I Agree">
@@ -88,7 +117,10 @@
     </div>
 
     <!-- 🏠 Home link -->
-    <div class="home-link d-flex justify-content-center align-items-center mt-4" (click)="goHome()">
+    <div
+      class="home-link d-flex justify-content-center align-items-center mt-4"
+      (click)="goHome()"
+    >
       <i class="bi bi-house-door-fill gold-text"></i>
       <span class="gold-text ms-2">Home</span>
     </div>
