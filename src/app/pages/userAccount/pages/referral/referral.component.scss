@@ -1,0 +1,48 @@
+.referral-container {
+  .header {
+    .badge {
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+  }
+
+  .card-item {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    .icon-wrap {
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+
+      i {
+        font-size: 1.8rem;
+        color: var(--primary);
+      }
+    }
+
+    &.blue-card {
+      background: linear-gradient(135deg, #3461ff, #4a81ff);
+      color: #fff;
+
+      .code-value {
+        font-weight: bold;
+      }
+
+      i.bi-clipboard {
+        cursor: pointer;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: #ffd700;
+        }
+      }
+    }
+  }
+
+}

@@ -6,9 +6,9 @@
     </h2>
   </div>
 
-  <div class="container faq-accordion">
-    <div *ngFor="let faq of faqs" class="accordion-item" appAccordionItem>
-      <div class="accordion-header">
+  <div class="container faq-accordion filters">
+    <div *ngFor="let faq of faqs" class="accordion-item">
+      <div class="accordion-header" appAccordion=".accordion-body" [allowMultiple]="false">
         {{ faq.question }}
       </div>
       <div class="accordion-body">

@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule } from '@angular/common';
-import { AccordionItemDirective } from '../shared/directives/accordian/accordion-item.directive';
+import { AccordionDirective } from '../shared/directives/accordian/accordion-item.directive';
 
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [CommonModule, NgbAccordionModule, AccordionItemDirective],
+  imports: [CommonModule, NgbAccordionModule, AccordionDirective],
   templateUrl: './faq.component.html',
   styleUrls: ['./faq.component.scss']
 })

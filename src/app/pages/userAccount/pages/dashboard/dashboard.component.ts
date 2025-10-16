@@ -10,9 +10,9 @@ import { FormsModule } from '@angular/forms';
 })
 export class DashboardComponent {
   profileImage = '../../../assets/images/profile.jpg';
-  username = 'John Doe';
+  username = 'kooshyar.sh';
   editedUsername = this.username;
-  email = 'john.doe@example.com';
+  email = 'skooshya73@gmail.com';
   level = 3;
   progress = 65; 
   

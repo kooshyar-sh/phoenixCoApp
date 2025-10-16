@@ -5,7 +5,9 @@ import { LoginRegisterComponent } from './pages/userAccount/pages/login-register
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, LoginRegisterComponent],
+  imports: [RouterOutlet, 
+    // LoginRegisterComponent
+  ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

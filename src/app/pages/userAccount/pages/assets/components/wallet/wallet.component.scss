@@ -56,44 +56,6 @@
   }
 }
 
-.asset-table {
-  background: transparent !important; // پس‌زمینه شفاف تا کارت بک‌گراند بده
-  color: var(--text-color) !important; // ✅ متن با رنگ سایت
-
-  thead {
-    background: transparent !important;
-  }
-
-  th {
-    font-size: 0.85rem;
-    background: transparent !important;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--border-color) !important;
-  }
-
-  td {
-    font-size: 0.9rem;
-    color: var(--text-color) !important; // متن ردیف‌ها
-    background: transparent !important;
-
-    .action-btn {
-      color: var(--text-color);
-
-      &:hover {
-        color: #ffd700;
-      }
-    }
-  }
-
-  tbody tr {
-    transition: background 0.2s ease;
-
-    &:hover {
-      background: rgba(255, 215, 0, 0.05); // هاور طلایی شفاف
-    }
-  }
-}
-
 .coin-logo {
   width: 28px;
   height: 28px;
